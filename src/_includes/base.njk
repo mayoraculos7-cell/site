@@ -6,6 +6,7 @@
 <title>{% if title %}{{ title }} · {% endif %}Mayoráculos 7</title>
 <meta name="description" content="{{ description or 'Banhos de ervas, velas, perfumes e incensos consagrados à mão. Você escolhe a energia que vive.' }}">
 <link rel="icon" href="/assets/favicon.png">
+{% if not site.lancado %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..800;1,62.5..100,300..800&family=DM+Sans:wght@400;500;700&display=swap">
