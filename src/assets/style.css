@@ -175,3 +175,6 @@ h1, h2, h3, p { margin: 0; }
 .galeria picture { flex: 0 0 100%; aspect-ratio: 1; scroll-snap-align: start; border-radius: 14px; overflow: hidden; }
 .galeria img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .produto-card[hidden] { display: none; }
+
+/* Fundo das fotos de produto = mesmo cinza das fotos geradas, para não aparecer borda */
+.produto-card .foto, .produto .foto, .galeria picture, .linha-carrinho .foto { background: #EFEFF2; }
