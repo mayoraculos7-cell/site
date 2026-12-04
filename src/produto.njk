@@ -8,10 +8,11 @@ permalink: "/produto/{{ p.slug }}/"
 eleventyComputed:
   title: "{{ p.nome }}"
 ---
+{% from "macros.njk" import foto %}
 {% set intencaoPrincipal = site.intencoes | porSlug(p.intencoes[0]) %}
 <div class="conteudo">
 <article class="produto" data-produto="{{ p.slug }}">
-  <div class="foto">Foto: {{ p.nome }}</div>
+  {% set galeria = fotos[p.slug] %}{% if galeria %}<div class="galeria">{% for f in galeria %}<picture><source type="image/webp" srcset="{{ f.webp }}" sizes="(min-width: 900px) 50vw, 100vw"><img src="{{ f.fallback }}" srcset="{{ f.jpeg }}" sizes="(min-width: 900px) 50vw, 100vw" alt="{{ p.nome }}{% if not loop.first %}, foto {{ loop.index }}{% endif %}" {% if not loop.first %}loading="lazy"{% endif %}></picture>{% endfor %}</div>{% else %}<div class="foto">Foto: {{ p.nome }}</div>{% endif %}
   <div style="display:flex;flex-direction:column;gap:14px">
     {% if intencaoPrincipal %}<a class="selo-chip" href="/intencao/{{ intencaoPrincipal.slug }}/">{{ intencaoPrincipal.nome }}</a>{% endif %}
     <h1 class="titulo" style="font-size:clamp(40px,5vw,64px)">{{ p.nome }}</h1>
@@ -37,9 +38,9 @@ eleventyComputed:
       <p style="font-size:12px;color:#413459">Postagem em até 2 dias úteis · Pix e cartão · Frete calculado no carrinho</p>
     {% endif %}
 
-    {% if site.comoUsar[p.categoria] %}
+    {% set chaveUso = p.uso or p.categoria %}{% if site.comoUsar[chaveUso] %}
     <h2 class="titulo" style="font-size:28px;margin-top:12px">Como <em>usar</em></h2>
-    <ol class="passos">{% for passo in site.comoUsar[p.categoria] %}<li>{{ passo }}</li>{% endfor %}</ol>
+    <ol class="passos">{% for passo in site.comoUsar[chaveUso] %}<li>{{ passo }}</li>{% endfor %}</ol>
     {% endif %}
 
     <div class="consagrado">
@@ -54,7 +55,7 @@ eleventyComputed:
     <div style="display:flex;flex-direction:column;gap:10px">
       {% for r in ritual %}{% if r.slug != p.slug and loop.index <= 4 %}
       <div style="display:flex;gap:12px;align-items:center;border:1.5px solid #d6c9ff;border-radius:14px;padding:10px">
-        <div class="foto" style="flex:0 0 72px;height:72px;font-size:10px;border-radius:10px">Foto</div>
+        {{ foto(fotos, r.slug, r.nome, "Foto", "foto", "flex:0 0 72px;height:72px;font-size:10px;border-radius:10px", "72px") }}
         <a href="/produto/{{ r.slug }}/" style="flex-grow:1;text-decoration:none;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">{{ r.nome }}</span><span class="serif" style="font-size:19px">{{ r.preco_min | brl }}</span></a>
         <button class="icone-btn" data-adicionar="{{ r.slug }}" aria-label="Adicionar {{ r.nome }}" style="background:#170A2E;border-radius:50%;font-size:22px">+</button>
       </div>

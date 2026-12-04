@@ -86,6 +86,27 @@
     aplicar(inicial && $$('[data-filtro]', loja).some((b) => b.dataset.filtro === inicial) ? inicial : 'Todos');
   }
 
+  // ---------- páginas de intenção: troca sem recarregar ----------
+  const pagIntencao = $('[data-intencao-pagina]');
+  if (pagIntencao) {
+    const trocar = (chip, empurrar) => {
+      const slug = chip.dataset.intencao;
+      $$('[data-intencao]', pagIntencao).forEach((c) => { const ativo = c === chip; c.classList.toggle('ativo', ativo); if (ativo) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); });
+      $('[data-nome-atual]', pagIntencao).textContent = chip.dataset.nome;
+      $('[data-texto-atual]', pagIntencao).textContent = chip.dataset.texto;
+      $('[data-icone-atual]', pagIntencao).setAttribute('d', chip.dataset.icone);
+      $$('[data-intencoes]', pagIntencao).forEach((card) => { card.hidden = !card.dataset.intencoes.split(' ').includes(slug); });
+      document.title = chip.dataset.nome + ' · Mayoráculos 7';
+      chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (empurrar) history.pushState({ slug }, '', chip.getAttribute('href'));
+    };
+    $$('[data-intencao]', pagIntencao).forEach((chip) => chip.addEventListener('click', (e) => { e.preventDefault(); trocar(chip, true); }));
+    window.addEventListener('popstate', () => {
+      const chip = $$('[data-intencao]', pagIntencao).find((c) => location.pathname.startsWith(c.getAttribute('href')));
+      if (chip) trocar(chip, false);
+    });
+  }
+
   // ---------- carrinho ----------
   const pagCarrinho = $('[data-carrinho]');
   if (pagCarrinho) {
@@ -114,7 +135,9 @@
       itens.forEach((i, idx) => {
         const p = porSlug[i.slug]; const v = p.variantes[i.variante];
         const linha = document.createElement('div'); linha.className = 'linha-carrinho';
-        const ft = document.createElement('div'); ft.className = 'foto'; ft.textContent = 'Foto';
+        const ft = document.createElement('div'); ft.className = 'foto';
+        const mini = (window.FOTOS || {})[p.slug];
+        if (mini) { const im = document.createElement('img'); im.src = mini; im.alt = ''; ft.appendChild(im); ft.style.overflow = 'hidden'; } else { ft.textContent = 'Foto'; }
         const info = document.createElement('div');
         const nome = document.createElement('a'); nome.href = '/produto/' + p.slug + '/'; nome.textContent = p.nome; nome.style.fontWeight = '500';
         const det = document.createElement('div'); det.style.cssText = 'font-size:12px;color:#413459;margin:2px 0 6px';

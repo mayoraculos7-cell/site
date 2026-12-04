@@ -1,6 +1,7 @@
 ---
 layout: base.njk
 ---
+{% from "macros.njk" import foto %}
 {% set onda = "M0 12 Q9.75 0 19.5 12 T39 12 T58.5 12 T78 12 T97.5 12 T117 12 T136.5 12 T156 12 T175.5 12 T195 12 T214.5 12 T234 12 T253.5 12 T273 12 T292.5 12 T312 12 T331.5 12 T351 12 T370.5 12 T390 12 V24 H0 Z" %}
 <section class="hero sobre-escuro">
   <img class="selo gira" src="/assets/selo-dourado.png" alt="Selo Mayoráculos 7" width="230" height="232">
@@ -25,7 +26,7 @@ layout: base.njk
 
 <section class="secao conteudo">
   <div class="cartao-escuro sobre-escuro" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-    <div class="foto" style="min-height:220px;border-radius:0;background:#2a1650;color:#d6c9ff">Foto: ritual da virada</div>
+    {{ foto(fotos, "banner-virada", "Ritual da virada", "Foto: ritual da virada", "foto", "min-height:220px;border-radius:0;background:#2a1650;color:#d6c9ff", "(min-width: 900px) 50vw, 100vw") }}
     <div style="padding:24px 22px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center">
       <p class="olho">Rituais da virada 2027</p>
       <h2 class="titulo" style="font-size:clamp(34px,4vw,52px)">Sua virada começa antes da <em>meia-noite.</em></h2>
@@ -38,7 +39,7 @@ layout: base.njk
 
 {% set encantamento = produtos | porSlug("perfume-de-encantamento") %}
 <section class="secao conteudo" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center">
-  <div class="foto" style="height:340px;border-radius:170px 170px 16px 16px;background:#d6c9ff">Foto: Perfume de Encantamento</div>
+  {{ foto(fotos, "banner-encantamento", "Perfume de Encantamento", "Foto: Perfume de Encantamento", "foto", "height:340px;border-radius:170px 170px 16px 16px;background:#d6c9ff", "(min-width: 900px) 50vw, 100vw") }}
   <div style="display:flex;flex-direction:column;gap:14px">
     <p class="olho">O nosso perfume</p>
     <h2 class="titulo" style="font-size:clamp(40px,5vw,64px)">Perfume de <em>Encantamento</em></h2>
@@ -61,7 +62,7 @@ layout: base.njk
     <div class="grade">
       {% for p in produtos %}{% if p.mais_pedido and p.ativo %}
       <a class="produto-card" href="/produto/{{ p.slug }}/">
-        <div class="foto">Foto do produto</div>
+        {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
         <span class="cat">{{ p.categoria }}</span>
         <span class="nome">{{ p.nome }}</span>
         <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
@@ -95,7 +96,7 @@ layout: base.njk
 </section>
 
 <section class="estreito" style="display:flex;gap:16px;align-items:center;padding-bottom:32px">
-  <div class="foto" style="flex:0 0 96px;height:120px;border-radius:48px;background:#d6c9ff">Foto: ervas</div>
+  {{ foto(fotos, "banner-ervas", "Ervas", "Foto: ervas", "foto", "flex:0 0 96px;height:120px;border-radius:48px;background:#d6c9ff", "96px") }}
   <div style="display:flex;flex-direction:column;gap:6px">
     <h2 class="titulo" style="font-size:clamp(26px,3vw,36px)">Nunca fez um <em>banho de ervas?</em></h2>
     <p class="texto" style="font-size:14px">É mais simples do que parece. A gente mostra o passo a passo.</p>

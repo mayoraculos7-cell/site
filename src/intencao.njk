@@ -8,27 +8,30 @@ permalink: "/intencao/{{ i.slug }}/"
 eleventyComputed:
   title: "{{ i.nome }}"
 ---
+{% from "macros.njk" import foto %}
+<div data-intencao-pagina>
 <section class="lilas" style="padding:20px 0 28px">
   <div class="circulos">
-    {% for o in site.intencoes %}<a class="chip {% if o.slug == i.slug %}ativo{% endif %}" href="/intencao/{{ o.slug }}/">{{ o.nome }}</a>{% endfor %}
+    {% for o in site.intencoes %}<a class="chip {% if o.slug == i.slug %}ativo{% endif %}" href="/intencao/{{ o.slug }}/" data-intencao="{{ o.slug }}" data-nome="{{ o.nome }}" data-texto="{{ o.texto }}" data-icone="{{ o.icone }}"{% if o.slug == i.slug %} aria-current="page"{% endif %}>{{ o.nome }}</a>{% endfor %}
   </div>
   <div class="conteudo" style="padding-top:24px;display:flex;gap:16px;align-items:center">
-    <span style="flex:0 0 88px;height:88px;border-radius:50%;background:#170A2E;border:3px solid #D4A03C;display:flex;align-items:center;justify-content:center;color:#D4A03C"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icone }}"/></svg></span>
-    <h1 class="titulo" style="font-size:clamp(44px,8vw,88px)">{{ i.nome }}</h1>
+    <span style="flex:0 0 88px;height:88px;border-radius:50%;background:#170A2E;border:3px solid #D4A03C;display:flex;align-items:center;justify-content:center;color:#D4A03C"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-icone-atual d="{{ i.icone }}"/></svg></span>
+    <h1 class="titulo" style="font-size:clamp(44px,8vw,88px)" data-nome-atual>{{ i.nome }}</h1>
   </div>
-  <p class="texto conteudo" style="margin-top:16px;font-size:17px">{{ i.texto }}</p>
+  <p class="texto conteudo" style="margin-top:16px;font-size:17px" data-texto-atual>{{ i.texto }}</p>
 </section>
 <section class="conteudo" style="padding:28px 20px 40px">
   <h2 class="titulo" style="font-size:clamp(30px,4vw,44px)">Monte seu <em>ritual</em></h2>
   <p class="texto" style="font-size:13px;margin:4px 0 18px">Tudo o que serve para a mesma intenção, num lugar só.</p>
   <div class="grade">
-    {% for p in produtos | daIntencao(i.slug) %}
-    <a class="produto-card" href="/produto/{{ p.slug }}/">
-      <div class="foto">Foto do produto</div>
+    {% for p in produtos | ativos %}{% if p.intencoes.length %}
+    <a class="produto-card" href="/produto/{{ p.slug }}/" data-intencoes="{{ p.intencoes | join(' ') }}"{% if not (i.slug in p.intencoes) %} hidden{% endif %}>
+      {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
       <span class="cat">{{ p.categoria }}</span>
       <span class="nome">{{ p.nome }}</span>
       <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
     </a>
-    {% endfor %}
+    {% endif %}{% endfor %}
   </div>
 </section>
+</div>

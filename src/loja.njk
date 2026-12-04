@@ -3,6 +3,7 @@ layout: base.njk
 title: Loja
 permalink: /loja/
 ---
+{% from "macros.njk" import foto %}
 <div data-loja>
 <section class="lilas" style="padding:28px 0 20px">
   <div class="conteudo">
@@ -25,7 +26,7 @@ permalink: /loja/
   <div class="grade" data-grade style="padding:20px 0 40px">
     {% for p in produtos | ativos %}
     <a class="produto-card" href="/produto/{{ p.slug }}/" data-categoria="{{ p.categoria }}" data-preco="{{ p.preco_min }}" data-pos="{{ 0 if p.mais_pedido else loop.index }}">
-      <div class="foto">Foto do produto</div>
+      {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
       <span class="cat">{{ p.categoria }}</span>
       <span class="nome">{{ p.nome }}</span>
       <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>

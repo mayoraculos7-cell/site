@@ -9,6 +9,9 @@ export default function (config) {
   );
   config.addFilter("porSlug", (lista, slug) => lista.find((p) => p.slug === slug));
   config.addFilter("json", (v) => JSON.stringify(v));
+  config.addFilter("miniaturas", (fotos) =>
+    Object.fromEntries(Object.entries(fotos || {}).map(([k, v]) => [k, v[0].pequena]))
+  );
   return {
     dir: { input: "src", output: "_site" },
     markdownTemplateEngine: "njk",

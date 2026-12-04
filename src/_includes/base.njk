@@ -48,7 +48,7 @@
 <a class="whats-flutuante" href="https://wa.me/{{ site.whatsapp }}" aria-label="Falar no WhatsApp" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c.5 2 2 3.5 4.5 4.5l1-1.5"/></svg></a>
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-<script>window.PRODUTOS = {{ produtos | json | safe }};</script>
+<script>window.PRODUTOS = {{ produtos | json | safe }}; window.FOTOS = {{ fotos | miniaturas | json | safe }};</script>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>

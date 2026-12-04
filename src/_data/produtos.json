@@ -279,7 +279,8 @@
   "ativo": true,
   "slug": "defumacao-de-limpeza-e-protecao",
   "mais_pedido": false,
-  "preco_min": 29.9
+  "preco_min": 29.9,
+  "uso": "Defumação"
  },
  {
   "nome": "Perfume de Encantamento",

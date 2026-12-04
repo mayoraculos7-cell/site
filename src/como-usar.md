@@ -26,10 +26,16 @@ O Banho de Limpeza Mental é a exceção: ele pode ir da cabeça aos pés, porqu
 
 ## Defumação
 
-1. Coloque as ervas sobre um carvão aceso, num recipiente que aguente calor.
-2. Abra as janelas.
-3. Passe a fumaça pelos cômodos, do fundo da casa em direção à porta, pedindo que o que não é seu saia.
-4. Mantenha longe de crianças, animais e de quem tem problema respiratório.
+1. Coloque um pouco das ervas num pote que aguente calor. Se quiser, um pedacinho de algodão ajuda a acender. Não precisa de carvão nem de defumador.
+2. Acenda e deixe queimar até sair fumaça.
+3. Passe a fumaça pela casa, principalmente nos cantos e atrás das portas, sempre de dentro para fora.
+4. Abra as janelas e mantenha longe de crianças, animais e de quem tem problema respiratório. Nunca deixe queimando sem alguém por perto.
+
+## Incensos
+
+1. Acenda a ponta, deixe a chama pegar por alguns segundos e apague com um sopro leve, deixando só a brasa.
+2. Coloque num incensário ou suporte que aguente calor.
+3. Mantenha longe de cortinas, crianças e animais, e nunca deixe aceso sem alguém por perto.
 
 ## Perfumes e sprays
 

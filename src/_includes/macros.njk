@@ -1,0 +1,8 @@
+{% macro foto(fotos, chave, alt, legenda, classe="foto", estilo="", sizes="(min-width: 900px) 25vw, 50vw", n=0) %}
+{% set lista = fotos[chave] %}
+{% if lista and lista[n] %}
+<div class="{{ classe }}" style="{{ estilo }}"><picture><source type="image/webp" srcset="{{ lista[n].webp }}" sizes="{{ sizes }}"><img src="{{ lista[n].fallback }}" srcset="{{ lista[n].jpeg }}" sizes="{{ sizes }}" alt="{{ alt }}" loading="lazy" decoding="async"></picture></div>
+{% else %}
+<div class="{{ classe }}" style="{{ estilo }}">{{ legenda }}</div>
+{% endif %}
+{% endmacro %}
