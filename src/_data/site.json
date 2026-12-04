@@ -1,0 +1,35 @@
+{
+  "nome": "Mayoráculos 7",
+  "url": "https://mayoraculos7.com.br",
+  "whatsapp": "5511921323369",
+  "whatsappTexto": "(11) 92132-3369",
+  "email": "contato@mayoraculos7.com.br",
+  "instagram": "https://instagram.com/mayoraculos7",
+  "horario": "Segunda a sábado, das 9h às 18h",
+  "empresa": "62.527.299 Ágata Canepa Soares",
+  "cnpj": "62.527.299/0001-94",
+  "endereco": "Rua Cabo Alfredo Clemente, 75, São Paulo, SP",
+  "dataLimiteVirada": "[data]",
+  "avisos": ["Postagem em até 2 dias úteis", "Pix e cartão", "Rituais da virada 2027", "Envio para todo o Brasil"],
+  "categorias": ["Banhos de ervas", "Perfumes", "Velas de 7 dias", "Velas aromáticas", "Incensos e defumação", "Sabonetes naturais", "Sprays energéticos", "Roll-ons", "Acessórios"],
+  "intencoes": [
+    { "slug": "protecao", "nome": "Proteção", "curto": "para fechar o corpo e seguir em paz.", "texto": "Para fechar o corpo, cortar o olho gordo e seguir em paz.", "icone": "M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z" },
+    { "slug": "limpeza", "nome": "Limpeza", "curto": "para tirar o peso que não é seu.", "texto": "Para tirar o peso que você pegou dos outros e da rotina.", "icone": "M3 8h10a3 3 0 1 0-3-3M3 12h14a3 3 0 1 1-3 3M3 16h7" },
+    { "slug": "prosperidade", "nome": "Prosperidade", "curto": "para abrir espaço para o dinheiro chegar.", "texto": "Para abrir espaço para o dinheiro e as oportunidades chegarem.", "icone": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v10M14.5 9.5c0-1.2-1.1-1.8-2.5-1.8s-2.5.7-2.5 1.9c0 2.6 5 1.3 5 3.9 0 1.2-1.1 1.9-2.5 1.9s-2.5-.6-2.5-1.8" },
+    { "slug": "abre-caminhos", "nome": "Abre caminhos", "curto": "para quando tudo parece travado.", "texto": "Para quando tudo parece travado e você precisa de movimento.", "icone": "M5 19L19 5M9 5h10v10" },
+    { "slug": "paz-e-equilibrio", "nome": "Paz e equilíbrio", "curto": "para desacelerar a cabeça e o corpo.", "texto": "Para desacelerar a cabeça, dormir melhor e voltar para o seu centro.", "icone": "M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" },
+    { "slug": "amor-e-magnetismo", "nome": "Amor e magnetismo", "curto": "para se sentir desejada, por você primeiro.", "texto": "Magnetismo começa em você. Para chamar atenção e ser lembrada.", "icone": "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" },
+    { "slug": "cura", "nome": "Cura", "curto": "para cuidar do que dói.", "texto": "Para cuidar do que dói, por dentro e por fora.", "icone": "M5 19c0-9 6-14 14-14 0 8-5 14-14 14zM5 19l7-7" },
+    { "slug": "intuicao", "nome": "Intuição", "curto": "para ouvir o que você já sabe.", "texto": "Para silenciar o barulho e ouvir o que você já sabe.", "icone": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" },
+    { "slug": "alegria-e-vitalidade", "nome": "Alegria e vitalidade", "curto": "para voltar a ter vontade.", "texto": "Para voltar a ter vontade e energia no dia a dia.", "icone": "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" }
+  ],
+  "comoUsar": {
+    "Banhos de ervas": ["Tome seu banho de higiene normalmente.", "Ervas secas: ferva a água, desligue o fogo e coloque as ervas. Tampe e deixe descansar até amornar. Coe, se preferir.", "Pronto: agite o frasco antes de usar.", "Jogue do pescoço para baixo, devagar, pensando no que você quer chamar. O Banho de Limpeza Mental pode ir da cabeça aos pés.", "Deixe secar no corpo ou só encoste a toalha."],
+    "Velas de 7 dias": ["Escolha um lugar firme, longe de cortinas, crianças e animais.", "Acenda pensando na sua intenção.", "Deixe queimar até o fim. Se precisar apagar, abafe em vez de soprar.", "Nunca deixe a vela acesa sem alguém em casa."],
+    "Incensos e defumação": ["Use em um recipiente que aguente calor, com as janelas abertas.", "Passe a fumaça pelos cômodos, do fundo da casa em direção à porta.", "Mantenha longe de crianças, animais e de quem tem problema respiratório."],
+    "Perfumes": ["Aplique nos pulsos e na nuca antes de sair, pensando na sua intenção."],
+    "Sprays energéticos": ["Borrife no ambiente. O Sono Mais Tranquilo também pode ir no travesseiro."],
+    "Sabonetes naturais": ["Use no banho, espalhando a espuma pelo corpo com a sua intenção em mente."]
+  },
+  "frases": ["Nem tudo que você carrega é seu.", "Energia parada não some. Ela pesa.", "Hoje você escolhe o que fica.", "O que você repete todo dia vira quem você é.", "Cuidar da sua energia não é luxo. É manutenção."]
+}

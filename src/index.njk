@@ -1,0 +1,111 @@
+---
+layout: base.njk
+---
+{% set onda = "M0 12 Q9.75 0 19.5 12 T39 12 T58.5 12 T78 12 T97.5 12 T117 12 T136.5 12 T156 12 T175.5 12 T195 12 T214.5 12 T234 12 T253.5 12 T273 12 T292.5 12 T312 12 T331.5 12 T351 12 T370.5 12 T390 12 V24 H0 Z" %}
+<section class="hero sobre-escuro">
+  <img class="selo gira" src="/assets/selo-dourado.png" alt="Selo Mayoráculos 7" width="230" height="232">
+  <h1 class="titulo">Você escolhe a <em>energia</em> que vive.</h1>
+  <p class="sub">Escolha a presença. Escolha a consciência.</p>
+  <p class="texto">Banhos, velas, perfumes e incensos consagrados à mão, para quem acredita em energia e faz algo a respeito.</p>
+  <div class="acoes">
+    <a class="btn btn-ouro" href="/loja/">Ver a loja</a>
+    <a class="btn btn-contorno" href="#intencoes">Escolher por intenção</a>
+  </div>
+</section>
+<svg class="onda" viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-24px;position:relative"><path fill="#eae0ff" d="{{ onda }}"/></svg>
+
+<section id="intencoes" class="lilas" style="padding:24px 0 36px">
+  <h2 class="titulo conteudo" style="font-size:clamp(32px,5vw,52px);margin-bottom:18px">O que você quer <em>chamar</em> hoje?</h2>
+  <div class="circulos">
+    {% for i in site.intencoes %}
+    <a class="circulo" href="/intencao/{{ i.slug }}/"><span class="bola"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icone }}"/></svg></span>{{ i.nome }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="secao conteudo">
+  <div class="cartao-escuro sobre-escuro" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div class="foto" style="min-height:220px;border-radius:0;background:#2a1650;color:#d6c9ff">Foto: ritual da virada</div>
+    <div style="padding:24px 22px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <p class="olho">Rituais da virada 2027</p>
+      <h2 class="titulo" style="font-size:clamp(34px,4vw,52px)">Sua virada começa antes da <em>meia-noite.</em></h2>
+      <p class="texto">Rituais para fechar 2026 e entrar em 2027 com intenção.</p>
+      <a class="btn btn-ouro" href="/rituais-da-virada/">Ver rituais da virada</a>
+      <p style="font-size:12px;color:#d6c9ff;text-align:center">Último dia para pedir e receber antes da virada: {{ site.dataLimiteVirada }}</p>
+    </div>
+  </div>
+</section>
+
+{% set encantamento = produtos | porSlug("perfume-de-encantamento") %}
+<section class="secao conteudo" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center">
+  <div class="foto" style="height:340px;border-radius:170px 170px 16px 16px;background:#d6c9ff">Foto: Perfume de Encantamento</div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <p class="olho">O nosso perfume</p>
+    <h2 class="titulo" style="font-size:clamp(40px,5vw,64px)">Perfume de <em>Encantamento</em></h2>
+    <p class="texto">Consagrado um a um pela May, para quem quer ser notada sem precisar dizer nada.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <span class="serif" style="font-size:28px">{{ encantamento.preco_min | brl }}</span>
+      <a class="btn btn-escuro" href="/produto/perfume-de-encantamento/">Conhecer o Encantamento</a>
+    </div>
+  </div>
+</section>
+
+<section class="frase lilas-forte">
+  <p class="titulo">Nem tudo que você <em>carrega</em> é seu.</p>
+  <p class="olho" style="margin-top:16px">✦ Mayoráculos 7 ✦</p>
+</section>
+<svg class="onda" viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true" style="background:#d6c9ff"><path fill="#170A2E" d="{{ onda }}"/></svg>
+<section class="escuro" style="padding:24px 0 40px">
+  <div class="conteudo">
+    <h2 class="titulo sobre-escuro" style="font-size:clamp(36px,5vw,56px);text-align:center;margin-bottom:22px">Os mais <em>pedidos</em></h2>
+    <div class="grade">
+      {% for p in produtos %}{% if p.mais_pedido and p.ativo %}
+      <a class="produto-card" href="/produto/{{ p.slug }}/">
+        <div class="foto">Foto do produto</div>
+        <span class="cat">{{ p.categoria }}</span>
+        <span class="nome">{{ p.nome }}</span>
+        <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:22px"><a class="btn btn-contorno-ouro" href="/loja/">Ver todos</a></div>
+  </div>
+</section>
+<svg class="onda" viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true" style="background:#eae0ff;transform:rotate(180deg)"><path fill="#170A2E" d="{{ onda }}"/></svg>
+
+<section class="lilas" style="padding:32px 0 44px">
+  <div class="estreito" style="display:flex;flex-direction:column;gap:16px">
+    <img class="gira" src="/assets/selo-roxo.png" alt="" width="120" height="121" style="align-self:flex-end">
+    <p class="olho" style="margin-top:-40px">Curadoria e consagração</p>
+    <h2 class="titulo" style="font-size:clamp(38px,5vw,56px)">Escolhido e <em>consagrado</em> pela May.</h2>
+    <p class="texto">Nada aqui é aleatório. A May escolhe cada erva, cada aroma e cada combinação com base na tradição em que aprendeu, e consagra tudo antes de sair daqui. É a curadoria dela que você leva para casa.</p>
+    <a class="link-sublinhado" href="/nossa-raiz/">Conhecer nossa raiz</a>
+  </div>
+</section>
+
+<section class="secao conteudo">
+  <div style="border-radius:20px;background:repeating-linear-gradient(90deg,#eae0ff 0 14px,#ffffff 14px 28px);border:1.5px solid #d6c9ff;padding:20px">
+    <div style="background:#fff;border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;max-width:620px;margin:0 auto">
+      <p class="olho">Tiragem de cartas com a May</p>
+      <h2 class="titulo" style="font-size:clamp(32px,4vw,48px)">Quer ouvir o que as <em>cartas</em> têm a dizer?</h2>
+      <p class="texto">Além da curadoria de cada produto, a May é terapeuta oraculista e atende online com baralho cigano. A consulta é marcada direto com ela.</p>
+      <a class="btn btn-escuro" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Oi, May! Quero saber mais sobre a tiragem de baralho cigano.' | urlencode }}" target="_blank" rel="noopener">Agendar com a May</a>
+    </div>
+  </div>
+</section>
+
+<section class="estreito" style="display:flex;gap:16px;align-items:center;padding-bottom:32px">
+  <div class="foto" style="flex:0 0 96px;height:120px;border-radius:48px;background:#d6c9ff">Foto: ervas</div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <h2 class="titulo" style="font-size:clamp(26px,3vw,36px)">Nunca fez um <em>banho de ervas?</em></h2>
+    <p class="texto" style="font-size:14px">É mais simples do que parece. A gente mostra o passo a passo.</p>
+    <a class="link-sublinhado" href="/como-usar/">Ver como usar</a>
+  </div>
+</section>
+
+<section class="lilas" style="padding:28px 0">
+  <div class="conteudo" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div><p class="titulo" style="font-size:clamp(24px,3vw,36px)">A loja de perto, <em>todo dia</em></p><p style="font-size:14px;color:#413459;margin-top:6px">@mayoraculos7</p></div>
+    <a class="btn btn-escuro" href="{{ site.instagram }}" target="_blank" rel="noopener">Seguir</a>
+  </div>
+</section>

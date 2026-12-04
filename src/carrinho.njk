@@ -1,0 +1,39 @@
+---
+layout: base.njk
+title: Carrinho
+permalink: /carrinho/
+---
+<section class="estreito" style="padding:32px 20px 48px" data-carrinho>
+  <h1 class="titulo" style="font-size:clamp(44px,7vw,72px);margin-bottom:12px">Carrinho</h1>
+  <div data-vazio hidden><p class="texto">Seu carrinho está vazio.</p><a class="btn btn-escuro" href="/loja/" style="margin-top:16px">Ver a loja</a></div>
+  <div data-cheio hidden>
+    <div data-lista></div>
+    <form data-form style="display:flex;flex-direction:column;gap:14px;margin-top:24px" novalidate>
+      <h2 class="titulo" style="font-size:28px">Entrega</h2>
+      <label class="campo">CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></label>
+      <div data-opcoes style="display:flex;flex-direction:column;gap:8px;font-size:14px"></div>
+      <label class="campo">Nome completo<input name="nome" autocomplete="name" required></label>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label class="campo">WhatsApp<input name="telefone" type="tel" autocomplete="tel" required></label>
+        <label class="campo">CPF<input name="cpf" inputmode="numeric" required></label>
+      </div>
+      <label class="campo">Rua<input name="rua" autocomplete="address-line1" required></label>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px">
+        <label class="campo">Número<input name="numero" required></label>
+        <label class="campo">Complemento<input name="complemento"></label>
+        <label class="campo">Bairro<input name="bairro" required></label>
+        <label class="campo">Cidade<input name="cidade" required></label>
+        <label class="campo">UF<input name="uf" maxlength="2" required></label>
+      </div>
+      <div class="resumo">
+        <div class="linha"><span>Produtos</span><span data-subtotal></span></div>
+        <div class="linha"><span>Frete</span><span data-frete-valor></span></div>
+        <div class="linha serif" style="font-size:24px"><span>Total</span><span data-total-geral></span></div>
+      </div>
+      <p class="erro" data-erro role="alert"></p>
+      <button class="btn btn-ouro" type="submit">Ir para o pagamento</button>
+      <p style="font-size:12px;color:#413459;text-align:center">Você paga com Pix ou cartão no ambiente seguro do Mercado Pago. Seus dados são usados só para a entrega, como explica a nossa <a href="/privacidade/">política de privacidade</a>.</p>
+    </form>
+  </div>
+</section>

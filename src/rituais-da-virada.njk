@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: Rituais da virada 2027
+permalink: /rituais-da-virada/
+---
+<section class="hero sobre-escuro" style="position:relative;overflow:hidden">
+  <img class="gira" src="/assets/selo-dourado.png" alt="" width="260" height="262" style="position:absolute;right:-90px;top:-70px;opacity:.25">
+  <p class="olho" style="margin-bottom:14px;position:relative">Rituais da virada 2027</p>
+  <h1 class="titulo" style="position:relative">Feche um ciclo. <em>Escolha</em> o próximo.</h1>
+  <p class="texto" style="position:relative">Três passos para não entrar no ano novo no piloto automático.</p>
+  <p style="margin-top:22px;display:inline-block;background:#D4A03C;color:#170A2E;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;position:relative">Peça até {{ site.dataLimiteVirada }} para receber antes da virada</p>
+</section>
+{% set passos = [
+  { num: "1", titulo: "Feche 2026", quando: "Nos dias antes da virada", texto: "Limpe o que ficou do ano: um banho de limpeza e a defumação pela casa.", itens: ["banho-de-descarrego", "banho-de-limpeza-mental", "defumacao-de-limpeza-e-protecao"] },
+  { num: "2", titulo: "Abra 2027", quando: "No dia 31", texto: "Banho Abre Caminhos e a vela acesa para o ano que começa.", itens: ["banho-abre-caminhos", "vela-abre-caminhos"] },
+  { num: "3", titulo: "Chame o que você quer", quando: "Escolha a intenção do seu ano", texto: "Prosperidade, amor ou paz: complete com o que conversa com o seu 2027.", itens: ["banho-de-prosperidade-e-abundancia", "vela-prosperidade-e-abundancia", "perfume-chama-dinheiro", "perfume-de-encantamento", "banho-de-pombagira", "banho-de-iemanja", "vela-paz-e-equilibrio"] }
+] %}
+<section class="estreito" style="padding:28px 20px 40px;display:flex;flex-direction:column;gap:16px">
+  {% for s in passos %}
+  <div style="border:1.5px solid #d6c9ff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;gap:12px">
+      <span class="serif" style="font-size:56px;line-height:.8;color:#D4A03C">{{ s.num }}</span>
+      <div><h2 class="titulo" style="font-size:28px">{{ s.titulo }}</h2><p class="olho" style="margin-top:4px">{{ s.quando }}</p></div>
+    </div>
+    <p class="texto" style="font-size:14px">{{ s.texto }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      {% for slug in s.itens %}{% set pr = produtos | porSlug(slug) %}{% if pr %}<a href="/produto/{{ pr.slug }}/" style="background:#eae0ff;text-decoration:none;font-size:13px;font-weight:500;padding:10px 14px;border-radius:999px">{{ pr.nome }} →</a>{% endif %}{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+<section class="frase lilas-forte"><p class="titulo">Hoje você <em>escolhe</em> o que fica.</p></section>

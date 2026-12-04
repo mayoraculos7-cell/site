@@ -1,0 +1,183 @@
+(function () {
+  const CHAVE = 'm7carrinho';
+  const produtos = window.PRODUTOS || [];
+  const porSlug = Object.fromEntries(produtos.map((p) => [p.slug, p]));
+  const brl = (v) => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+  // ---------- carrinho ----------
+  const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch (e) { return []; } };
+  const salvar = (itens) => { try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch (e) {} atualizarContador(); };
+  function atualizarContador() {
+    const n = ler().reduce((s, i) => s + i.qtd, 0);
+    $$('[data-contador]').forEach((el) => { el.textContent = n; el.hidden = n === 0; });
+  }
+  function adicionar(slug, variante, qtd) {
+    const itens = ler();
+    const achado = itens.find((i) => i.slug === slug && i.variante === variante);
+    if (achado) achado.qtd += qtd; else itens.push({ slug, variante, qtd });
+    salvar(itens);
+    avisar('Adicionado ao carrinho');
+  }
+  function avisar(msg) {
+    const t = $('[data-toast]'); if (!t) return;
+    t.textContent = msg; t.classList.add('visivel');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('visivel'), 2200);
+  }
+
+  // ---------- menu ----------
+  const botaoMenu = $('[data-abrir-menu]');
+  if (botaoMenu) botaoMenu.addEventListener('click', () => {
+    const m = $('[data-menu]'); m.hidden = !m.hidden;
+    botaoMenu.setAttribute('aria-expanded', String(!m.hidden));
+  });
+
+  // ---------- botões "adicionar" rápidos ----------
+  $$('[data-adicionar]').forEach((b) => b.addEventListener('click', (e) => {
+    e.preventDefault();
+    adicionar(b.dataset.adicionar, Number(b.dataset.variante || 0), 1);
+  }));
+
+  // ---------- página de produto ----------
+  const pagProduto = $('[data-produto]');
+  if (pagProduto) {
+    const p = porSlug[pagProduto.dataset.produto];
+    let variante = p.variantes.findIndex((v) => v.preco != null);
+    let qtd = 1;
+    const precoEl = $('[data-preco]', pagProduto);
+    const qtdEl = $('[data-qtd]', pagProduto);
+    const marcar = () => {
+      $$('[data-variante]', pagProduto).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.variante) === variante)));
+      precoEl.textContent = brl(p.variantes[variante].preco);
+    };
+    $$('[data-variante]', pagProduto).forEach((b) => b.addEventListener('click', () => { variante = Number(b.dataset.variante); marcar(); }));
+    $('[data-menos]', pagProduto).addEventListener('click', () => { qtd = Math.max(1, qtd - 1); qtdEl.textContent = qtd; });
+    $('[data-mais]', pagProduto).addEventListener('click', () => { qtd += 1; qtdEl.textContent = qtd; });
+    $('[data-comprar]', pagProduto).addEventListener('click', () => adicionar(p.slug, variante, qtd));
+    marcar();
+  }
+
+  // ---------- filtros da loja ----------
+  const loja = $('[data-loja]');
+  if (loja) {
+    const cards = $$('[data-categoria]', loja);
+    const total = $('[data-total]', loja);
+    const aviso = $('[data-aviso-banho]', loja);
+    const aplicar = (cat) => {
+      let n = 0;
+      cards.forEach((c) => { const ok = cat === 'Todos' || c.dataset.categoria === cat; c.hidden = !ok; if (ok) n++; });
+      $$('[data-filtro]', loja).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === cat)));
+      total.textContent = n + (n === 1 ? ' produto' : ' produtos');
+      if (aviso) aviso.hidden = !(cat === 'Todos' || cat === 'Banhos de ervas');
+    };
+    $$('[data-filtro]', loja).forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.filtro)));
+    const ordem = $('[data-ordem]', loja);
+    const grade = $('[data-grade]', loja);
+    ordem.addEventListener('change', () => {
+      const ord = [...cards].sort((a, b) => {
+        if (ordem.value === 'menor') return a.dataset.preco - b.dataset.preco;
+        if (ordem.value === 'maior') return b.dataset.preco - a.dataset.preco;
+        return a.dataset.pos - b.dataset.pos;
+      });
+      ord.forEach((c) => grade.appendChild(c));
+    });
+    const inicial = new URLSearchParams(location.search).get('categoria');
+    aplicar(inicial && $$('[data-filtro]', loja).some((b) => b.dataset.filtro === inicial) ? inicial : 'Todos');
+  }
+
+  // ---------- carrinho ----------
+  const pagCarrinho = $('[data-carrinho]');
+  if (pagCarrinho) {
+    let opcoesFrete = [];
+    const lista = $('[data-lista]', pagCarrinho);
+    const vazio = $('[data-vazio]', pagCarrinho);
+    const cheio = $('[data-cheio]', pagCarrinho);
+    const form = $('[data-form]', pagCarrinho);
+    const erroEl = $('[data-erro]', pagCarrinho);
+
+    const subtotal = () => ler().reduce((s, i) => s + porSlug[i.slug].variantes[i.variante].preco * i.qtd, 0);
+    const freteEscolhido = () => {
+      const r = $('input[name="frete"]:checked', pagCarrinho);
+      return r ? opcoesFrete.find((o) => o.id === r.value) : null;
+    };
+    function resumo() {
+      const f = freteEscolhido();
+      $('[data-subtotal]', pagCarrinho).textContent = brl(subtotal());
+      $('[data-frete-valor]', pagCarrinho).textContent = f ? brl(f.preco) : 'calcule pelo CEP';
+      $('[data-total-geral]', pagCarrinho).textContent = brl(subtotal() + (f ? f.preco : 0));
+    }
+    function render() {
+      const itens = ler().filter((i) => porSlug[i.slug] && porSlug[i.slug].variantes[i.variante]);
+      vazio.hidden = itens.length > 0; cheio.hidden = itens.length === 0;
+      lista.innerHTML = '';
+      itens.forEach((i, idx) => {
+        const p = porSlug[i.slug]; const v = p.variantes[i.variante];
+        const linha = document.createElement('div'); linha.className = 'linha-carrinho';
+        const ft = document.createElement('div'); ft.className = 'foto'; ft.textContent = 'Foto';
+        const info = document.createElement('div');
+        const nome = document.createElement('a'); nome.href = '/produto/' + p.slug + '/'; nome.textContent = p.nome; nome.style.fontWeight = '500';
+        const det = document.createElement('div'); det.style.cssText = 'font-size:12px;color:#413459;margin:2px 0 6px';
+        det.textContent = (p.variantes.length > 1 ? v.nome + ' · ' : '') + brl(v.preco);
+        const q = document.createElement('div'); q.className = 'quantidade';
+        const m = document.createElement('button'); m.textContent = '−'; m.setAttribute('aria-label', 'Diminuir');
+        const s = document.createElement('span'); s.textContent = i.qtd;
+        const ma = document.createElement('button'); ma.textContent = '+'; ma.setAttribute('aria-label', 'Aumentar');
+        q.append(m, s, ma); info.append(nome, det, q);
+        const preco = document.createElement('div'); preco.className = 'serif'; preco.style.fontSize = '20px'; preco.textContent = brl(v.preco * i.qtd);
+        linha.append(ft, info, preco); lista.appendChild(linha);
+        const mudar = (d) => { const todos = ler(); const alvo = todos.find((x) => x.slug === i.slug && x.variante === i.variante); alvo.qtd += d; salvar(todos.filter((x) => x.qtd > 0)); opcoesFrete = []; $('[data-opcoes]', pagCarrinho).innerHTML = ''; render(); };
+        m.addEventListener('click', () => mudar(-1)); ma.addEventListener('click', () => mudar(1));
+      });
+      resumo();
+    }
+
+    // CEP: preenche endereço e calcula frete
+    const cep = $('[name="cep"]', form);
+    async function calcularFrete() {
+      const limpo = cep.value.replace(/\D/g, '');
+      if (limpo.length !== 8) return;
+      erroEl.textContent = '';
+      fetch('https://viacep.com.br/ws/' + limpo + '/json/').then((r) => r.json()).then((d) => {
+        if (d.erro) return;
+        form.rua.value = d.logradouro || form.rua.value; form.bairro.value = d.bairro || form.bairro.value;
+        form.cidade.value = d.localidade || ''; form.uf.value = d.uf || '';
+      }).catch(() => {});
+      const caixa = $('[data-opcoes]', pagCarrinho);
+      caixa.textContent = 'Calculando o frete…';
+      try {
+        const r = await fetch('/api/frete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cep: limpo, itens: ler() }) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.erro || 'Não foi possível calcular o frete.');
+        opcoesFrete = d.opcoes; caixa.innerHTML = '';
+        opcoesFrete.forEach((o, k) => {
+          const l = document.createElement('label'); l.className = 'opcao-frete';
+          const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'frete'; inp.value = o.id; inp.checked = k === 0;
+          const t = document.createElement('span'); t.style.flexGrow = '1'; t.textContent = o.nome + ' · ' + o.prazo;
+          const v = document.createElement('strong'); v.textContent = brl(o.preco);
+          l.append(inp, t, v); caixa.appendChild(l); inp.addEventListener('change', resumo);
+        });
+        resumo();
+      } catch (e) { caixa.textContent = ''; erroEl.textContent = e.message; }
+    }
+    cep.addEventListener('input', () => { cep.value = cep.value.replace(/\D/g, '').replace(/^(\d{5})(\d)/, '$1-$2').slice(0, 9); if (cep.value.length === 9) calcularFrete(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); erroEl.textContent = '';
+      const f = freteEscolhido();
+      if (!f) { erroEl.textContent = 'Informe o CEP e escolha o frete.'; return; }
+      const dados = Object.fromEntries(new FormData(form).entries());
+      const botao = $('button[type="submit"]', form); botao.disabled = true; botao.textContent = 'Indo para o pagamento…';
+      try {
+        const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens: ler(), frete: f.id, cliente: dados }) });
+        const d = await r.json();
+        if (!r.ok || !d.url) throw new Error(d.erro || 'Não foi possível abrir o pagamento.');
+        location.href = d.url;
+      } catch (err) { erroEl.textContent = err.message; botao.disabled = false; botao.textContent = 'Ir para o pagamento'; }
+    });
+    render();
+  }
+
+  if (document.body.dataset.limparCarrinho === 'sim') salvar([]);
+  atualizarContador();
+})();

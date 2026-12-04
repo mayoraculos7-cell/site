@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Loja
+permalink: /loja/
+---
+<div data-loja>
+<section class="lilas" style="padding:28px 0 20px">
+  <div class="conteudo">
+    <h1 class="titulo" style="font-size:clamp(52px,8vw,96px)">Loja</h1>
+    <p class="texto" style="margin:8px 0 18px">Tudo o que a May prepara, num lugar só.</p>
+    <div class="chips">
+      <button class="chip" data-filtro="Todos" aria-pressed="true">Todos</button>
+      {% for c in site.categorias %}<button class="chip" data-filtro="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+    </div>
+  </div>
+</section>
+<div class="conteudo" style="display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;border-bottom:1px solid #eae0ff">
+  <span style="font-size:13px;color:#413459" data-total></span>
+  <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500">Ordenar
+    <select data-ordem style="height:36px;border:1.5px solid #d6c9ff;border-radius:8px;padding:0 8px;font:400 13px 'DM Sans',sans-serif;background:#fff;color:#170A2E"><option value="pedidos">Mais pedidos</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+  </label>
+</div>
+<div class="conteudo">
+  <p data-aviso-banho style="margin-top:16px;background:#170A2E;color:#eae0ff;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5"><strong style="color:#D4A03C">Seco ou pronto?</strong> O seco (R$ 18) vem com as ervas para você preparar em casa. O pronto (R$ 29,90) já vem líquido, é só usar.</p>
+  <div class="grade" data-grade style="padding:20px 0 40px">
+    {% for p in produtos | ativos %}
+    <a class="produto-card" href="/produto/{{ p.slug }}/" data-categoria="{{ p.categoria }}" data-preco="{{ p.preco_min }}" data-pos="{{ 0 if p.mais_pedido else loop.index }}">
+      <div class="foto">Foto do produto</div>
+      <span class="cat">{{ p.categoria }}</span>
+      <span class="nome">{{ p.nome }}</span>
+      <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
+      {% if p.estoque === 0 %}<span class="esgotado">Esgotado</span>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+</div>
