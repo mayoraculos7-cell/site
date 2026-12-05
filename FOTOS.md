@@ -51,7 +51,7 @@
 | Incenso em Palito Limpeza Espiritual | `incenso-em-palito-limpeza-espiritual.jpg` |
 | Incenso Artesanal | `incenso-artesanal.jpg` |
 | Vela Abre Caminhos | `vela-abre-caminhos.jpg` |
-| Vela Prosperidade e Abundância | `vela-prosperidade-e-abundancia.jpg` |
+| Vela Chama Dinheiro | `vela-chama-dinheiro.jpg` |
 | Vela da Alegria | `vela-da-alegria.jpg` |
 | Vela Paz e Equilíbrio | `vela-paz-e-equilibrio.jpg` |
 | Vela da Harmonia | `vela-da-harmonia.jpg` |

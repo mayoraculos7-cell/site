@@ -627,7 +627,7 @@
   "preco_min": 16.9
  },
  {
-  "nome": "Vela Prosperidade e Abundância",
+  "nome": "Vela Chama Dinheiro",
   "categoria": "Velas de 7 dias",
   "intencoes": [
    "prosperidade"
@@ -642,7 +642,7 @@
   ],
   "estoque": null,
   "ativo": true,
-  "slug": "vela-prosperidade-e-abundancia",
+  "slug": "vela-chama-dinheiro",
   "mais_pedido": true,
   "preco_min": 16.9
  },
