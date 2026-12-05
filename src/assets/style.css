@@ -177,4 +177,4 @@ h1, h2, h3, p { margin: 0; }
 .produto-card[hidden] { display: none; }
 
 /* Fundo das fotos de produto = mesmo cinza das fotos geradas, para não aparecer borda */
-.produto-card .foto, .produto .foto, .galeria picture, .linha-carrinho .foto { background: #EFEFF2; }
+.produto-card .foto, .produto .foto, .galeria picture, .linha-carrinho .foto { background: #ECECF0; }
