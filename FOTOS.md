@@ -25,7 +25,7 @@
 | --- | --- |
 | Banho de Proteção | `banho-de-protecao.jpg` |
 | Banho de Prosperidade e Abundância | `banho-de-prosperidade-e-abundancia.jpg` |
-| Banho de Pombagira | `banho-de-pombagira.jpg` |
+| Banho de Pomba Gira | `banho-de-pombagira.jpg` |
 | Banho de Paz e Serenidade | `banho-de-paz-e-serenidade.jpg` |
 | Banho de Cura | `banho-de-cura.jpg` |
 | Banho Abre Caminhos | `banho-abre-caminhos.jpg` |
