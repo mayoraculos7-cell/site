@@ -127,7 +127,8 @@
   "ativo": true,
   "estoque": null,
   "mais_pedido": false,
-  "preco_min": 18.0
+  "preco_min": 18.0,
+  "descricao": "Um banho de limpeza voltado para o emocional. Ajuda a cuidar do que dói por dentro e a equilibrar as emoções."
  },
  {
   "nome": "Banho Abre Caminhos",
@@ -183,6 +184,33 @@
   "preco_min": 18.0
  },
  {
+  "nome": "Banho de Limpeza",
+  "slug": "banho-de-limpeza",
+  "categoria": "Banhos de ervas",
+  "intencoes": [
+   "limpeza"
+  ],
+  "descricao": "Para limpar as suas próprias energias densas, aquilo que vai acumulando em você no dia a dia.",
+  "variantes": [
+   {
+    "nome": "Ervas secas",
+    "tamanho": "13 g",
+    "preco": 18.0,
+    "peso_g": 40
+   },
+   {
+    "nome": "Pronto",
+    "tamanho": "500 ml",
+    "preco": 29.9,
+    "peso_g": 560
+   }
+  ],
+  "ativo": true,
+  "estoque": null,
+  "mais_pedido": false,
+  "preco_min": 18.0
+ },
+ {
   "nome": "Banho de Descarrego",
   "categoria": "Banhos de ervas",
   "intencoes": [
@@ -206,7 +234,8 @@
   "ativo": true,
   "estoque": null,
   "mais_pedido": false,
-  "preco_min": 18.0
+  "preco_min": 18.0,
+  "descricao": "Para tirar o que vem de fora: as energias que você pega de ambientes e de outras pessoas."
  },
  {
   "nome": "Banho de Iemanjá",
@@ -285,6 +314,27 @@
   "estoque": null,
   "mais_pedido": false,
   "preco_min": 18.0
+ },
+ {
+  "nome": "Banho Equilíbrio da Alma",
+  "slug": "banho-equilibrio-da-alma",
+  "categoria": "Banhos de ervas",
+  "intencoes": [
+   "paz-e-equilibrio"
+  ],
+  "descricao": "Para acalmar a mente e trazer de volta o seu equilíbrio.",
+  "variantes": [
+   {
+    "nome": "Pronto",
+    "tamanho": "500 ml",
+    "preco": 29.9,
+    "peso_g": 560
+   }
+  ],
+  "ativo": true,
+  "estoque": null,
+  "mais_pedido": false,
+  "preco_min": 29.9
  },
  {
   "nome": "Defumação de Limpeza e Proteção",

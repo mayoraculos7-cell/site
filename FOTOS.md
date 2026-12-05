@@ -30,10 +30,12 @@
 | Banho de Cura | `banho-de-cura.jpg` |
 | Banho Abre Caminhos | `banho-abre-caminhos.jpg` |
 | Banho de Limpeza Mental | `banho-de-limpeza-mental.jpg` |
+| Banho de Limpeza | `banho-de-limpeza.jpg` |
 | Banho de Descarrego | `banho-de-descarrego.jpg` |
 | Banho de Iemanjá | `banho-de-iemanja.jpg` |
 | Banho Corta Inveja | `banho-corta-inveja.jpg` |
 | Banho de Amor e Sedução | `banho-de-amor-e-seducao.jpg` |
+| Banho Equilíbrio da Alma | `banho-equilibrio-da-alma.jpg` |
 | Defumação de Limpeza e Proteção | `defumacao-de-limpeza-e-protecao.jpg` |
 | Perfume de Encantamento | `perfume-de-encantamento.jpg` |
 | Perfume Chama-Dinheiro | `perfume-chama-dinheiro.jpg` |
