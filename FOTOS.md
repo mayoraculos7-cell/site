@@ -33,6 +33,7 @@
 | Banho de Descarrego | `banho-de-descarrego.jpg` |
 | Banho de Iemanjá | `banho-de-iemanja.jpg` |
 | Banho Corta Inveja | `banho-corta-inveja.jpg` |
+| Banho de Amor e Sedução | `banho-de-amor-e-seducao.jpg` |
 | Defumação de Limpeza e Proteção | `defumacao-de-limpeza-e-protecao.jpg` |
 | Perfume de Encantamento | `perfume-de-encantamento.jpg` |
 | Perfume Chama-Dinheiro | `perfume-chama-dinheiro.jpg` |
@@ -59,6 +60,8 @@
 | Sabonete de Anil | `sabonete-de-anil.jpg` |
 | Sabonete da Sedução | `sabonete-da-seducao.jpg` |
 | Sabonete de 7 Ervas | `sabonete-de-7-ervas.jpg` |
+| Sabonete de Canela | `sabonete-de-canela.jpg` |
+| Sabonete de Limpeza Profunda | `sabonete-de-limpeza-profunda.jpg` |
 | Spray Sono Mais Tranquilo | `spray-sono-mais-tranquilo.jpg` |
 | Spray Chave da Abundância | `spray-chave-da-abundancia.jpg` |
 | Spray Xô Olho Gordo | `spray-xo-olho-gordo.jpg` |

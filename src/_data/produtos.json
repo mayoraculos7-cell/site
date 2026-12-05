@@ -261,6 +261,32 @@
   "preco_min": 18.0
  },
  {
+  "nome": "Banho de Amor e Sedução",
+  "categoria": "Banhos de ervas",
+  "intencoes": [
+   "amor-e-magnetismo"
+  ],
+  "variantes": [
+   {
+    "nome": "Ervas secas",
+    "tamanho": "13 g",
+    "preco": 18.0,
+    "peso_g": 40
+   },
+   {
+    "nome": "Pronto",
+    "tamanho": "500 ml",
+    "preco": 29.9,
+    "peso_g": 560
+   }
+  ],
+  "slug": "banho-de-amor-e-seducao",
+  "ativo": true,
+  "estoque": null,
+  "mais_pedido": false,
+  "preco_min": 18.0
+ },
+ {
   "nome": "Defumação de Limpeza e Proteção",
   "categoria": "Incensos e defumação",
   "intencoes": [
@@ -862,6 +888,46 @@
   "ativo": true,
   "slug": "sabonete-de-7-ervas",
   "mais_pedido": true,
+  "preco_min": 15.9
+ },
+ {
+  "nome": "Sabonete de Canela",
+  "categoria": "Sabonetes naturais",
+  "intencoes": [
+   "prosperidade"
+  ],
+  "variantes": [
+   {
+    "nome": "Único",
+    "tamanho": "50 g",
+    "preco": 15.9,
+    "peso_g": 60
+   }
+  ],
+  "slug": "sabonete-de-canela",
+  "ativo": true,
+  "estoque": null,
+  "mais_pedido": false,
+  "preco_min": 15.9
+ },
+ {
+  "nome": "Sabonete de Limpeza Profunda",
+  "categoria": "Sabonetes naturais",
+  "intencoes": [
+   "limpeza"
+  ],
+  "variantes": [
+   {
+    "nome": "Único",
+    "tamanho": "50 g",
+    "preco": 15.9,
+    "peso_g": 60
+   }
+  ],
+  "slug": "sabonete-de-limpeza-profunda",
+  "ativo": true,
+  "estoque": null,
+  "mais_pedido": false,
   "preco_min": 15.9
  },
  {
