@@ -12,7 +12,7 @@ eleventyComputed:
 {% set intencaoPrincipal = site.intencoes | porSlug(p.intencoes[0]) %}
 <div class="conteudo">
 <article class="produto" data-produto="{{ p.slug }}">
-  {% set galeria = fotos[p.slug] %}{% if galeria %}<div class="galeria">{% for f in galeria %}<picture><source type="image/webp" srcset="{{ f.webp }}" sizes="(min-width: 900px) 50vw, 100vw"><img src="{{ f.fallback }}" srcset="{{ f.jpeg }}" sizes="(min-width: 900px) 50vw, 100vw" alt="{{ p.nome }}{% if not loop.first %}, foto {{ loop.index }}{% endif %}" {% if not loop.first %}loading="lazy"{% endif %}></picture>{% endfor %}</div>{% else %}<div class="foto">Foto: {{ p.nome }}</div>{% endif %}
+  {% set galeria = fotos[p.slug] %}{% if galeria %}<div><div class="galeria" data-galeria>{% for f in galeria %}<picture><source type="image/webp" srcset="{{ f.webp }}" sizes="(min-width: 900px) 50vw, 100vw"><img src="{{ f.fallback }}" srcset="{{ f.jpeg }}" sizes="(min-width: 900px) 50vw, 100vw" alt="{{ p.nome }}{% if not loop.first %}, foto {{ loop.index }}{% endif %}" {% if not loop.first %}loading="lazy"{% endif %}></picture>{% endfor %}</div>{% if galeria.length > 1 %}<div class="pontos" data-pontos>{% for f in galeria %}<button type="button" aria-label="Ver foto {{ loop.index }} de {{ galeria.length }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}</div>{% endif %}</div>{% else %}<div class="foto">Foto: {{ p.nome }}</div>{% endif %}
   <div style="display:flex;flex-direction:column;gap:14px">
     {% if intencaoPrincipal %}<a class="selo-chip" href="/intencao/{{ intencaoPrincipal.slug }}/">{{ intencaoPrincipal.nome }}</a>{% endif %}
     <h1 class="titulo" style="font-size:clamp(40px,5vw,64px)">{{ p.nome }}</h1>

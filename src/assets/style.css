@@ -178,3 +178,9 @@ h1, h2, h3, p { margin: 0; }
 
 /* Fundo das fotos de produto = mesmo cinza das fotos geradas, para não aparecer borda */
 .produto-card .foto, .produto .foto, .galeria picture, .linha-carrinho .foto { background: #ECECF0; }
+
+/* Bolinhas da galeria */
+.pontos { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+.pontos button { width: 24px; height: 24px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; }
+.pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #c9c3db; transition: width .2s, background .2s; }
+.pontos button[aria-current="true"]::before { width: 22px; background: var(--noite); }

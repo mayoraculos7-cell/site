@@ -58,6 +58,19 @@
     marcar();
   }
 
+  // ---------- bolinhas da galeria ----------
+  const galeria = $('[data-galeria]');
+  const pontos = $('[data-pontos]');
+  if (galeria && pontos) {
+    const botoes = $$('button', pontos);
+    const marcar = () => {
+      const i = Math.round(galeria.scrollLeft / galeria.clientWidth);
+      botoes.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    galeria.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+    botoes.forEach((b, k) => b.addEventListener('click', () => galeria.scrollTo({ left: k * galeria.clientWidth, behavior: 'smooth' })));
+  }
+
   // ---------- filtros da loja ----------
   const loja = $('[data-loja]');
   if (loja) {
