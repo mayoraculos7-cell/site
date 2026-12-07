@@ -1146,10 +1146,11 @@
     "preco_min": 35.9
   },
   {
-    "nome": "Pulseira de Cornalina",
+    "nome": "Pulseira de Jaspe Vermelha",
     "categoria": "Acessórios",
     "intencoes": [
-      "alegria-e-vitalidade"
+      "alegria-e-vitalidade",
+      "protecao"
     ],
     "variantes": [
       {
@@ -1161,10 +1162,10 @@
     ],
     "estoque": null,
     "ativo": false,
-    "slug": "pulseira-de-cornalina",
+    "slug": "pulseira-de-jaspe-vermelha",
     "mais_pedido": false,
     "preco_min": null,
-    "descricao": "Pulseira de cornalina, pedra natural da família da calcedônia, de tom vermelho-alaranjado. Usada como amuleto desde o Egito antigo, é tradicionalmente ligada à vitalidade, à coragem e à vontade de agir. Por ser pedra natural, a cor e os veios mudam de uma peça para outra."
+    "descricao": "Pulseira de jaspe vermelha, pedra natural da família do quartzo. O vermelho vem do ferro presente na própria pedra. É tradicionalmente ligada à força, à coragem e à energia pra agir, e usada para manter os pés no chão em fases agitadas. Por ser pedra natural, cada conta tem pequenas variações de cor."
   },
   {
     "nome": "Japamala",
@@ -1176,16 +1177,16 @@
       {
         "nome": "Único",
         "tamanho": "",
-        "preco": null,
+        "preco": 108.0,
         "peso_g": 60
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "japamala",
     "mais_pedido": false,
-    "preco_min": null,
-    "descricao": "Colar de contas usado para contar repetições de mantras, orações ou afirmações durante a meditação: uma conta por repetição, até voltar à borla. Este tem contas de madeira laranja intercaladas com contas maiores pintadas à mão, conta-guia e borla de algodão. Também pode ser usado no pescoço ou enrolado no pulso.",
+    "preco_min": 108.0,
+    "descricao": "Colar de contas usado para contar repetições de mantras, orações ou afirmações durante a meditação: uma conta por repetição, até voltar à borla. Este tem contas laranja intercaladas com contas maiores pintadas à mão, conta-guia e borla de algodão. Também pode ser usado no pescoço.",
     "uso": "Japamala"
   },
   {

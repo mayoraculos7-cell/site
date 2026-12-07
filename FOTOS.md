@@ -71,7 +71,7 @@
 | Pulseira de 7 Nós | `pulseira-de-7-nos.jpg` |
 | Pulseira de Hematita | `pulseira-de-hematita.jpg` |
 | Colar de São Jorge | `colar-de-sao-jorge.jpg` |
-| Pulseira de Cornalina | `pulseira-de-cornalina.jpg` |
+| Pulseira de Jaspe Vermelha | `pulseira-de-jaspe-vermelha.jpg` |
 | Pulseira de Olho de Tigre | `pulseira-de-olho-de-tigre.jpg` |
 | Pulseira de Zé Pilintra | `pulseira-ze-pilintra.jpg` |
 | Pulseira de Iansã | `pulseira-de-iansa.jpg` |
