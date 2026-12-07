@@ -1199,15 +1199,15 @@
       {
         "nome": "Único",
         "tamanho": "",
-        "preco": null,
+        "preco": 35.9,
         "peso_g": 30
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "pulseira-de-olho-de-tigre",
     "mais_pedido": false,
-    "preco_min": null,
+    "preco_min": 35.9,
     "descricao": "Pulseira de olho de tigre, pedra natural em tons de dourado e marrom, com um brilho que se move com a luz. Tradicionalmente usada como amuleto contra o mau-olhado e para trazer foco e confiança."
   },
   {
@@ -1221,15 +1221,15 @@
       {
         "nome": "Único",
         "tamanho": "Ajustável",
-        "preco": null,
+        "preco": 15.9,
         "peso_g": 30
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "pulseira-ze-pilintra",
     "mais_pedido": false,
-    "preco_min": null,
+    "preco_min": 15.9,
     "descricao": "Pulseira de nós em vermelho e branco, as cores de Seu Zé Pilintra. Guia da Umbanda ligado à alegria, à proteção e à sabedoria das ruas, ele é chamado quando a gente quer caminhos abertos e leveza pra seguir. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
   },
   {
@@ -1243,15 +1243,15 @@
       {
         "nome": "Único",
         "tamanho": "Ajustável",
-        "preco": null,
+        "preco": 15.9,
         "peso_g": 30
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "pulseira-de-iansa",
     "mais_pedido": false,
-    "preco_min": null,
+    "preco_min": 15.9,
     "descricao": "Pulseira de nós vermelha, a cor de Iansã, orixá dos ventos e das tempestades. Guerreira, ela representa a coragem, a proteção contra o mau-olhado e as transformações que abrem novos caminhos. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
   },
   {
@@ -1261,7 +1261,7 @@
     "variantes": [
       {
         "nome": "Único",
-        "tamanho": "Vidro",
+        "tamanho": "18 × 9 cm (aprox.)",
         "preco": 19.9,
         "peso_g": 450
       }
@@ -1271,7 +1271,7 @@
     "slug": "porta-vela-7-dias",
     "mais_pedido": false,
     "preco_min": 19.9,
-    "descricao": "Porta-vela de vidro para vela de 7 dias. O cilindro protege a chama do vento e segura a parafina, pra vela queimar com segurança e por igual até o fim.",
+    "descricao": "Porta-vela de vidro no tamanho certo para a vela de 7 dias, com cerca de 18 cm de altura e 9 cm de diâmetro. O cilindro protege a chama do vento e segura a parafina, pra vela queimar com segurança e por igual até o fim.",
     "uso": "Porta-vela"
   }
 ]
