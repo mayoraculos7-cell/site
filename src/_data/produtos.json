@@ -1,1141 +1,1277 @@
 [
- {
-  "nome": "Banho de Proteção",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-protecao",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Prosperidade e Abundância",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "prosperidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-prosperidade-e-abundancia",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Pomba Gira",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-pombagira",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Paz e Serenidade",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-paz-e-serenidade",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Cura",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "cura"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-cura",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0,
-  "descricao": "Um banho de limpeza voltado para o emocional. Ajuda a cuidar do que dói por dentro e a equilibrar as emoções."
- },
- {
-  "nome": "Banho Abre Caminhos",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "abre-caminhos"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-abre-caminhos",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": true,
-  "preco_min": 18.0,
-  "descricao": "Para quando a vida parece parada no mesmo lugar. O Banho Abre Caminhos tira o que está travando e dá movimento ao que você quer que aconteça."
- },
- {
-  "nome": "Banho de Limpeza Mental",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "limpeza"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-limpeza-mental",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": true,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Limpeza",
-  "slug": "banho-de-limpeza",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "limpeza"
-  ],
-  "descricao": "Para limpar as suas próprias energias densas, aquilo que vai acumulando em você no dia a dia.",
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Descarrego",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "limpeza"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-descarrego",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0,
-  "descricao": "Para tirar o que vem de fora: as energias que você pega de ambientes e de outras pessoas."
- },
- {
-  "nome": "Banho de Iemanjá",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-iemanja",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho Corta Inveja",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-corta-inveja",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho de Amor e Sedução",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Ervas secas",
-    "tamanho": "13 g",
-    "preco": 18.0,
-    "peso_g": 40
-   },
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "slug": "banho-de-amor-e-seducao",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 18.0
- },
- {
-  "nome": "Banho Equilíbrio da Alma",
-  "slug": "banho-equilibrio-da-alma",
-  "categoria": "Banhos de ervas",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "descricao": "Para acalmar a mente e trazer de volta o seu equilíbrio.",
-  "variantes": [
-   {
-    "nome": "Pronto",
-    "tamanho": "500 ml",
-    "preco": 29.9,
-    "peso_g": 560
-   }
-  ],
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 29.9
- },
- {
-  "nome": "Defumação de Limpeza e Proteção",
-  "categoria": "Incensos e defumação",
-  "intencoes": [
-   "limpeza",
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "15 g",
-    "preco": 29.9,
-    "peso_g": 40
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "defumacao-de-limpeza-e-protecao",
-  "mais_pedido": false,
-  "preco_min": 29.9,
-  "uso": "Defumação"
- },
- {
-  "nome": "Perfume de Encantamento",
-  "categoria": "Perfumes",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "10 ml",
-    "preco": 55,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "perfume-de-encantamento",
-  "mais_pedido": false,
-  "preco_min": 55
- },
- {
-  "nome": "Perfume Chama-Dinheiro",
-  "categoria": "Perfumes",
-  "intencoes": [
-   "prosperidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "10 ml",
-    "preco": 12,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "perfume-chama-dinheiro",
-  "mais_pedido": false,
-  "preco_min": 12
- },
- {
-  "nome": "Perfume Faz Querer Quem Não Me Quer",
-  "categoria": "Perfumes",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "10 ml",
-    "preco": 12,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "perfume-faz-querer-quem-nao-me-quer",
-  "mais_pedido": false,
-  "preco_min": 12
- },
- {
-  "nome": "Perfume Vagina Poderosa",
-  "categoria": "Perfumes",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "40 ml",
-    "preco": 45,
-    "peso_g": 120
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "perfume-vagina-poderosa",
-  "mais_pedido": false,
-  "preco_min": 45
- },
- {
-  "nome": "Perfume Vagina Selvagem",
-  "categoria": "Perfumes",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "10 ml",
-    "preco": 12,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "perfume-vagina-selvagem",
-  "mais_pedido": false,
-  "preco_min": 12
- },
- {
-  "nome": "Perfume Chora nos Meus Pés",
-  "categoria": "Perfumes",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "10 ml",
-    "preco": 12,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "perfume-chora-nos-meus-pes",
-  "mais_pedido": false,
-  "preco_min": 12
- },
- {
-  "nome": "Incenso em Cone Patchouli",
-  "categoria": "Incensos e defumação",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Golden India",
-    "preco": 22,
-    "peso_g": 80
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "incenso-em-cone-patchouli",
-  "mais_pedido": false,
-  "preco_min": 22
- },
- {
-  "nome": "Incenso em Cone Lavanda",
-  "categoria": "Incensos e defumação",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Golden India",
-    "preco": 22,
-    "peso_g": 80
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "incenso-em-cone-lavanda",
-  "mais_pedido": false,
-  "preco_min": 22
- },
- {
-  "nome": "Incenso em Cone Nag Champa",
-  "categoria": "Incensos e defumação",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Golden India",
-    "preco": 22,
-    "peso_g": 80
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "incenso-em-cone-nag-champa",
-  "mais_pedido": false,
-  "preco_min": 22
- },
- {
-  "nome": "Incenso em Palito Orange",
-  "categoria": "Incensos e defumação",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Palito",
-    "preco": 7.9,
-    "peso_g": 40
-   }
-  ],
-  "estoque": 2,
-  "ativo": true,
-  "slug": "incenso-em-palito-orange",
-  "mais_pedido": false,
-  "preco_min": 7.9
- },
- {
-  "nome": "Incenso em Palito Iemanjá",
-  "categoria": "Incensos e defumação",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Palito",
-    "preco": 7.9,
-    "peso_g": 40
-   }
-  ],
-  "estoque": 2,
-  "ativo": true,
-  "slug": "incenso-em-palito-iemanja",
-  "mais_pedido": false,
-  "preco_min": 7.9
- },
- {
-  "nome": "Incenso em Palito Limpeza Espiritual",
-  "categoria": "Incensos e defumação",
-  "intencoes": [
-   "limpeza"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Palito",
-    "preco": 7.9,
-    "peso_g": 40
-   }
-  ],
-  "estoque": 5,
-  "ativo": true,
-  "slug": "incenso-em-palito-limpeza-espiritual",
-  "mais_pedido": false,
-  "preco_min": 7.9
- },
- {
-  "nome": "Incenso Artesanal",
-  "categoria": "Incensos e defumação",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "Palito com ervas secas",
-    "preco": 22,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "incenso-artesanal",
-  "mais_pedido": false,
-  "preco_min": 22
- },
- {
-  "nome": "Vela Abre Caminhos",
-  "categoria": "Velas de 7 dias",
-  "intencoes": [
-   "abre-caminhos"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "7 dias, aromática",
-    "preco": 16.9,
-    "peso_g": 278
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "vela-abre-caminhos",
-  "mais_pedido": false,
-  "preco_min": 16.9
- },
- {
-  "nome": "Vela Chama Dinheiro",
-  "categoria": "Velas de 7 dias",
-  "intencoes": [
-   "prosperidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "7 dias, aromática",
-    "preco": 16.9,
-    "peso_g": 278
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "vela-chama-dinheiro",
-  "mais_pedido": true,
-  "preco_min": 16.9
- },
- {
-  "nome": "Vela da Alegria",
-  "categoria": "Velas de 7 dias",
-  "intencoes": [
-   "alegria-e-vitalidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "7 dias, aromática",
-    "preco": 16.9,
-    "peso_g": 278
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "vela-da-alegria",
-  "mais_pedido": false,
-  "preco_min": 16.9
- },
- {
-  "nome": "Vela Paz e Equilíbrio",
-  "categoria": "Velas de 7 dias",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "7 dias, aromática",
-    "preco": 16.9,
-    "peso_g": 278
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "vela-paz-e-equilibrio",
-  "mais_pedido": false,
-  "preco_min": 16.9
- },
- {
-  "nome": "Vela da Harmonia",
-  "categoria": "Velas de 7 dias",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "7 dias, aromática",
-    "preco": 16.9,
-    "peso_g": 278
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "vela-da-harmonia",
-  "mais_pedido": false,
-  "preco_min": 16.9
- },
- {
-  "nome": "Vela da Bruxa",
-  "categoria": "Velas de 7 dias",
-  "intencoes": [
-   "intuicao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "7 dias, aromática",
-    "preco": 16.9,
-    "peso_g": 278
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "vela-da-bruxa",
-  "mais_pedido": false,
-  "preco_min": 16.9
- },
- {
-  "nome": "Vela Aromática Cereja e Avelã",
-  "categoria": "Velas aromáticas",
-  "intencoes": [],
-  "ativo": false,
-  "variantes": [
-   {
-    "nome": "Grande",
-    "tamanho": "300 g",
-    "preco": null,
-    "peso_g": 300
-   },
-   {
-    "nome": "Pequena",
-    "tamanho": "",
-    "preco": null,
-    "peso_g": 150
-   }
-  ],
-  "slug": "vela-aromatica-cereja-e-avela",
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": null
- },
- {
-  "nome": "Vela Aromática Champanhe Tostado",
-  "categoria": "Velas aromáticas",
-  "intencoes": [],
-  "ativo": false,
-  "variantes": [
-   {
-    "nome": "Grande",
-    "tamanho": "300 g",
-    "preco": null,
-    "peso_g": 300
-   },
-   {
-    "nome": "Pequena",
-    "tamanho": "",
-    "preco": null,
-    "peso_g": 150
-   }
-  ],
-  "slug": "vela-aromatica-champanhe-tostado",
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": null
- },
- {
-  "nome": "Vela Aromática Eucalipto",
-  "categoria": "Velas aromáticas",
-  "intencoes": [],
-  "ativo": false,
-  "variantes": [
-   {
-    "nome": "Grande",
-    "tamanho": "300 g",
-    "preco": null,
-    "peso_g": 300
-   },
-   {
-    "nome": "Pequena",
-    "tamanho": "",
-    "preco": null,
-    "peso_g": 150
-   }
-  ],
-  "slug": "vela-aromatica-eucalipto",
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": null
- },
- {
-  "nome": "Vela Aromática Flor de Lótus",
-  "categoria": "Velas aromáticas",
-  "intencoes": [],
-  "ativo": false,
-  "variantes": [
-   {
-    "nome": "Grande",
-    "tamanho": "300 g",
-    "preco": null,
-    "peso_g": 300
-   },
-   {
-    "nome": "Pequena",
-    "tamanho": "",
-    "preco": null,
-    "peso_g": 150
-   }
-  ],
-  "slug": "vela-aromatica-flor-de-lotus",
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": null
- },
- {
-  "nome": "Sabonete de Arruda",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "sabonete-de-arruda",
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete de Alfazema",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "sabonete-de-alfazema",
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete de Alecrim",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "alegria-e-vitalidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "sabonete-de-alecrim",
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete de Anil",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "limpeza"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "sabonete-de-anil",
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete da Sedução",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "amor-e-magnetismo"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "sabonete-da-seducao",
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete de 7 Ervas",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "sabonete-de-7-ervas",
-  "mais_pedido": true,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete de Canela",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "prosperidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "slug": "sabonete-de-canela",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Sabonete de Limpeza Profunda",
-  "categoria": "Sabonetes naturais",
-  "intencoes": [
-   "limpeza"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "50 g",
-    "preco": 15.9,
-    "peso_g": 60
-   }
-  ],
-  "slug": "sabonete-de-limpeza-profunda",
-  "ativo": true,
-  "estoque": null,
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Spray Sono Mais Tranquilo",
-  "categoria": "Sprays energéticos",
-  "intencoes": [
-   "paz-e-equilibrio"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "100 ml",
-    "preco": 25,
-    "peso_g": 150
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "spray-sono-mais-tranquilo",
-  "mais_pedido": false,
-  "preco_min": 25
- },
- {
-  "nome": "Spray Chave da Abundância",
-  "categoria": "Sprays energéticos",
-  "intencoes": [
-   "prosperidade"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "100 ml",
-    "preco": 25,
-    "peso_g": 150
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "spray-chave-da-abundancia",
-  "mais_pedido": false,
-  "preco_min": 25
- },
- {
-  "nome": "Spray Xô Olho Gordo",
-  "categoria": "Sprays energéticos",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "100 ml",
-    "preco": 25,
-    "peso_g": 150
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "spray-xo-olho-gordo",
-  "mais_pedido": false,
-  "preco_min": 25
- },
- {
-  "nome": "Spray Xô Energia Negativa",
-  "categoria": "Sprays energéticos",
-  "intencoes": [
-   "limpeza"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "100 ml",
-    "preco": 25,
-    "peso_g": 150
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "spray-xo-energia-negativa",
-  "mais_pedido": false,
-  "preco_min": 25
- },
- {
-  "nome": "Roll-on",
-  "categoria": "Roll-ons",
-  "intencoes": [],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "",
-    "preco": null,
-    "peso_g": 40
-   }
-  ],
-  "estoque": 0,
-  "ativo": false,
-  "slug": "roll-on",
-  "mais_pedido": false,
-  "preco_min": null
- },
- {
-  "nome": "Pulseira de 7 Nós",
-  "categoria": "Acessórios",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "",
-    "preco": 15.9,
-    "peso_g": 30
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "pulseira-de-7-nos",
-  "mais_pedido": false,
-  "preco_min": 15.9
- },
- {
-  "nome": "Pulseira de Hematita",
-  "categoria": "Acessórios",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "",
-    "preco": 25,
-    "peso_g": 40
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "pulseira-de-hematita",
-  "mais_pedido": false,
-  "preco_min": 25
- },
- {
-  "nome": "Colar de São Jorge",
-  "categoria": "Acessórios",
-  "intencoes": [
-   "protecao"
-  ],
-  "variantes": [
-   {
-    "nome": "Único",
-    "tamanho": "",
-    "preco": 35.9,
-    "peso_g": 40
-   }
-  ],
-  "estoque": null,
-  "ativo": true,
-  "slug": "colar-de-sao-jorge",
-  "mais_pedido": false,
-  "preco_min": 35.9
- }
+  {
+    "nome": "Banho de Proteção",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-protecao",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Prosperidade e Abundância",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-prosperidade-e-abundancia",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Pomba Gira",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-pombagira",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Paz e Serenidade",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-paz-e-serenidade",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Cura",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "cura"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-cura",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0,
+    "descricao": "Um banho de limpeza voltado para o emocional. Ajuda a cuidar do que dói por dentro e a equilibrar as emoções."
+  },
+  {
+    "nome": "Banho Abre Caminhos",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-abre-caminhos",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": true,
+    "preco_min": 18.0,
+    "descricao": "Para quando a vida parece parada no mesmo lugar. O Banho Abre Caminhos tira o que está travando e dá movimento ao que você quer que aconteça."
+  },
+  {
+    "nome": "Banho de Limpeza Mental",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-limpeza-mental",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": true,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Limpeza",
+    "slug": "banho-de-limpeza",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "limpeza"
+    ],
+    "descricao": "Para limpar as suas próprias energias densas, aquilo que vai acumulando em você no dia a dia.",
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Descarrego",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-descarrego",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0,
+    "descricao": "Para tirar o que vem de fora: as energias que você pega de ambientes e de outras pessoas."
+  },
+  {
+    "nome": "Banho de Iemanjá",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-iemanja",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho Corta Inveja",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-corta-inveja",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho de Amor e Sedução",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      },
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "slug": "banho-de-amor-e-seducao",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 18.0
+  },
+  {
+    "nome": "Banho Equilíbrio da Alma",
+    "slug": "banho-equilibrio-da-alma",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "descricao": "Para acalmar a mente e trazer de volta o seu equilíbrio.",
+    "variantes": [
+      {
+        "nome": "Pronto",
+        "tamanho": "500 ml",
+        "preco": 29.9,
+        "peso_g": 560
+      }
+    ],
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 29.9
+  },
+  {
+    "nome": "Defumação de Limpeza e Proteção",
+    "categoria": "Incensos e defumação",
+    "intencoes": [
+      "limpeza",
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "15 g",
+        "preco": 29.9,
+        "peso_g": 40
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "defumacao-de-limpeza-e-protecao",
+    "mais_pedido": false,
+    "preco_min": 29.9,
+    "uso": "Defumação"
+  },
+  {
+    "nome": "Perfume de Encantamento",
+    "categoria": "Perfumes",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 ml",
+        "preco": 55,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "perfume-de-encantamento",
+    "mais_pedido": false,
+    "preco_min": 55
+  },
+  {
+    "nome": "Perfume Chama-Dinheiro",
+    "categoria": "Perfumes",
+    "intencoes": [
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 ml",
+        "preco": 12,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "perfume-chama-dinheiro",
+    "mais_pedido": false,
+    "preco_min": 12
+  },
+  {
+    "nome": "Perfume Faz Querer Quem Não Me Quer",
+    "categoria": "Perfumes",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 ml",
+        "preco": 12,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "perfume-faz-querer-quem-nao-me-quer",
+    "mais_pedido": false,
+    "preco_min": 12
+  },
+  {
+    "nome": "Perfume Vagina Poderosa",
+    "categoria": "Perfumes",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "40 ml",
+        "preco": 45,
+        "peso_g": 120
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "perfume-vagina-poderosa",
+    "mais_pedido": false,
+    "preco_min": 45
+  },
+  {
+    "nome": "Perfume Vagina Selvagem",
+    "categoria": "Perfumes",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 ml",
+        "preco": 12,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "perfume-vagina-selvagem",
+    "mais_pedido": false,
+    "preco_min": 12
+  },
+  {
+    "nome": "Perfume Chora nos Meus Pés",
+    "categoria": "Perfumes",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 ml",
+        "preco": 12,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "perfume-chora-nos-meus-pes",
+    "mais_pedido": false,
+    "preco_min": 12
+  },
+  {
+    "nome": "Incenso em Cone Patchouli",
+    "categoria": "Incensos e defumação",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 cones · Golden India",
+        "preco": 22,
+        "peso_g": 80
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "incenso-em-cone-patchouli",
+    "mais_pedido": false,
+    "preco_min": 22,
+    "descricao": "Cones de patchouli da linha Golden India, da Sree Vani. Aroma terroso, intenso e marcante. São cones de refluxo: num incensário cascata, a fumaça desce como uma névoa. Também funcionam em incensário comum. Caixa com 10 cones."
+  },
+  {
+    "nome": "Incenso em Cone Lavanda",
+    "categoria": "Incensos e defumação",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 cones · Golden India",
+        "preco": 22,
+        "peso_g": 80
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "incenso-em-cone-lavanda",
+    "mais_pedido": false,
+    "preco_min": 22,
+    "descricao": "Cones de lavanda da linha Golden India, da Sree Vani. Aroma floral e suave, bom pra deixar o ambiente mais calmo antes de dormir ou meditar. Caixa com 10 cones."
+  },
+  {
+    "nome": "Incenso em Cone Nag Champa",
+    "categoria": "Incensos e defumação",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "10 cones · Golden India",
+        "preco": 22,
+        "peso_g": 80
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "incenso-em-cone-nag-champa",
+    "mais_pedido": false,
+    "preco_min": 22,
+    "descricao": "Cones de Nag Champa da linha Golden India, da Sree Vani. Aroma doce e amadeirado, o clássico dos templos indianos. São cones de refluxo: num incensário cascata, a fumaça desce como uma névoa. Também funcionam em incensário comum. Caixa com 10 cones."
+  },
+  {
+    "nome": "Incenso em Palito Orange",
+    "categoria": "Incensos e defumação",
+    "intencoes": [
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Palito artesanal · Sree Vani",
+        "preco": 7.9,
+        "peso_g": 40
+      }
+    ],
+    "estoque": 2,
+    "ativo": true,
+    "slug": "incenso-em-palito-orange",
+    "mais_pedido": false,
+    "preco_min": 7.9,
+    "descricao": "Incenso artesanal de laranja da linha Magical Manifest, da Sree Vani, feito à mão. Aroma cítrico e alegre, criado para a intenção Oportunidade: acenda quando quiser chamar novas chances e colocar a vida em movimento."
+  },
+  {
+    "nome": "Incenso em Palito Iemanjá",
+    "categoria": "Incensos e defumação",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Palito",
+        "preco": 7.9,
+        "peso_g": 40
+      }
+    ],
+    "estoque": 2,
+    "ativo": true,
+    "slug": "incenso-em-palito-iemanja",
+    "mais_pedido": false,
+    "preco_min": 7.9
+  },
+  {
+    "nome": "Incenso em Palito Limpeza Espiritual",
+    "categoria": "Incensos e defumação",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Palito",
+        "preco": 7.9,
+        "peso_g": 40
+      }
+    ],
+    "estoque": 5,
+    "ativo": true,
+    "slug": "incenso-em-palito-limpeza-espiritual",
+    "mais_pedido": false,
+    "preco_min": 7.9
+  },
+  {
+    "nome": "Incenso Artesanal",
+    "categoria": "Incensos e defumação",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Palito com ervas secas",
+        "preco": 22,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "incenso-artesanal",
+    "mais_pedido": false,
+    "preco_min": 22
+  },
+  {
+    "nome": "Vela Abre Caminhos",
+    "categoria": "Velas de 7 dias",
+    "intencoes": [
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "7 dias, aromática",
+        "preco": 16.9,
+        "peso_g": 278
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "vela-abre-caminhos",
+    "mais_pedido": false,
+    "preco_min": 16.9
+  },
+  {
+    "nome": "Vela Chama Dinheiro",
+    "categoria": "Velas de 7 dias",
+    "intencoes": [
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "7 dias, aromática",
+        "preco": 16.9,
+        "peso_g": 278
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "vela-chama-dinheiro",
+    "mais_pedido": true,
+    "preco_min": 16.9
+  },
+  {
+    "nome": "Vela da Alegria",
+    "categoria": "Velas de 7 dias",
+    "intencoes": [
+      "alegria-e-vitalidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "7 dias, aromática",
+        "preco": 16.9,
+        "peso_g": 278
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "vela-da-alegria",
+    "mais_pedido": false,
+    "preco_min": 16.9
+  },
+  {
+    "nome": "Vela Paz e Equilíbrio",
+    "categoria": "Velas de 7 dias",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "7 dias, aromática",
+        "preco": 16.9,
+        "peso_g": 278
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "vela-paz-e-equilibrio",
+    "mais_pedido": false,
+    "preco_min": 16.9
+  },
+  {
+    "nome": "Vela da Harmonia",
+    "categoria": "Velas de 7 dias",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "7 dias, aromática",
+        "preco": 16.9,
+        "peso_g": 278
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "vela-da-harmonia",
+    "mais_pedido": false,
+    "preco_min": 16.9
+  },
+  {
+    "nome": "Vela da Bruxa",
+    "categoria": "Velas de 7 dias",
+    "intencoes": [
+      "intuicao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "7 dias, aromática",
+        "preco": 16.9,
+        "peso_g": 278
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "vela-da-bruxa",
+    "mais_pedido": false,
+    "preco_min": 16.9
+  },
+  {
+    "nome": "Vela Aromática Cereja e Avelã",
+    "categoria": "Velas aromáticas",
+    "intencoes": [],
+    "ativo": false,
+    "variantes": [
+      {
+        "nome": "Grande",
+        "tamanho": "300 g",
+        "preco": null,
+        "peso_g": 300
+      },
+      {
+        "nome": "Pequena",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 150
+      }
+    ],
+    "slug": "vela-aromatica-cereja-e-avela",
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": null
+  },
+  {
+    "nome": "Vela Aromática Champanhe Tostado",
+    "categoria": "Velas aromáticas",
+    "intencoes": [],
+    "ativo": false,
+    "variantes": [
+      {
+        "nome": "Grande",
+        "tamanho": "300 g",
+        "preco": null,
+        "peso_g": 300
+      },
+      {
+        "nome": "Pequena",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 150
+      }
+    ],
+    "slug": "vela-aromatica-champanhe-tostado",
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": null
+  },
+  {
+    "nome": "Vela Aromática Eucalipto",
+    "categoria": "Velas aromáticas",
+    "intencoes": [],
+    "ativo": false,
+    "variantes": [
+      {
+        "nome": "Grande",
+        "tamanho": "300 g",
+        "preco": null,
+        "peso_g": 300
+      },
+      {
+        "nome": "Pequena",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 150
+      }
+    ],
+    "slug": "vela-aromatica-eucalipto",
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": null
+  },
+  {
+    "nome": "Vela Aromática Flor de Lótus",
+    "categoria": "Velas aromáticas",
+    "intencoes": [],
+    "ativo": false,
+    "variantes": [
+      {
+        "nome": "Grande",
+        "tamanho": "300 g",
+        "preco": null,
+        "peso_g": 300
+      },
+      {
+        "nome": "Pequena",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 150
+      }
+    ],
+    "slug": "vela-aromatica-flor-de-lotus",
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": null
+  },
+  {
+    "nome": "Sabonete de Arruda",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "sabonete-de-arruda",
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete de Alfazema",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "sabonete-de-alfazema",
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete de Alecrim",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "alegria-e-vitalidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "sabonete-de-alecrim",
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete de Anil",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "sabonete-de-anil",
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete da Sedução",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "sabonete-da-seducao",
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete de 7 Ervas",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "sabonete-de-7-ervas",
+    "mais_pedido": true,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete de Canela",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "slug": "sabonete-de-canela",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Sabonete de Limpeza Profunda",
+    "categoria": "Sabonetes naturais",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "50 g",
+        "preco": 15.9,
+        "peso_g": 60
+      }
+    ],
+    "slug": "sabonete-de-limpeza-profunda",
+    "ativo": true,
+    "estoque": null,
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Spray Sono Mais Tranquilo",
+    "categoria": "Sprays energéticos",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "100 ml",
+        "preco": 25,
+        "peso_g": 150
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "spray-sono-mais-tranquilo",
+    "mais_pedido": false,
+    "preco_min": 25
+  },
+  {
+    "nome": "Spray Chave da Abundância",
+    "categoria": "Sprays energéticos",
+    "intencoes": [
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "100 ml",
+        "preco": 25,
+        "peso_g": 150
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "spray-chave-da-abundancia",
+    "mais_pedido": false,
+    "preco_min": 25
+  },
+  {
+    "nome": "Spray Xô Olho Gordo",
+    "categoria": "Sprays energéticos",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "100 ml",
+        "preco": 25,
+        "peso_g": 150
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "spray-xo-olho-gordo",
+    "mais_pedido": false,
+    "preco_min": 25
+  },
+  {
+    "nome": "Spray Xô Energia Negativa",
+    "categoria": "Sprays energéticos",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "100 ml",
+        "preco": 25,
+        "peso_g": 150
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "spray-xo-energia-negativa",
+    "mais_pedido": false,
+    "preco_min": 25
+  },
+  {
+    "nome": "Roll-on",
+    "categoria": "Roll-ons",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 40
+      }
+    ],
+    "estoque": 0,
+    "ativo": false,
+    "slug": "roll-on",
+    "mais_pedido": false,
+    "preco_min": null
+  },
+  {
+    "nome": "Pulseira de 7 Nós",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": 15.9,
+        "peso_g": 30
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "pulseira-de-7-nos",
+    "mais_pedido": false,
+    "preco_min": 15.9
+  },
+  {
+    "nome": "Pulseira de Hematita",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": 25,
+        "peso_g": 40
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "pulseira-de-hematita",
+    "mais_pedido": false,
+    "preco_min": 25,
+    "descricao": "Pulseira de hematita, uma pedra natural rica em ferro. É o brilho metálico dela que faz parecer metal. Tradicionalmente usada para proteção e aterramento: manter os pés no chão e não carregar o peso da energia dos outros."
+  },
+  {
+    "nome": "Colar de São Jorge",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": 35.9,
+        "peso_g": 40
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "colar-de-sao-jorge",
+    "mais_pedido": false,
+    "preco_min": 35.9
+  },
+  {
+    "nome": "Pulseira de Cornalina",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "alegria-e-vitalidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 30
+      }
+    ],
+    "estoque": null,
+    "ativo": false,
+    "slug": "pulseira-de-cornalina",
+    "mais_pedido": false,
+    "preco_min": null,
+    "descricao": "Pulseira de cornalina, pedra natural da família da calcedônia, de tom vermelho-alaranjado. Usada como amuleto desde o Egito antigo, é tradicionalmente ligada à vitalidade, à coragem e à vontade de agir. Por ser pedra natural, a cor e os veios mudam de uma peça para outra."
+  },
+  {
+    "nome": "Japamala",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 60
+      }
+    ],
+    "estoque": null,
+    "ativo": false,
+    "slug": "japamala",
+    "mais_pedido": false,
+    "preco_min": null,
+    "descricao": "Colar de contas usado para contar repetições de mantras, orações ou afirmações durante a meditação: uma conta por repetição, até voltar à borla. Este tem contas de madeira laranja intercaladas com contas maiores pintadas à mão, conta-guia e borla de algodão. Também pode ser usado no pescoço ou enrolado no pulso.",
+    "uso": "Japamala"
+  },
+  {
+    "nome": "Pulseira de Olho de Tigre",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao",
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "",
+        "preco": null,
+        "peso_g": 30
+      }
+    ],
+    "estoque": null,
+    "ativo": false,
+    "slug": "pulseira-de-olho-de-tigre",
+    "mais_pedido": false,
+    "preco_min": null,
+    "descricao": "Pulseira de olho de tigre, pedra natural em tons de dourado e marrom, com um brilho que se move com a luz. Tradicionalmente usada como amuleto contra o mau-olhado e para trazer foco e confiança."
+  },
+  {
+    "nome": "Pulseira de Zé Pilintra",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "abre-caminhos",
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Ajustável",
+        "preco": null,
+        "peso_g": 30
+      }
+    ],
+    "estoque": null,
+    "ativo": false,
+    "slug": "pulseira-ze-pilintra",
+    "mais_pedido": false,
+    "preco_min": null,
+    "descricao": "Pulseira de nós em vermelho e branco, as cores de Seu Zé Pilintra. Guia da Umbanda ligado à alegria, à proteção e à sabedoria das ruas, ele é chamado quando a gente quer caminhos abertos e leveza pra seguir. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
+  },
+  {
+    "nome": "Pulseira de Iansã",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao",
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Ajustável",
+        "preco": null,
+        "peso_g": 30
+      }
+    ],
+    "estoque": null,
+    "ativo": false,
+    "slug": "pulseira-de-iansa",
+    "mais_pedido": false,
+    "preco_min": null,
+    "descricao": "Pulseira de nós vermelha, a cor de Iansã, orixá dos ventos e das tempestades. Guerreira, ela representa a coragem, a proteção contra o mau-olhado e as transformações que abrem novos caminhos. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
+  },
+  {
+    "nome": "Porta-Vela de 7 Dias",
+    "categoria": "Acessórios",
+    "intencoes": [],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Vidro",
+        "preco": 19.9,
+        "peso_g": 450
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "porta-vela-7-dias",
+    "mais_pedido": false,
+    "preco_min": 19.9,
+    "descricao": "Porta-vela de vidro para vela de 7 dias. O cilindro protege a chama do vento e segura a parafina, pra vela queimar com segurança e por igual até o fim.",
+    "uso": "Porta-vela"
+  }
 ]

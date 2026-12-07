@@ -71,5 +71,11 @@
 | Pulseira de 7 Nós | `pulseira-de-7-nos.jpg` |
 | Pulseira de Hematita | `pulseira-de-hematita.jpg` |
 | Colar de São Jorge | `colar-de-sao-jorge.jpg` |
+| Pulseira de Cornalina | `pulseira-de-cornalina.jpg` |
+| Pulseira de Olho de Tigre | `pulseira-de-olho-de-tigre.jpg` |
+| Pulseira de Zé Pilintra | `pulseira-ze-pilintra.jpg` |
+| Pulseira de Iansã | `pulseira-de-iansa.jpg` |
+| Japamala | `japamala.jpg` |
+| Porta-Vela de 7 Dias | `porta-vela-7-dias.jpg` |
 
 Produtos que ainda não estão à venda (velas aromáticas e roll-on) ganham nome de arquivo quando entrarem no catálogo.
