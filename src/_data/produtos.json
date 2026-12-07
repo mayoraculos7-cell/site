@@ -1156,15 +1156,15 @@
       {
         "nome": "Único",
         "tamanho": "",
-        "preco": null,
+        "preco": 35.9,
         "peso_g": 30
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "pulseira-de-agata-vermelha",
     "mais_pedido": false,
-    "preco_min": null,
+    "preco_min": 35.9,
     "descricao": "Pulseira de ágata vermelha, pedra natural da família da calcedônia, com contas translúcidas e brilhantes. Usada como amuleto desde a Antiguidade, a ágata vermelha é tradicionalmente ligada à energia, à coragem e à proteção, e ajuda a dar estabilidade nos dias agitados. Por ser pedra natural, cada conta tem pequenas variações de cor."
   },
   {
