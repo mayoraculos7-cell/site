@@ -1,0 +1,164 @@
+---
+permalink: /painel/
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pedidos · Mayoráculos7</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,400;1,62.5..100,400&display=swap" rel="stylesheet">
+<style>
+  :root{--roxo:#170A2E;--roxo2:#2a1650;--lilas:#d6c9ff;--lilas2:#eae0ff;--ouro:#D4A03C}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--lilas2);color:var(--roxo);font-family:"DM Sans",sans-serif;font-size:15px}
+  header{background:var(--roxo);color:var(--lilas2);padding:16px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2}
+  header img{width:40px}
+  h1{font-family:"Noto Serif Display",serif;font-stretch:62.5%;font-weight:400;text-transform:uppercase;font-size:28px;margin:0;letter-spacing:.5px}
+  h1 em{font-style:italic;color:var(--ouro)}
+  main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+  .entrar{background:#fff;border-radius:16px;padding:24px;max-width:380px;margin:40px auto;display:flex;flex-direction:column;gap:12px}
+  input{font:inherit;padding:12px 14px;border:1.5px solid var(--lilas);border-radius:12px;width:100%}
+  button,.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;background:var(--roxo);color:var(--lilas2);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn-claro{background:var(--lilas);color:var(--roxo)}
+  .btn-zap{background:#1f8f4e;color:#fff}
+  .filtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+  .filtros button{background:#fff;color:var(--roxo);white-space:nowrap;border:1.5px solid var(--lilas)}
+  .filtros button.ativo{background:var(--roxo);color:var(--lilas2);border-color:var(--roxo)}
+  .pedido{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+  .topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .id{font-weight:700;font-size:17px}
+  .data{font-size:13px;color:#6b5f86}
+  .chip{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:5px 10px;border-radius:999px;background:var(--lilas2)}
+  .chip.em_preparacao{background:#ffe9b8}.chip.enviado{background:#cfe3ff}.chip.entregue{background:#c9f0d6}.chip.cancelado{background:#f6d0d0}
+  .moto{background:var(--ouro);color:var(--roxo);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+  ul{margin:0;padding-left:18px}
+  .bloco{background:var(--lilas2);border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+  .acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .alerta{background:#f6d0d0;border-radius:12px;padding:10px;font-size:14px}
+  .vazio{text-align:center;padding:40px 10px;color:#6b5f86}
+  .erro{color:#a3122c;font-size:14px}
+  .rastreio{display:flex;gap:8px;width:100%}
+  .rastreio input{flex:1}
+</style>
+</head>
+<body>
+<header><img src="/assets/icone-dourado.png" alt=""><h1>Painel de <em>pedidos</em></h1></header>
+<main>
+  <form class="entrar" id="entrar" hidden>
+    <label for="senha">Senha do painel</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button>Entrar</button>
+    <p class="erro" id="erroEntrar"></p>
+  </form>
+  <div id="area" hidden>
+    <div class="filtros" id="filtros">
+      <button data-f="em_preparacao" class="ativo">A preparar</button>
+      <button data-f="enviado">Enviados</button>
+      <button data-f="entregue">Entregues</button>
+      <button data-f="aguardando_pagamento">Aguardando pagamento</button>
+      <button data-f="todos">Todos</button>
+    </div>
+    <div id="lista"></div>
+    <p style="text-align:center;margin-top:24px"><button class="btn-claro" id="sair">Sair</button></p>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  let senha = '';
+  try { senha = localStorage.getItem('m7painel') || ''; } catch (e) {}
+  let pedidos = [], filtro = 'em_preparacao';
+  const brl = (n) => 'R$ ' + Number(n).toFixed(2).replace('.', ',');
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const data = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const endereco = (c) => `${c.nome}\n${c.rua}, ${c.numero}${c.complemento ? ' (' + c.complemento + ')' : ''}\n${c.bairro} - ${c.cidade}/${c.uf}\nCEP ${c.cep}`;
+
+  async function api(metodo, corpo) {
+    const r = await fetch('/api/painel', { method: metodo, headers: { 'Content-Type': 'application/json', 'x-senha': senha }, body: corpo ? JSON.stringify(corpo) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) { sair(d.erro); throw new Error(d.erro); }
+    if (!r.ok) throw new Error(d.erro || 'Algo deu errado.');
+    return d;
+  }
+
+  function sair(msg) {
+    senha = ''; try { localStorage.removeItem('m7painel'); } catch (e) {}
+    $('#area').hidden = true; $('#entrar').hidden = false; $('#erroEntrar').textContent = msg || '';
+  }
+
+  async function carregar() {
+    $('#lista').innerHTML = '<p class="vazio">Carregando…</p>';
+    const d = await api('GET');
+    pedidos = d.pedidos; $('#entrar').hidden = true; $('#area').hidden = false; desenhar();
+  }
+
+  function desenhar() {
+    const lista = pedidos.filter((p) => filtro === 'todos' || p.status === filtro);
+    if (!lista.length) { $('#lista').innerHTML = '<p class="vazio">Nenhum pedido aqui.</p>'; return; }
+    $('#lista').innerHTML = lista.map((p) => {
+      const moto = p.frete.id === 'motoboy';
+      const c = p.cliente;
+      let acoes = '';
+      if (p.status === 'em_preparacao') {
+        acoes = moto
+          ? `<button data-acao="enviado" data-id="${p.id}">Saiu com o motoboy</button>`
+          : `<div class="rastreio"><input placeholder="Código de rastreio" data-codigo="${p.id}"><button data-acao="enviado" data-id="${p.id}">Marcar enviado</button></div>`;
+      } else if (p.status === 'enviado') {
+        acoes = `<button data-acao="entregue" data-id="${p.id}">Marcar entregue</button>`;
+      }
+      return `<article class="pedido">
+        <div class="topo"><div><div class="id">${esc(p.id)}</div><div class="data">${data(p.criado)}</div></div>
+          <div style="display:flex;gap:6px;align-items:center">${moto ? '<span class="moto">MOTOBOY</span>' : ''}<span class="chip ${p.status}">${esc(p.statusNome)}</span></div></div>
+        ${p.alerta ? `<div class="alerta">${esc(p.alerta)}</div>` : ''}
+        <ul>${p.itens.map((i) => `<li>${i.qtd}× ${esc(i.nome)}</li>`).join('')}</ul>
+        <div class="bloco"><b>${esc(c.nome)}</b> · CPF ${esc(c.cpf)}<br>${esc(c.email)} · ${esc(c.telefone)}<br><br>${esc(endereco(c)).replace(/\n/g, '<br>')}<br><br>
+          Frete: ${esc(p.frete.nome)} · ${brl(p.frete.preco)}<br><b>Total: ${brl(p.total)}</b>${p.pagamento?.forma ? ' · ' + esc(p.pagamento.forma) : ''}
+          ${p.rastreio ? `<br>Rastreio: <a href="https://www.melhorrastreio.com.br/rastreio/${encodeURIComponent(p.rastreio)}" target="_blank" rel="noopener">${esc(p.rastreio)}</a>` : ''}</div>
+        <div class="acoes">${acoes}
+          <button class="btn-claro" data-copiar="${p.id}">Copiar endereço</button>
+          <a class="btn btn-zap" href="${p.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div>
+        <p class="erro" data-erro="${p.id}"></p>
+      </article>`;
+    }).join('');
+  }
+
+  $('#entrar').addEventListener('submit', async (e) => {
+    e.preventDefault(); senha = $('#senha').value;
+    try { await carregar(); try { localStorage.setItem('m7painel', senha); } catch (e) {} } catch (err) {}
+  });
+  $('#sair').addEventListener('click', () => sair());
+  $('#filtros').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    filtro = b.dataset.f; document.querySelectorAll('#filtros button').forEach((x) => x.classList.toggle('ativo', x === b)); desenhar();
+  });
+  $('#lista').addEventListener('click', async (e) => {
+    const copiar = e.target.closest('[data-copiar]');
+    if (copiar) {
+      const p = pedidos.find((x) => x.id === copiar.dataset.copiar);
+      try { await navigator.clipboard.writeText(endereco(p.cliente)); copiar.textContent = 'Copiado ✓'; } catch (err) {}
+      return;
+    }
+    const b = e.target.closest('[data-acao]'); if (!b) return;
+    const id = b.dataset.id, acao = b.dataset.acao;
+    const campo = document.querySelector(`[data-codigo="${id}"]`);
+    const erro = document.querySelector(`[data-erro="${id}"]`);
+    b.disabled = true; erro.textContent = '';
+    try {
+      const d = await api('POST', { pedido: id, acao, rastreio: campo ? campo.value : '' });
+      const pergunta = d.emailEnviado ? 'Status atualizado e e-mail enviado. Quer avisar a cliente no WhatsApp também?' : 'Status atualizado, mas o e-mail não saiu (confira a chave do Brevo). Quer avisar a cliente no WhatsApp?';
+      if (d.whatsapp && confirm(pergunta)) window.open(d.whatsapp, '_blank');
+      await carregar();
+    } catch (err) { erro.textContent = err.message; b.disabled = false; }
+  });
+
+  if (senha) carregar().catch(() => {}); else $('#entrar').hidden = false;
+})();
+</script>
+</body>
+</html>

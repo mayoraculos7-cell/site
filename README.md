@@ -26,6 +26,10 @@ Site da loja (mayoraculos7.com.br), feito com [Eleventy](https://www.11ty.dev/) 
 | `CAIXA_CM` | Medidas da caixa padrão: altura,largura,comprimento (padrão `10,15,20`) |
 | `EMBALAGEM_PESO_G` | Peso da embalagem em gramas (padrão `150`) |
 | `CONTATO_EMAIL` | E-mail usado na identificação com o Melhor Envio |
+| `BREVO_API_KEY` | Chave da API do Brevo, para os e-mails automáticos |
+| `EMAIL_REMETENTE` | Remetente dos e-mails (padrão contato@mayoraculos7.com.br; o domínio precisa estar autenticado no Brevo) |
+| `LOJA_EMAIL` | Onde chega o aviso de pedido pago (padrão mayoraculos7@gmail.com) |
+| `PAINEL_SENHA` | Senha do painel de pedidos em /painel/ (mínimo 8 caracteres) |
 
 ## Segurança
 

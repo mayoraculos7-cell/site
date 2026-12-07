@@ -1,4 +1,5 @@
 import { conferirItens, opcoesDeFrete, resposta } from "../lib/loja.mjs";
+import { salvarPedido } from "../lib/pedidos.mjs";
 
 const obrigatorios = ["nome", "email", "telefone", "cpf", "cep", "rua", "numero", "bairro", "cidade", "uf"];
 
@@ -22,6 +23,24 @@ export default async (req) => {
 
     const site = process.env.SITE_URL || "https://mayoraculos7.com.br";
     const pedido = `M7-${Date.now().toString(36).toUpperCase()}`;
+    const subtotal = conferidos.reduce((s, i) => s + i.preco * i.qtd, 0);
+    const limpo = (v) => String(v || "").trim().slice(0, 120);
+    await salvarPedido({
+      id: pedido,
+      criado: new Date().toISOString(),
+      status: "aguardando_pagamento",
+      historico: [{ status: "aguardando_pagamento", em: new Date().toISOString() }],
+      cliente: {
+        nome: limpo(cliente.nome), email: limpo(cliente.email), telefone: limpo(cliente.telefone), cpf,
+        cep, rua: limpo(cliente.rua), numero: limpo(cliente.numero), complemento: limpo(cliente.complemento),
+        bairro: limpo(cliente.bairro), cidade: limpo(cliente.cidade), uf: limpo(cliente.uf).toUpperCase(),
+      },
+      itens: conferidos.map(({ slug, nome, preco, qtd }) => ({ slug, nome, preco, qtd })),
+      frete: escolhido,
+      subtotal,
+      total: Math.round((subtotal + escolhido.preco) * 100) / 100,
+    });
+
     const preferencia = {
       items: conferidos.map((i) => ({ id: i.slug, title: i.nome, quantity: i.qtd, unit_price: i.preco, currency_id: "BRL" })),
       shipments: { mode: "not_specified", cost: escolhido.preco },
