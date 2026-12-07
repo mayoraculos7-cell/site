@@ -1146,7 +1146,7 @@
     "preco_min": 35.9
   },
   {
-    "nome": "Pulseira de Jaspe Vermelha",
+    "nome": "Pulseira de Ágata Vermelha",
     "categoria": "Acessórios",
     "intencoes": [
       "alegria-e-vitalidade",
@@ -1162,10 +1162,10 @@
     ],
     "estoque": null,
     "ativo": false,
-    "slug": "pulseira-de-jaspe-vermelha",
+    "slug": "pulseira-de-agata-vermelha",
     "mais_pedido": false,
     "preco_min": null,
-    "descricao": "Pulseira de jaspe vermelha, pedra natural da família do quartzo. O vermelho vem do ferro presente na própria pedra. É tradicionalmente ligada à força, à coragem e à energia pra agir, e usada para manter os pés no chão em fases agitadas. Por ser pedra natural, cada conta tem pequenas variações de cor."
+    "descricao": "Pulseira de ágata vermelha, pedra natural da família da calcedônia, com contas translúcidas e brilhantes. Usada como amuleto desde a Antiguidade, a ágata vermelha é tradicionalmente ligada à energia, à coragem e à proteção, e ajuda a dar estabilidade nos dias agitados. Por ser pedra natural, cada conta tem pequenas variações de cor."
   },
   {
     "nome": "Japamala",
