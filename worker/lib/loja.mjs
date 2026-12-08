@@ -1,18 +1,8 @@
 // Funções compartilhadas: catálogo, cálculo de frete e respostas HTTP.
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import produtos from "../../src/_data/produtos.json";
 
-let cache = null;
+const cache = Object.fromEntries(produtos.map((p) => [p.slug, p]));
 export function catalogo() {
-  if (cache) return cache;
-  const caminhos = [
-    resolve(process.cwd(), "src/_data/produtos.json"),
-    resolve(process.cwd(), "../src/_data/produtos.json"),
-    "/var/task/src/_data/produtos.json",
-  ];
-  const achado = caminhos.find((c) => existsSync(c));
-  if (!achado) throw new Error("Catálogo não encontrado.");
-  cache = Object.fromEntries(JSON.parse(readFileSync(achado, "utf8")).map((p) => [p.slug, p]));
   return cache;
 }
 

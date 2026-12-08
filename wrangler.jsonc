@@ -1,0 +1,17 @@
+{
+  // Configuração do Cloudflare. As chaves (Mercado Pago, Melhor Envio, Brevo…)
+  // NÃO ficam aqui: vão no painel do Cloudflare, em Settings → Variables and Secrets.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mayoraculos7",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "kv_namespaces": [{ "binding": "PEDIDOS" }],
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

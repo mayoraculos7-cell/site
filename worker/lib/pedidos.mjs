@@ -1,5 +1,6 @@
-// Pedidos: guardados no Netlify Blobs, e-mails pelo Brevo e textos de aviso.
-import { getStore } from "@netlify/blobs";
+// Pedidos: guardados no Cloudflare KV, e-mails pelo Brevo e textos de aviso.
+let kv = null;
+export function usarArmazenamento(binding) { kv = binding; }
 
 export const STATUS = {
   aguardando_pagamento: "Aguardando pagamento",
@@ -9,21 +10,31 @@ export const STATUS = {
   cancelado: "Cancelado",
 };
 
-const loja = () => getStore({ name: "pedidos", consistency: "strong" });
+function loja() {
+  if (!kv) throw new Error("Armazenamento de pedidos não configurado.");
+  return kv;
+}
 
 export async function salvarPedido(p) {
-  await loja().setJSON(p.id, p);
+  await loja().put(p.id, JSON.stringify(p), { metadata: { status: p.status } });
   return p;
 }
 
 export async function lerPedido(id) {
-  return loja().get(id, { type: "json" });
+  if (!/^M7-[A-Z0-9]+$/.test(String(id))) return null;
+  return loja().get(String(id), { type: "json" });
 }
 
 export async function listarPedidos() {
   const s = loja();
-  const { blobs } = await s.list();
-  const todos = await Promise.all(blobs.map((b) => s.get(b.key, { type: "json" })));
+  const chaves = [];
+  let cursor;
+  do {
+    const r = await s.list({ prefix: "M7-", cursor });
+    chaves.push(...r.keys.map((k) => k.name));
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  const todos = await Promise.all(chaves.map((k) => s.get(k, { type: "json" })));
   return todos.filter(Boolean).sort((a, b) => (b.criado || "").localeCompare(a.criado || ""));
 }
 

@@ -1,6 +1,6 @@
 # Site da Mayoráculos 7
 
-Site da loja (mayoraculos7.com.br), feito com [Eleventy](https://www.11ty.dev/) e publicado no Netlify.
+Site da loja (mayoraculos7.com.br), feito com [Eleventy](https://www.11ty.dev/) e publicado no Cloudflare (Workers com arquivos estáticos).
 
 ## Onde fica cada coisa
 
@@ -11,9 +11,10 @@ Site da loja (mayoraculos7.com.br), feito com [Eleventy](https://www.11ty.dev/) 
 | Página inicial | `src/index.njk` |
 | Textos das políticas e páginas fixas | `src/*.md` |
 | Visual (cores, fontes, espaçamentos) | `src/assets/style.css` |
-| Cálculo de frete e pagamento | `netlify/functions/` e `netlify/lib/loja.mjs` |
+| Cálculo de frete, pagamento e painel de pedidos | `worker/api/` e `worker/lib/` (entrada em `worker/index.mjs`) |
+| Configuração do Cloudflare | `wrangler.jsonc` (os pedidos ficam no KV `PEDIDOS`, criado sozinho no primeiro deploy) |
 
-## Variáveis de ambiente (Netlify → Site configuration → Environment variables)
+## Variáveis (Cloudflare → Workers & Pages → mayoraculos7 → Settings → Variables and Secrets, tipo Secret)
 
 | Nome | Para quê |
 | --- | --- |
@@ -33,7 +34,7 @@ Site da loja (mayoraculos7.com.br), feito com [Eleventy](https://www.11ty.dev/) 
 
 ## Segurança
 
-Os preços do carrinho e o frete são sempre recalculados no servidor (`netlify/lib/loja.mjs`) antes de abrir o pagamento. Os dados de cartão ficam só no Mercado Pago.
+Os preços do carrinho e o frete são sempre recalculados no servidor (`worker/lib/loja.mjs`) antes de abrir o pagamento. Os dados de cartão ficam só no Mercado Pago.
 
 ## Rodar no computador
 
