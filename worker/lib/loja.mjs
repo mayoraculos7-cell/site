@@ -64,8 +64,27 @@ export async function opcoesDeFrete(cep, itens) {
   });
   if (!r.ok) throw new Error("Não foi possível calcular o frete agora. Tente de novo em instantes.");
   const servicos = await r.json();
+  // Só as transportadoras que a loja usa: SEDEX, Jadlog e Loggi (a mais barata de cada).
+  // "Centralizado" e "Coleta" ficam de fora porque exigem um ponto ou agendamento específico.
+  const empresaDe = (s) => {
+    const empresa = String(s.company?.name || "").toLowerCase();
+    const servico = String(s.name || "").toLowerCase();
+    if (/centralizado|coleta/.test(servico)) return null;
+    if (empresa.includes("correios") && servico.includes("sedex")) return "sedex";
+    if (empresa.includes("jadlog")) return "jadlog";
+    if (empresa.includes("loggi")) return "loggi";
+    return null;
+  };
+  const maisBarato = {};
   for (const s of servicos) {
     if (s.error || !s.price) continue;
+    const empresa = empresaDe(s);
+    if (!empresa) continue;
+    const preco = Number(s.custom_price || s.price);
+    if (maisBarato[empresa] && Number(maisBarato[empresa].custom_price || maisBarato[empresa].price) <= preco) continue;
+    maisBarato[empresa] = s;
+  }
+  for (const s of Object.values(maisBarato)) {
     const dias = Number(s.custom_delivery_time || s.delivery_time) + 2;
     opcoes.push({
       id: String(s.id),
