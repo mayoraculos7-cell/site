@@ -70,7 +70,10 @@ export default async (req) => {
       body: JSON.stringify(preferencia),
     });
     const d = await r.json();
-    if (!r.ok || !d.init_point) return resposta(502, { erro: "Não foi possível abrir o pagamento. Tente de novo." });
+    if (!r.ok || !d.init_point) {
+      console.error("Mercado Pago recusou a preferência:", r.status, d.message || d.error, JSON.stringify(d.cause || ""));
+      return resposta(502, { erro: "Não foi possível abrir o pagamento. Tente de novo.", codigo: `MP ${r.status}`, motivo: String(d.message || d.error || "").slice(0, 160) });
+    }
     return resposta(200, { url: d.init_point, pedido });
   } catch (e) {
     return resposta(400, { erro: e.message });
