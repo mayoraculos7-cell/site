@@ -96,8 +96,8 @@ export function mensagem(p, etapa) {
       assunto: `Seu pedido ${p.id} está a caminho 📦`,
       html: moldura("A caminho", `<p>Oi, ${nome}! Seu pedido <b>${id}</b> foi postado.</p>
         <p>Código de rastreio: <b>${esc(p.rastreio)}</b></p>
-        <p style="text-align:center;margin:22px 0"><a href="${link}" style="background:#170A2E;color:#eae0ff;text-decoration:none;padding:12px 22px;border-radius:999px;display:inline-block">Acompanhar a entrega</a></p>
-        <p style="font-size:13px;color:#413459">O rastreio pode levar até 1 dia útil para começar a mostrar as atualizações.</p>`),
+        <p style="text-align:center;margin:22px 0"><a href="${link}" target="_blank" rel="noopener" style="background:#170A2E;color:#eae0ff;text-decoration:none;padding:12px 22px;border-radius:999px;display:inline-block">Acompanhar a entrega</a></p>
+        <p style="font-size:13px;color:#413459">Se o botão não abrir, acesse <b>melhorrastreio.com.br</b> e digite o código acima. O rastreio pode levar até 1 dia útil para começar a mostrar as atualizações.</p>`),
       whatsapp: `Oi, ${primeiroNome(p)}! Seu pedido ${p.id} da Mayoráculos7 foi postado 📦 Código de rastreio: ${p.rastreio}\nAcompanhe aqui: ${link}`,
     };
   }
@@ -123,7 +123,8 @@ export function emailLoja(p) {
       <p style="margin-top:16px"><b>Cliente:</b> ${esc(c.nome)}<br>CPF: ${esc(c.cpf)}<br>E-mail: ${esc(c.email)}<br>WhatsApp: <a href="${zap}">${esc(c.telefone)}</a></p>
       <p><b>Entregar em:</b><br>${esc(enderecoTexto(c))}</p>
       <p><b>Frete escolhido:</b> ${esc(p.frete.nome)} (${esc(p.frete.prazo)})</p>
-      <p style="text-align:center;margin:22px 0"><a href="${site()}/painel/" style="background:#170A2E;color:#eae0ff;text-decoration:none;padding:12px 22px;border-radius:999px;display:inline-block">Abrir o painel de pedidos</a></p>`),
+      <p style="text-align:center;margin:22px 0 6px"><a href="${site()}/painel/" target="_blank" rel="noopener" style="background:#170A2E;color:#eae0ff;text-decoration:none;padding:12px 22px;border-radius:999px;display:inline-block">Abrir o painel de pedidos</a></p>
+      <p style="text-align:center;font-size:13px;color:#413459;margin:0">Se o botão não abrir, digite no navegador: <b>${esc(site().replace(/^https?:\/\//, ""))}/painel</b></p>`),
   };
 }
 
