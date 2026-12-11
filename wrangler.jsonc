@@ -15,5 +15,6 @@
   },
   "kv_namespaces": [{ "binding": "PEDIDOS" }],
   "keep_vars": true,
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
