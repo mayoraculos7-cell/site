@@ -16,7 +16,7 @@
   "kv_namespaces": [{ "binding": "PEDIDOS" }],
   // Valores que não são segredo. As chaves secretas ficam só no painel do Cloudflare.
   "vars": {
-    "SITE_URL": "https://site.cious-socialmedia.workers.dev",
+    "SITE_URL": "https://mayoraculos7.com.br",
     "LOJA_EMAIL": "mayoraculos7@gmail.com",
     "CEP_ORIGEM": "04413070",
     "MOTOBOY_PRECO": "40.00"
