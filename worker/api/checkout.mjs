@@ -25,21 +25,6 @@ export default async (req) => {
     const pedido = `M7-${Date.now().toString(36).toUpperCase()}`;
     const subtotal = conferidos.reduce((s, i) => s + i.preco * i.qtd, 0);
     const limpo = (v) => String(v || "").trim().slice(0, 120);
-    await salvarPedido({
-      id: pedido,
-      criado: new Date().toISOString(),
-      status: "aguardando_pagamento",
-      historico: [{ status: "aguardando_pagamento", em: new Date().toISOString() }],
-      cliente: {
-        nome: limpo(cliente.nome), email: limpo(cliente.email), telefone: limpo(cliente.telefone), cpf,
-        cep, rua: limpo(cliente.rua), numero: limpo(cliente.numero), complemento: limpo(cliente.complemento),
-        bairro: limpo(cliente.bairro), cidade: limpo(cliente.cidade), uf: limpo(cliente.uf).toUpperCase(),
-      },
-      itens: conferidos.map(({ slug, nome, preco, qtd }) => ({ slug, nome, preco, qtd })),
-      frete: escolhido,
-      subtotal,
-      total: Math.round((subtotal + escolhido.preco) * 100) / 100,
-    });
 
     const preferencia = {
       items: conferidos.map((i) => ({ id: i.slug, title: i.nome, quantity: i.qtd, unit_price: i.preco, currency_id: "BRL" })),
@@ -74,6 +59,22 @@ export default async (req) => {
       console.error("Mercado Pago recusou a preferência:", r.status, d.message || d.error, JSON.stringify(d.cause || ""));
       return resposta(502, { erro: "Não foi possível abrir o pagamento. Tente de novo.", codigo: `MP ${r.status}`, motivo: String(d.message || d.error || "").slice(0, 160) });
     }
+    await salvarPedido({
+      id: pedido,
+      criado: new Date().toISOString(),
+      status: "aguardando_pagamento",
+      historico: [{ status: "aguardando_pagamento", em: new Date().toISOString() }],
+      cliente: {
+        nome: limpo(cliente.nome), email: limpo(cliente.email), telefone: limpo(cliente.telefone), cpf,
+        cep, rua: limpo(cliente.rua), numero: limpo(cliente.numero), complemento: limpo(cliente.complemento),
+        bairro: limpo(cliente.bairro), cidade: limpo(cliente.cidade), uf: limpo(cliente.uf).toUpperCase(),
+      },
+      itens: conferidos.map(({ slug, nome, preco, qtd }) => ({ slug, nome, preco, qtd })),
+      frete: escolhido,
+      subtotal,
+      total: Math.round((subtotal + escolhido.preco) * 100) / 100,
+    });
+
     return resposta(200, { url: d.init_point, pedido });
   } catch (e) {
     return resposta(400, { erro: e.message });
