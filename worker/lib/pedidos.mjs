@@ -80,7 +80,7 @@ export function mensagem(p, etapa) {
         <p>${ehMotoboy(p) ? "Ele sai com o motoboy em até 2 dias úteis, e a gente te avisa quando sair." : "A gente posta em até 2 dias úteis e te manda o código de rastreio por aqui."}</p>
         ${listaItens(p)}
         <p style="margin-top:16px"><b>Entrega:</b><br>${esc(enderecoTexto(p.cliente))}</p>`),
-      whatsapp: `Oi, ${primeiroNome(p)}! Aqui é da Mayoráculos7 ✨ Recebemos seu pedido ${p.id} e ele já está em preparação. Logo te avisamos quando sair!`,
+      whatsapp: `Oi, ${primeiroNome(p)}! Aqui é da Mayoráculos7 ✨ Recebemos seu pedido e ele já está em preparação. Logo te mandaremos atualizações!\n\nObrigada pela sua compra 💜`,
     };
   }
   if (etapa === "enviado") {
