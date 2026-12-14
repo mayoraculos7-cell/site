@@ -43,6 +43,10 @@ eleventyExcludeFromCollections: true
   .alerta{background:#f6d0d0;border-radius:12px;padding:10px;font-size:14px}
   .vazio{text-align:center;padding:40px 10px;color:#6b5f86}
   .erro{color:#a3122c;font-size:14px}
+  .envio{width:100%;display:flex;flex-direction:column;gap:8px}
+  .opcoes-envio{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+  .opcoes-envio label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+  .opcoes-envio input{width:auto;padding:0;margin:0;accent-color:#170A2E}
   .rastreio{display:flex;gap:8px;width:100%}
   .rastreio input{flex:1}
 </style>
@@ -106,9 +110,13 @@ eleventyExcludeFromCollections: true
       const c = p.cliente;
       let acoes = '';
       if (p.status === 'em_preparacao') {
-        acoes = moto
-          ? `<button data-acao="enviado" data-id="${p.id}">Saiu com o motoboy</button>`
-          : `<div class="rastreio"><input placeholder="Código de rastreio" data-codigo="${p.id}"><button data-acao="enviado" data-id="${p.id}">Marcar enviado</button></div>`;
+        acoes = `<div class="envio">
+            <div class="opcoes-envio">
+              <label><input type="radio" name="envio-${p.id}" value="transportadora" ${moto ? '' : 'checked'}> Correios / transportadora</label>
+              <label><input type="radio" name="envio-${p.id}" value="motoboy" ${moto ? 'checked' : ''}> Motoboy</label>
+            </div>
+            <div class="rastreio"><input data-codigo="${p.id}" placeholder="${moto ? 'Link para acompanhar a corrida (opcional)' : 'Código de rastreio'}"><button data-acao="enviado" data-id="${p.id}">Marcar enviado</button></div>
+          </div>`;
       } else if (p.status === 'enviado') {
         acoes = `<button data-acao="entregue" data-id="${p.id}">Marcar entregue</button>`;
       }
@@ -119,6 +127,7 @@ eleventyExcludeFromCollections: true
         <ul>${p.itens.map((i) => `<li>${i.qtd}× ${esc(i.nome)}</li>`).join('')}</ul>
         <div class="bloco"><b>${esc(c.nome)}</b> · CPF ${esc(c.cpf)}<br>${esc(c.email)} · ${esc(c.telefone)}<br><br>${esc(endereco(c)).replace(/\n/g, '<br>')}<br><br>
           Frete: ${esc(p.frete.nome)} · ${brl(p.frete.preco)}<br><b>Total: ${brl(p.total)}</b>${p.pagamento?.forma ? ' · ' + esc(p.pagamento.forma) : ''}
+          ${p.envio === 'motoboy' ? `<br>Enviado de motoboy${p.linkEntrega ? `: <a href="${esc(p.linkEntrega)}" target="_blank" rel="noopener">acompanhar</a>` : ''}` : ''}
           ${p.rastreio ? `<br>Rastreio: <a href="https://www.melhorrastreio.com.br/rastreio/${encodeURIComponent(p.rastreio)}" target="_blank" rel="noopener">${esc(p.rastreio)}</a>` : ''}</div>
         <div class="acoes">${acoes}
           <button class="btn-claro" data-copiar="${p.id}">Copiar endereço</button>
@@ -137,6 +146,12 @@ eleventyExcludeFromCollections: true
     const b = e.target.closest('button'); if (!b) return;
     filtro = b.dataset.f; document.querySelectorAll('#filtros button').forEach((x) => x.classList.toggle('ativo', x === b)); desenhar();
   });
+  $('#lista').addEventListener('change', (e) => {
+    const r = e.target.closest('input[type="radio"][name^="envio-"]'); if (!r) return;
+    const id = r.name.slice(6);
+    const campo = document.querySelector(`[data-codigo="${id}"]`);
+    if (campo) { campo.value = ''; campo.placeholder = r.value === 'motoboy' ? 'Link para acompanhar a corrida (opcional)' : 'Código de rastreio'; }
+  });
   $('#lista').addEventListener('click', async (e) => {
     const copiar = e.target.closest('[data-copiar]');
     if (copiar) {
@@ -150,7 +165,10 @@ eleventyExcludeFromCollections: true
     const erro = document.querySelector(`[data-erro="${id}"]`);
     b.disabled = true; erro.textContent = '';
     try {
-      const d = await api('POST', { pedido: id, acao, rastreio: campo ? campo.value : '' });
+      const escolhido = document.querySelector(`input[name="envio-${id}"]:checked`);
+      const envio = escolhido ? escolhido.value : undefined;
+      const valor = campo ? campo.value.trim() : '';
+      const d = await api('POST', { pedido: id, acao, envio, rastreio: envio === 'motoboy' ? '' : valor, link: envio === 'motoboy' ? valor : '' });
       const pergunta = d.emailEnviado ? 'Status atualizado e e-mail enviado. Quer avisar a cliente no WhatsApp também?' : 'Status atualizado, mas o e-mail não saiu (confira a chave do Brevo). Quer avisar a cliente no WhatsApp?';
       if (d.whatsapp && confirm(pergunta)) window.open(d.whatsapp, '_blank');
       await carregar();

@@ -44,6 +44,8 @@ const site = () => process.env.SITE_URL || "https://mayoraculos7.com.br";
 const primeiroNome = (p) => String(p.cliente.nome).trim().split(/\s+/)[0];
 export const linkRastreio = (codigo) => `https://www.melhorrastreio.com.br/rastreio/${encodeURIComponent(codigo)}`;
 export const ehMotoboy = (p) => p.frete?.id === "motoboy";
+// Como o pedido saiu de fato (a loja pode mandar de motoboy mesmo quando a cliente escolheu transportadora).
+export const saiuDeMotoboy = (p) => p.envio === "motoboy" || (!p.envio && ehMotoboy(p));
 
 export function enderecoTexto(c) {
   return `${c.rua}, ${c.numero}${c.complemento ? ` (${c.complemento})` : ""} - ${c.bairro}, ${c.cidade}/${c.uf} - CEP ${c.cep}`;
@@ -84,11 +86,15 @@ export function mensagem(p, etapa) {
     };
   }
   if (etapa === "enviado") {
-    if (ehMotoboy(p)) {
+    if (saiuDeMotoboy(p)) {
+      const acompanhar = p.linkEntrega
+        ? `<p style="text-align:center;margin:22px 0 6px"><a href="${esc(p.linkEntrega)}" target="_blank" rel="noopener" style="background:#170A2E;color:#eae0ff;text-decoration:none;padding:12px 22px;border-radius:999px;display:inline-block">Acompanhar o motoboy</a></p>
+          <p style="text-align:center;font-size:13px;color:#413459;margin:0">Se o botão não abrir, copie este link: ${esc(p.linkEntrega)}</p>`
+        : "";
       return {
         assunto: `Seu pedido ${p.id} saiu para entrega 🛵`,
-        html: moldura("Saiu para entrega", `<p>Oi, ${nome}! Seu pedido <b>${id}</b> saiu com o motoboy e chega hoje no endereço:</p><p>${esc(enderecoTexto(p.cliente))}</p>`),
-        whatsapp: `Oi, ${primeiroNome(p)}! Seu pedido ${p.id} da Mayoráculos7 saiu com o motoboy e chega hoje 🛵✨`,
+        html: moldura("Saiu para entrega", `<p>Oi, ${nome}! Seu pedido <b>${id}</b> saiu com o motoboy e chega hoje no endereço:</p><p>${esc(enderecoTexto(p.cliente))}</p>${acompanhar}`),
+        whatsapp: `Oi, ${primeiroNome(p)}! Seu pedido ${p.id} da Mayoráculos7 saiu com o motoboy e chega hoje 🛵✨` + (p.linkEntrega ? `\nAcompanhe a entrega por aqui: ${p.linkEntrega}` : ""),
       };
     }
     const link = linkRastreio(p.rastreio);

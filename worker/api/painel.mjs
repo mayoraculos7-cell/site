@@ -26,14 +26,25 @@ export default async (req) => {
     return resposta(200, { pedidos });
   }
   if (req.method === "POST") {
-    const { pedido: id, acao, rastreio } = await req.json();
+    const { pedido: id, acao, rastreio, envio, link } = await req.json();
     const p = await lerPedido(String(id));
     if (!p) return resposta(404, { erro: "Pedido não encontrado." });
     if (!["em_preparacao", "enviado", "entregue", "cancelado"].includes(acao)) return resposta(400, { erro: "Ação inválida." });
-    if (acao === "enviado" && p.frete.id !== "motoboy") {
-      const codigo = String(rastreio || "").trim().toUpperCase();
-      if (!/^[A-Z0-9-]{6,40}$/.test(codigo)) return resposta(400, { erro: "Cole o código de rastreio." });
-      p.rastreio = codigo;
+    if (acao === "enviado") {
+      const porMotoboy = envio === "motoboy" || (!envio && p.frete.id === "motoboy");
+      if (porMotoboy) {
+        const url = String(link || "").trim();
+        if (url && (!/^https:\/\/[^\s<>"]+$/.test(url) || url.length > 500)) return resposta(400, { erro: "O link de acompanhamento precisa começar com https://" });
+        p.envio = "motoboy";
+        p.linkEntrega = url || null;
+        delete p.rastreio;
+      } else {
+        const codigo = String(rastreio || "").trim().toUpperCase();
+        if (!/^[A-Z0-9-]{6,40}$/.test(codigo)) return resposta(400, { erro: "Cole o código de rastreio." });
+        p.envio = "transportadora";
+        p.rastreio = codigo;
+        delete p.linkEntrega;
+      }
     }
     p.status = acao;
     p.historico.push({ status: acao, em: new Date().toISOString() });
