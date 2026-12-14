@@ -48,6 +48,8 @@ eleventyExcludeFromCollections: true
   .opcoes-envio label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
   .opcoes-envio input{width:auto;padding:0;margin:0;accent-color:#170A2E}
   .rastreio{display:flex;gap:8px;width:100%}
+  .avisar{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;width:100%}
+  .avisar input{width:auto;padding:0;margin:0;accent-color:#170A2E}
   .rastreio input{flex:1}
 </style>
 </head>
@@ -120,6 +122,7 @@ eleventyExcludeFromCollections: true
       } else if (p.status === 'enviado') {
         acoes = `<button data-acao="entregue" data-id="${p.id}">Marcar entregue</button>`;
       }
+      if (acoes) acoes += `<label class="avisar"><input type="checkbox" data-avisar="${p.id}" checked> Avisar a cliente por e-mail</label>`;
       return `<article class="pedido">
         <div class="topo"><div><div class="id">${esc(p.id)}</div><div class="data">${data(p.criado)}</div></div>
           <div style="display:flex;gap:6px;align-items:center">${moto ? '<span class="moto">MOTOBOY</span>' : ''}<span class="chip ${p.status}">${esc(p.statusNome)}</span></div></div>
@@ -168,7 +171,10 @@ eleventyExcludeFromCollections: true
       const escolhido = document.querySelector(`input[name="envio-${id}"]:checked`);
       const envio = escolhido ? escolhido.value : undefined;
       const valor = campo ? campo.value.trim() : '';
-      const d = await api('POST', { pedido: id, acao, envio, rastreio: envio === 'motoboy' ? '' : valor, link: envio === 'motoboy' ? valor : '' });
+      const caixa = document.querySelector(`[data-avisar="${id}"]`);
+      const avisar = caixa ? caixa.checked : true;
+      const d = await api('POST', { pedido: id, acao, envio, avisar, rastreio: envio === 'motoboy' ? '' : valor, link: envio === 'motoboy' ? valor : '' });
+      if (!avisar) { await carregar(); return; }
       const pergunta = d.emailEnviado ? 'Status atualizado e e-mail enviado. Quer avisar a cliente no WhatsApp também?' : 'Status atualizado, mas o e-mail não saiu (confira a chave do Brevo). Quer avisar a cliente no WhatsApp?';
       if (d.whatsapp && confirm(pergunta)) window.open(d.whatsapp, '_blank');
       await carregar();

@@ -26,7 +26,7 @@ export default async (req) => {
     return resposta(200, { pedidos });
   }
   if (req.method === "POST") {
-    const { pedido: id, acao, rastreio, envio, link } = await req.json();
+    const { pedido: id, acao, rastreio, envio, link, avisar = true } = await req.json();
     const p = await lerPedido(String(id));
     if (!p) return resposta(404, { erro: "Pedido não encontrado." });
     if (!["em_preparacao", "enviado", "entregue", "cancelado"].includes(acao)) return resposta(400, { erro: "Ação inválida." });
@@ -40,9 +40,10 @@ export default async (req) => {
         delete p.rastreio;
       } else {
         const codigo = String(rastreio || "").trim().toUpperCase();
-        if (!/^[A-Z0-9-]{6,40}$/.test(codigo)) return resposta(400, { erro: "Cole o código de rastreio." });
+        if (codigo && !/^[A-Z0-9-]{6,40}$/.test(codigo)) return resposta(400, { erro: "Esse código de rastreio parece incompleto." });
+        if (!codigo && avisar) return resposta(400, { erro: "Cole o código de rastreio, ou desmarque \"Avisar a cliente\"." });
         p.envio = "transportadora";
-        p.rastreio = codigo;
+        if (codigo) p.rastreio = codigo; else delete p.rastreio;
         delete p.linkEntrega;
       }
     }
@@ -50,8 +51,8 @@ export default async (req) => {
     p.historico.push({ status: acao, em: new Date().toISOString() });
     await salvarPedido(p);
     const m = mensagem(p, acao);
-    const enviado = m ? await enviarEmail(p.cliente.email, p.cliente.nome, m) : false;
-    return resposta(200, { ok: true, emailEnviado: enviado, whatsapp: m ? zap(p, m.whatsapp) : null });
+    const enviado = m && avisar ? await enviarEmail(p.cliente.email, p.cliente.nome, m) : false;
+    return resposta(200, { ok: true, avisou: Boolean(avisar), emailEnviado: enviado, whatsapp: m ? zap(p, m.whatsapp) : null });
   }
   return resposta(405, { erro: "Método não permitido." });
 };
