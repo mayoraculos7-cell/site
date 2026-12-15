@@ -15,16 +15,8 @@ layout: base.njk
 </section>
 <svg class="onda" viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-24px;position:relative"><path fill="#eae0ff" d="{{ onda }}"/></svg>
 
-<section id="intencoes" class="lilas" style="padding:24px 0 36px">
-  <h2 class="titulo conteudo" style="font-size:clamp(32px,5vw,52px);margin-bottom:18px">O que você quer <em>chamar</em> hoje?</h2>
-  <div class="circulos">
-    {% for i in site.intencoes %}
-    <a class="circulo" href="/intencao/{{ i.slug }}/"><span class="bola"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icone }}"/></svg></span>{{ i.nome }}</a>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="secao conteudo">
+<section class="lilas" style="padding:24px 0 8px">
+<div class="conteudo">
   <div class="cartao-escuro sobre-escuro" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     {% set fotoVirada = "banner-virada" if fotos["banner-virada"] else "kit-virada-de-chave" %}
     {{ foto(fotos, fotoVirada, "Kit Virada de Chave", "Foto: ritual da virada", "foto", "min-height:220px;border-radius:0;background:#2a1650;color:#d6c9ff;object-fit:cover", "(min-width: 900px) 50vw, 100vw") }}
@@ -35,6 +27,16 @@ layout: base.njk
       <a class="btn btn-ouro" href="/rituais-da-virada/">Ver os kits da virada</a>
       {% if site.dataLimiteVirada and site.dataLimiteVirada != "[data]" %}<p style="font-size:12px;color:#d6c9ff;text-align:center">Último dia para pedir e receber antes da virada: {{ site.dataLimiteVirada }}</p>{% endif %}
     </div>
+  </div>
+</div>
+</section>
+
+<section id="intencoes" class="lilas" style="padding:24px 0 36px">
+  <h2 class="titulo conteudo" style="font-size:clamp(32px,5vw,52px);margin-bottom:18px">O que você quer <em>chamar</em> hoje?</h2>
+  <div class="circulos">
+    {% for i in site.intencoes %}
+    <a class="circulo" href="/intencao/{{ i.slug }}/"><span class="bola"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ i.icone }}"/></svg></span>{{ i.nome }}</a>
+    {% endfor %}
   </div>
 </section>
 
