@@ -218,3 +218,5 @@ h1, h2, h3, p { margin: 0; }
 .busca-resultados .preco { font-family: inherit; font-size: 15px; white-space: nowrap; }
 .busca-resultados p { padding: 14px 10px; font-size: 14px; color: #413459; line-height: 1.5; }
 .busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+@media (min-width: 700px) { .destaque-inverso > :first-child { order: 2; } }
