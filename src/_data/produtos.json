@@ -61,6 +61,34 @@
     "uso": "Kit Corpo Fechado"
   },
   {
+    "nome": "Banho de Fartura + Perfume Chama Dinheiro",
+    "categoria": "Kits da virada",
+    "intencoes": [
+      "prosperidade",
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Banho de ervas secas + perfume",
+        "preco": 35.0,
+        "peso_g": 120
+      }
+    ],
+    "slug": "kit-fartura",
+    "ativo": false,
+    "estoque": null,
+    "novo": true,
+    "mais_pedido": false,
+    "preco_min": 35.0,
+    "uso": "Kit Fartura",
+    "descricao": "Para entrar em 2027 chamando fartura. O banho atrai prosperidade, abre caminhos para a abundância e multiplica as boas oportunidades. O perfume Chama Dinheiro leva essa energia com você no dia a dia, depois da virada.",
+    "contem": [
+      "Banho de Fartura: prosperidade, abundância e sucesso",
+      "Perfume Chama Dinheiro"
+    ]
+  },
+  {
     "nome": "Banho Virada de Chave",
     "categoria": "Banhos de ervas",
     "intencoes": [
