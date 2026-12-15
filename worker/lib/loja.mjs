@@ -36,6 +36,48 @@ const cepSPCapital = (cep) => {
   return (n >= 1000 && n <= 5999) || (n >= 8000 && n <= 8499);
 };
 
+// ---------- motoboy: preço por distância ----------
+// Coordenadas aproximadas do CEP (AwesomeAPI; se falhar, BrasilAPI).
+const cacheCoord = new Map();
+async function coordenadasDoCep(cep) {
+  if (cacheCoord.has(cep)) return cacheCoord.get(cep);
+  const tentar = async (url, ler) => {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(4000) });
+      if (!r.ok) return null;
+      const c = ler(await r.json());
+      const lat = Number(c?.lat), lng = Number(c?.lng);
+      return Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : null;
+    } catch { return null; }
+  };
+  const c =
+    (await tentar(`https://cep.awesomeapi.com.br/json/${cep}`, (j) => ({ lat: j.lat, lng: j.lng }))) ||
+    (await tentar(`https://brasilapi.com.br/api/cep/v2/${cep}`, (j) => ({ lat: j.location?.coordinates?.latitude, lng: j.location?.coordinates?.longitude })));
+  if (c) cacheCoord.set(cep, c);
+  return c;
+}
+// Distância em km pelas ruas (estimada: linha reta x 1,3).
+function distanciaKm(a, b) {
+  const rad = (g) => (g * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(h)) * 1.3;
+}
+// MOTOBOY_FAIXAS = "3:10,6:15,10:22,15:30" (até X km: R$ Y). Acima da última faixa: MOTOBOY_PRECO.
+export async function precoMotoboy(cep) {
+  const maximo = Number(process.env.MOTOBOY_PRECO);
+  if (!(maximo > 0) || !cepSPCapital(cep)) return null;
+  const faixas = String(process.env.MOTOBOY_FAIXAS || "")
+    .split(",").map((f) => f.split(":").map(Number))
+    .filter(([km, v]) => km > 0 && v > 0).sort((a, b) => a[0] - b[0]);
+  if (!faixas.length) return { preco: maximo };
+  const [origem, destino] = await Promise.all([coordenadasDoCep(process.env.CEP_ORIGEM), coordenadasDoCep(cep)]);
+  if (!origem || !destino) return { preco: maximo };
+  const km = distanciaKm(origem, destino);
+  const faixa = faixas.find(([ate]) => km <= ate);
+  return { preco: faixa ? faixa[1] : maximo, km };
+}
+
 // Calcula as opções de frete para os itens conferidos.
 export async function opcoesDeFrete(cep, itens) {
   if (!/^\d{8}$/.test(cep)) throw new Error("CEP inválido.");
@@ -93,9 +135,9 @@ export async function opcoesDeFrete(cep, itens) {
       preco: Number(s.custom_price || s.price),
     });
   }
-  const motoboy = Number(process.env.MOTOBOY_PRECO);
-  if (motoboy > 0 && cepSPCapital(cep)) {
-    opcoes.unshift({ id: "motoboy", nome: "Motoboy (São Paulo capital)", prazo: "sai em até 2 dias úteis", preco: motoboy });
+  const moto = await precoMotoboy(cep);
+  if (moto) {
+    opcoes.unshift({ id: "motoboy", nome: "Motoboy (São Paulo capital)", prazo: "sai em até 2 dias úteis", preco: moto.preco });
   }
   if (!opcoes.length) throw new Error("Não encontramos frete para esse CEP. Fale com a gente pelo WhatsApp.");
   return opcoes.sort((a, b) => a.preco - b.preco);

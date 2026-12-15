@@ -19,7 +19,8 @@
     "SITE_URL": "https://mayoraculos7.com.br",
     "LOJA_EMAIL": "mayoraculos7@gmail.com",
     "CEP_ORIGEM": "04413070",
-    "MOTOBOY_PRECO": "40.00"
+    "MOTOBOY_PRECO": "40.00",
+    "MOTOBOY_FAIXAS": "3:10,6:15,10:22,15:30"
   },
   "keep_vars": true,
   "workers_dev": true,
