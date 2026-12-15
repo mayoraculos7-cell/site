@@ -134,6 +134,29 @@
     "descricao": "O banho do Kit Corpo Fechado, agora também sozinho. Paz, equilíbrio e proteção: para tomar no dia 1º de janeiro e começar 2027 com a mente leve e o corpo fechado contra o que vem de fora."
   },
   {
+    "nome": "Banho de Fartura",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "prosperidade",
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "Ervas secas · 1 banho",
+        "preco": 22.0,
+        "peso_g": 40
+      }
+    ],
+    "slug": "banho-de-fartura",
+    "ativo": true,
+    "estoque": null,
+    "novo": true,
+    "mais_pedido": false,
+    "preco_min": 22.0,
+    "descricao": "O banho do Kit Fartura 2027, agora também sozinho. Prosperidade, abundância e sucesso: atrai fartura, abre caminhos para a prosperidade e multiplica as boas oportunidades. Para entrar no ano novo chamando o que é seu."
+  },
+  {
     "nome": "Banho de Despertar do Amor",
     "categoria": "Banhos de ervas",
     "intencoes": [
