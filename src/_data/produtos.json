@@ -189,7 +189,8 @@
     "estoque": null,
     "mais_pedido": false,
     "preco_min": 18.0,
-    "descricao": "Um banho de limpeza voltado para o emocional. Ajuda a cuidar do que dói por dentro e a equilibrar as emoções."
+    "descricao": "Um banho de limpeza voltado para o emocional. Ajuda a cuidar do que dói por dentro e a equilibrar as emoções.",
+    "novo": true
   },
   {
     "nome": "Banho Abre Caminhos",
@@ -322,7 +323,8 @@
     "ativo": true,
     "estoque": null,
     "mais_pedido": false,
-    "preco_min": 18.0
+    "preco_min": 18.0,
+    "novo": true
   },
   {
     "nome": "Banho Corta Inveja",
@@ -348,7 +350,8 @@
     "ativo": true,
     "estoque": null,
     "mais_pedido": false,
-    "preco_min": 18.0
+    "preco_min": 18.0,
+    "novo": true
   },
   {
     "nome": "Banho de Amor e Sedução",
@@ -417,7 +420,8 @@
     "slug": "defumacao-de-limpeza-e-protecao",
     "mais_pedido": false,
     "preco_min": 29.9,
-    "uso": "Defumação"
+    "uso": "Defumação",
+    "novo": true
   },
   {
     "nome": "Perfume de Encantamento",
@@ -497,7 +501,8 @@
     "ativo": true,
     "slug": "perfume-vagina-poderosa",
     "mais_pedido": false,
-    "preco_min": 45
+    "preco_min": 45,
+    "novo": true
   },
   {
     "nome": "Perfume Vagina Selvagem",
@@ -517,7 +522,8 @@
     "ativo": true,
     "slug": "perfume-vagina-selvagem",
     "mais_pedido": false,
-    "preco_min": 12
+    "preco_min": 12,
+    "novo": true
   },
   {
     "nome": "Perfume Chora nos Meus Pés",
@@ -537,7 +543,8 @@
     "ativo": true,
     "slug": "perfume-chora-nos-meus-pes",
     "mais_pedido": false,
-    "preco_min": 12
+    "preco_min": 12,
+    "novo": true
   },
   {
     "nome": "Incenso em Cone Patchouli",
@@ -612,7 +619,8 @@
     "ativo": true,
     "slug": "incenso-em-palito-iemanja",
     "mais_pedido": false,
-    "preco_min": 7.9
+    "preco_min": 7.9,
+    "novo": true
   },
   {
     "nome": "Incenso em Palito Limpeza Espiritual",
@@ -632,7 +640,8 @@
     "ativo": true,
     "slug": "incenso-em-palito-limpeza-espiritual",
     "mais_pedido": false,
-    "preco_min": 7.9
+    "preco_min": 7.9,
+    "novo": true
   },
   {
     "nome": "Incenso Artesanal de Laranja",
@@ -1007,7 +1016,8 @@
     "ativo": true,
     "estoque": null,
     "mais_pedido": false,
-    "preco_min": 15.9
+    "preco_min": 15.9,
+    "novo": true
   },
   {
     "nome": "Sabonete de Limpeza Profunda",
@@ -1025,7 +1035,7 @@
     ],
     "slug": "sabonete-de-limpeza-profunda",
     "ativo": true,
-    "estoque": null,
+    "estoque": 0,
     "mais_pedido": false,
     "preco_min": 15.9
   },
@@ -1146,7 +1156,8 @@
     "slug": "pulseira-de-7-nos",
     "mais_pedido": false,
     "preco_min": 15.9,
-    "descricao": "Pulseira vermelha de 7 nós, um dos amuletos de proteção mais conhecidos. Os sete nós são amarrados como pedidos de proteção contra o mau-olhado, a inveja e as energias pesadas do dia a dia. Ajustável, com fecho de correr."
+    "descricao": "Pulseira vermelha de 7 nós, um dos amuletos de proteção mais conhecidos. Os sete nós são amarrados como pedidos de proteção contra o mau-olhado, a inveja e as energias pesadas do dia a dia. Ajustável, com fecho de correr.",
+    "novo": true
   },
   {
     "nome": "Pulseira de Hematita",
@@ -1188,7 +1199,8 @@
     "slug": "colar-de-sao-jorge",
     "mais_pedido": false,
     "preco_min": 35.9,
-    "descricao": "Colar com medalha de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia, até no banho."
+    "descricao": "Colar com medalha de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia, até no banho.",
+    "novo": true
   },
   {
     "nome": "Pulseira de São Jorge",
@@ -1209,7 +1221,8 @@
     "slug": "pulseira-de-sao-jorge",
     "mais_pedido": false,
     "preco_min": 35.9,
-    "descricao": "Pulseira com medalha vazada de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente achatada e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia. Tem extensor para ajustar no pulso."
+    "descricao": "Pulseira com medalha vazada de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente achatada e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia. Tem extensor para ajustar no pulso.",
+    "novo": true
   },
   {
     "nome": "Patuá da Sorte",
@@ -1299,7 +1312,8 @@
     "slug": "pulseira-de-agata-vermelha",
     "mais_pedido": false,
     "preco_min": 35.9,
-    "descricao": "Pulseira de ágata vermelha, pedra natural da família da calcedônia, com contas translúcidas e brilhantes. Usada como amuleto desde a Antiguidade, a ágata vermelha é tradicionalmente ligada à energia, à coragem e à proteção, e ajuda a dar estabilidade nos dias agitados. Por ser pedra natural, cada conta tem pequenas variações de cor."
+    "descricao": "Pulseira de ágata vermelha, pedra natural da família da calcedônia, com contas translúcidas e brilhantes. Usada como amuleto desde a Antiguidade, a ágata vermelha é tradicionalmente ligada à energia, à coragem e à proteção, e ajuda a dar estabilidade nos dias agitados. Por ser pedra natural, cada conta tem pequenas variações de cor.",
+    "novo": true
   },
   {
     "nome": "Japamala",
@@ -1321,7 +1335,8 @@
     "mais_pedido": false,
     "preco_min": 108.0,
     "descricao": "Colar de contas usado para contar repetições de mantras, orações ou afirmações durante a meditação: uma conta por repetição, até voltar à borla. Este tem contas laranja intercaladas com contas maiores pintadas à mão, conta-guia e borla de algodão. Também pode ser usado no pescoço.",
-    "uso": "Japamala"
+    "uso": "Japamala",
+    "novo": true
   },
   {
     "nome": "Pulseira de Olho de Tigre",
@@ -1343,7 +1358,8 @@
     "slug": "pulseira-de-olho-de-tigre",
     "mais_pedido": false,
     "preco_min": 35.9,
-    "descricao": "Pulseira de olho de tigre, pedra natural em tons de dourado e marrom, com um brilho que se move com a luz. Tradicionalmente usada como amuleto contra o mau-olhado e para trazer foco e confiança."
+    "descricao": "Pulseira de olho de tigre, pedra natural em tons de dourado e marrom, com um brilho que se move com a luz. Tradicionalmente usada como amuleto contra o mau-olhado e para trazer foco e confiança.",
+    "novo": true
   },
   {
     "nome": "Pulseira de 7 Nós de Zé Pilintra",
@@ -1365,7 +1381,8 @@
     "slug": "pulseira-ze-pilintra",
     "mais_pedido": false,
     "preco_min": 15.9,
-    "descricao": "Pulseira de 7 nós em vermelho e branco, as cores de Seu Zé Pilintra: junta a proteção da pulseira de 7 nós com a energia dele. Guia da Umbanda ligado à alegria, à proteção e à sabedoria das ruas, ele é chamado quando a gente quer caminhos abertos e leveza pra seguir. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
+    "descricao": "Pulseira de 7 nós em vermelho e branco, as cores de Seu Zé Pilintra: junta a proteção da pulseira de 7 nós com a energia dele. Guia da Umbanda ligado à alegria, à proteção e à sabedoria das ruas, ele é chamado quando a gente quer caminhos abertos e leveza pra seguir. Ajustável, com fecho de correr. Vem num cartão que explica o significado.",
+    "novo": true
   },
   {
     "nome": "Pulseira de 7 Nós de Iansã",
@@ -1387,7 +1404,8 @@
     "slug": "pulseira-de-iansa",
     "mais_pedido": false,
     "preco_min": 15.9,
-    "descricao": "Pulseira de 7 nós vermelha, a cor de Iansã: junta a proteção da pulseira de 7 nós com a força da orixá dos ventos e das tempestades. Guerreira, ela representa a coragem, a proteção contra o mau-olhado e as transformações que abrem novos caminhos. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
+    "descricao": "Pulseira de 7 nós vermelha, a cor de Iansã: junta a proteção da pulseira de 7 nós com a força da orixá dos ventos e das tempestades. Guerreira, ela representa a coragem, a proteção contra o mau-olhado e as transformações que abrem novos caminhos. Ajustável, com fecho de correr. Vem num cartão que explica o significado.",
+    "novo": true
   },
   {
     "nome": "Porta-Vela de 7 Dias",
@@ -1407,6 +1425,7 @@
     "mais_pedido": false,
     "preco_min": 19.9,
     "descricao": "Porta-vela de vidro no tamanho certo para a vela de 7 dias, com cerca de 18 cm de altura e 9 cm de diâmetro. O cilindro protege a chama do vento e segura a parafina, pra vela queimar com segurança e por igual até o fim.",
-    "uso": "Porta-vela"
+    "uso": "Porta-vela",
+    "novo": true
   }
 ]
