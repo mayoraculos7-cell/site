@@ -1245,7 +1245,8 @@
     "mais_pedido": false,
     "preco_min": 5,
     "descricao": "Patuá com um trevo de quatro folhas, o símbolo da sorte, uma semente de olho-de-cabra e a Oração para o meu Anjo. Para levar com você e chamar boas oportunidades, com o seu anjo da guarda por perto. Pequenininho: cabe na carteira, na bolsa ou no bolso.",
-    "uso": "Patuá"
+    "uso": "Patuá",
+    "novo": true
   },
   {
     "nome": "Patuá de Iemanjá",
@@ -1268,7 +1269,8 @@
     "mais_pedido": false,
     "preco_min": 5,
     "descricao": "Patuá com a imagem de Iemanjá, a rainha do mar, uma semente de olho-de-cabra e a Oração para o meu Anjo. Para quem quer o acolhimento e a proteção dela por perto, com calma e equilíbrio no dia a dia. Pequenininho: cabe na carteira, na bolsa ou no bolso.",
-    "uso": "Patuá"
+    "uso": "Patuá",
+    "novo": true
   },
   {
     "nome": "Patuá Quebra Olho Grande",
@@ -1290,7 +1292,8 @@
     "mais_pedido": false,
     "preco_min": 5,
     "descricao": "Patuá contra a inveja e o olho grande, com oração de proteção e uma semente de olho-de-cabra. Para levar junto ao corpo e cortar a energia de quem deseja o que é seu. Pequenininho: cabe na carteira, na bolsa ou no bolso.",
-    "uso": "Patuá"
+    "uso": "Patuá",
+    "novo": true
   },
   {
     "nome": "Pulseira de Ágata Vermelha",
