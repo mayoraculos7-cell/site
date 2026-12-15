@@ -193,3 +193,7 @@ h1, h2, h3, p { margin: 0; }
 /* Aviso de recesso */
 .aviso-recesso{background:#D4A03C;color:#170A2E;font-size:13px;font-weight:700;text-align:center;padding:10px 16px;line-height:1.4}
 .aviso-recesso-carrinho{background:#eae0ff;border-left:4px solid #D4A03C;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;margin:0}
+
+.sugestao-amor{display:flex;gap:14px;align-items:flex-start;background:#170A2E;border-radius:16px;padding:14px;margin-top:8px}
+.sugestao-amor .olho{margin:0}
+.sugestao-amor[hidden]{display:none}

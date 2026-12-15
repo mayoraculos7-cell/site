@@ -165,6 +165,23 @@
         const mudar = (d) => { const todos = ler(); const alvo = todos.find((x) => x.slug === i.slug && x.variante === i.variante); alvo.qtd += d; salvar(todos.filter((x) => x.qtd > 0)); opcoesFrete = []; $('[data-opcoes]', pagCarrinho).innerHTML = ''; render(); };
         m.addEventListener('click', () => mudar(-1)); ma.addEventListener('click', () => mudar(1));
       });
+      // sugestão: banho do amor quando tem kit da virada no carrinho
+      const sug = $('[data-sugestao]', pagCarrinho);
+      const banho = porSlug['banho-despertar-do-amor'];
+      const temKit = itens.some((i) => porSlug[i.slug].categoria === 'Kits da virada');
+      const temBanho = itens.some((i) => i.slug === 'banho-despertar-do-amor');
+      if (sug && banho && banho.ativo && temKit && !temBanho) {
+        sug.hidden = false; sug.className = 'sugestao-amor'; sug.innerHTML = '';
+        const mini = (window.FOTOS || {})[banho.slug];
+        const ft = document.createElement('div'); ft.className = 'foto'; ft.style.cssText = 'flex:0 0 72px;height:72px;border-radius:12px;overflow:hidden';
+        if (mini) { const im = document.createElement('img'); im.src = mini; im.alt = ''; ft.appendChild(im); }
+        const tx = document.createElement('div'); tx.style.cssText = 'flex:1;display:flex;flex-direction:column;gap:4px';
+        const o = document.createElement('p'); o.className = 'olho'; o.style.color = '#D4A03C'; o.textContent = 'Quer chamar o amor em 2027?';
+        const d = document.createElement('p'); d.style.cssText = 'font-size:14px;line-height:1.5;color:#eae0ff'; d.textContent = 'Inclua o Banho de Despertar do Amor no seu ritual: ele abre os caminhos amorosos para o ano que começa.';
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ouro'; b.style.cssText = 'padding:8px 16px;min-height:0;font-size:14px;align-self:flex-start;margin-top:4px'; b.textContent = 'Incluir por ' + brl(banho.variantes[0].preco);
+        b.addEventListener('click', () => { adicionar(banho.slug, 0, 1); opcoesFrete = []; $('[data-opcoes]', pagCarrinho).innerHTML = ''; render(); });
+        tx.append(o, d, b); sug.append(ft, tx);
+      } else if (sug) { sug.hidden = true; }
       resumo();
     }
 

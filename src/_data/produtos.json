@@ -61,6 +61,29 @@
     "uso": "Kit Corpo Fechado"
   },
   {
+    "nome": "Banho de Despertar do Amor",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "amor-e-magnetismo",
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "13 g",
+        "preco": 18.0,
+        "peso_g": 40
+      }
+    ],
+    "slug": "banho-despertar-do-amor",
+    "ativo": true,
+    "estoque": null,
+    "novo": true,
+    "mais_pedido": false,
+    "preco_min": 18.0,
+    "descricao": "Um banho de abertura de caminhos para o amor. Para quem quer atrair um novo amor, reacender o que já existe ou abrir o coração para viver o amor de novo. Tira o que está travando a vida amorosa e deixa a sua energia leve, magnética e pronta para o que vem."
+  },
+  {
     "nome": "Banho de Proteção",
     "categoria": "Banhos de ervas",
     "intencoes": [

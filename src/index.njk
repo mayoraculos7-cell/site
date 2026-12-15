@@ -40,16 +40,16 @@ layout: base.njk
   </div>
 </section>
 
-{% set encantamento = produtos | porSlug("perfume-de-encantamento") %}
+{% set amor = produtos | porSlug("banho-despertar-do-amor") %}
 <section class="secao conteudo" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center">
-  {{ foto(fotos, "banner-encantamento" if fotos["banner-encantamento"] else "perfume-de-encantamento", "Perfume de Encantamento", "Foto: Perfume de Encantamento", "foto", "height:340px;border-radius:170px 170px 16px 16px;background:#d6c9ff", "(min-width: 900px) 50vw, 100vw") }}
+  {{ foto(fotos, "banho-despertar-do-amor", "Banho de Despertar do Amor", "Foto: Banho de Despertar do Amor", "foto", "height:340px;border-radius:170px 170px 16px 16px;background:#d6c9ff", "(min-width: 900px) 50vw, 100vw") }}
   <div style="display:flex;flex-direction:column;gap:14px">
-    <p class="olho">O nosso perfume</p>
-    <h2 class="titulo" style="font-size:clamp(40px,5vw,64px)">Perfume de <em>Encantamento</em></h2>
-    <p class="texto">Consagrado um a um pela May, para quem quer ser notada sem precisar dizer nada.</p>
+    <p class="olho">Novidade</p>
+    <h2 class="titulo" style="font-size:clamp(40px,5vw,64px)">Banho de <em>Despertar do Amor</em></h2>
+    <p class="texto">Abre os caminhos do amor: para atrair alguém novo, reacender o que já existe ou deixar o coração pronto para o que vem.</p>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-      <span class="serif" style="font-size:28px">{{ encantamento.preco_min | brl }}</span>
-      <a class="btn btn-escuro" href="/produto/perfume-de-encantamento/">Conhecer o Encantamento</a>
+      <span class="serif" style="font-size:28px">{{ amor.preco_min | brl }}</span>
+      <a class="btn btn-escuro" href="/produto/banho-despertar-do-amor/">Conhecer o banho</a>
     </div>
   </div>
 </section>

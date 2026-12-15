@@ -10,7 +10,7 @@ permalink: /rituais-da-virada/
   <p class="texto" style="position:relative">Dois rituais prontos: um no dia 31 para fechar 2026, outro no dia 1º para abrir 2027.</p>
   {% if site.dataLimiteVirada and site.dataLimiteVirada != "[data]" %}<p style="margin-top:22px;display:inline-block;background:#D4A03C;color:#170A2E;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;position:relative">Peça até {{ site.dataLimiteVirada }} para receber antes da virada</p>{% endif %}
 </section>
-{% from "macros.njk" import foto %}
+{% from "macros.njk" import foto, sugestaoAmor %}
 <section class="conteudo" style="padding:32px 20px 8px">
   <p class="olho" style="text-align:center;margin-bottom:8px">Kits da virada</p>
   <h2 class="titulo" style="text-align:center;font-size:clamp(32px,4vw,48px);margin-bottom:22px">Dia 31 você <em>fecha</em>. Dia 1º você <em>abre</em>.</h2>
@@ -35,6 +35,7 @@ permalink: /rituais-da-virada/
     <p class="olho">O ideal é fazer os dois</p>
     <p class="texto" style="font-size:14px">Primeiro a limpeza, depois a proteção: o <strong>Virada de Chave</strong> no dia 31 tira o peso de 2026, e o <strong>Corpo Fechado</strong> no dia 1º fecha o corpo para o ano que começa. Se preferir, você também pode escolher só um.</p>
   </div>
+  <div style="margin:14px auto 0;max-width:640px">{{ sugestaoAmor(produtos, fotos) }}</div>
 </section>
 <section class="conteudo" style="padding:8px 20px 32px">
 </section>

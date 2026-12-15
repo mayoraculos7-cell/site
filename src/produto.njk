@@ -8,7 +8,7 @@ permalink: "/produto/{{ p.slug }}/"
 eleventyComputed:
   title: "{{ p.nome }}"
 ---
-{% from "macros.njk" import foto %}
+{% from "macros.njk" import foto, sugestaoAmor %}
 {% set intencaoPrincipal = site.intencoes | porSlug(p.intencoes[0]) %}
 <div class="conteudo">
 <article class="produto" data-produto="{{ p.slug }}">
@@ -38,6 +38,7 @@ eleventyComputed:
       </div>
       {% endif %}
       <p style="font-size:12px;color:#413459">Postagem em até 2 dias úteis · Pix e cartão · Frete calculado no carrinho</p>
+      {% if p.categoria == "Kits da virada" %}{{ sugestaoAmor(produtos, fotos) }}{% endif %}
     {% endif %}
 
     {% set chaveUso = p.uso or p.categoria %}{% if site.comoUsar[chaveUso] %}
