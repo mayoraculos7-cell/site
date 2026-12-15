@@ -49,7 +49,10 @@
     "mais_pedido": false,
     "preco_min": 50.0,
     "descricao": "Para o dia 1º de janeiro: comece 2027 protegida. Paz, equilíbrio e proteção, para quem quer iniciar o ano com a mente leve, o emocional estável e o corpo fechado contra o que vem de fora.",
-    "saibaMais": {"titulo": "O que é um patuá?", "texto": "É um amuleto de proteção: um pequeno pacotinho fechado com elementos consagrados e uma oração ao Anjo da Guarda. Você leva junto ao corpo, na bolsa, na carteira ou no bolso, para manter a proteção por perto e afastar o que vem de fora. Não precisa abrir: ele funciona fechado, como o nome diz."},
+    "saibaMais": {
+      "titulo": "O que é um patuá?",
+      "texto": "É um amuleto de proteção: um pequeno pacotinho fechado com elementos consagrados e uma oração ao Anjo da Guarda. Você leva junto ao corpo, na bolsa, na carteira ou no bolso, para manter a proteção por perto e afastar o que vem de fora. Não precisa abrir: ele funciona fechado, como o nome diz."
+    },
     "contem": [
       "Banho Corpo Fechado: paz, equilíbrio e proteção",
       "Vela branca",
@@ -594,27 +597,6 @@
     "descricao": "Cones de Nag Champa da linha Golden India, da Sree Vani. Aroma doce e amadeirado, o clássico dos templos indianos. São cones de refluxo: num incensário cascata, a fumaça desce como uma névoa. Também funcionam em incensário comum. Caixa com 10 cones."
   },
   {
-    "nome": "Incenso em Palito Orange",
-    "categoria": "Incensos e defumação",
-    "intencoes": [
-      "abre-caminhos"
-    ],
-    "variantes": [
-      {
-        "nome": "Único",
-        "tamanho": "Palito artesanal · Sree Vani",
-        "preco": 7.9,
-        "peso_g": 40
-      }
-    ],
-    "estoque": 2,
-    "ativo": true,
-    "slug": "incenso-em-palito-orange",
-    "mais_pedido": false,
-    "preco_min": 7.9,
-    "descricao": "Incenso artesanal de laranja da linha Magical Manifest, da Sree Vani, feito à mão. Aroma cítrico e alegre, criado para a intenção Oportunidade: acenda quando quiser chamar novas chances e colocar a vida em movimento."
-  },
-  {
     "nome": "Incenso em Palito Iemanjá",
     "categoria": "Incensos e defumação",
     "intencoes": [],
@@ -653,22 +635,25 @@
     "preco_min": 7.9
   },
   {
-    "nome": "Incenso Artesanal",
+    "nome": "Incenso Artesanal de Laranja",
     "categoria": "Incensos e defumação",
-    "intencoes": [],
+    "intencoes": [
+      "abre-caminhos"
+    ],
     "variantes": [
       {
         "nome": "Único",
-        "tamanho": "Palito com ervas secas",
+        "tamanho": "Palito artesanal · Sree Vani",
         "preco": 22,
-        "peso_g": 60
+        "peso_g": 40
       }
     ],
     "estoque": null,
     "ativo": true,
     "slug": "incenso-artesanal",
     "mais_pedido": false,
-    "preco_min": 22
+    "preco_min": 22,
+    "descricao": "Incenso artesanal de laranja da linha Magical Manifest, da Sree Vani, feito à mão. Aroma cítrico e alegre, criado para a intenção Oportunidade: acenda quando quiser chamar novas chances e colocar a vida em movimento."
   },
   {
     "nome": "Vela Abre Caminhos",

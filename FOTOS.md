@@ -46,7 +46,7 @@
 | Incenso em Cone Patchouli | `incenso-em-cone-patchouli.jpg` |
 | Incenso em Cone Lavanda | `incenso-em-cone-lavanda.jpg` |
 | Incenso em Cone Nag Champa | `incenso-em-cone-nag-champa.jpg` |
-| Incenso em Palito Orange | `incenso-em-palito-orange.jpg` |
+| Incenso Artesanal de Laranja | `incenso-artesanal.png` |
 | Incenso em Palito Iemanjá | `incenso-em-palito-iemanja.jpg` |
 | Incenso em Palito Limpeza Espiritual | `incenso-em-palito-limpeza-espiritual.jpg` |
 | Incenso Artesanal | `incenso-artesanal.jpg` |
