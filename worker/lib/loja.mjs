@@ -37,22 +37,21 @@ const cepSPCapital = (cep) => {
 };
 
 // ---------- motoboy: preço por distância ----------
-// Coordenadas aproximadas do CEP (AwesomeAPI; se falhar, BrasilAPI).
+// Coordenadas aproximadas do CEP. Se não achar, o motoboy sai pelo preço cheio.
 const cacheCoord = new Map();
 async function coordenadasDoCep(cep) {
   if (cacheCoord.has(cep)) return cacheCoord.get(cep);
   const tentar = async (url, ler) => {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(4000) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(4000), headers: { Accept: "application/json", "User-Agent": "Mayoraculos7/1.0 (+https://mayoraculos7.com.br)" } });
       if (!r.ok) return null;
       const c = ler(await r.json());
       const lat = Number(c?.lat), lng = Number(c?.lng);
       return Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : null;
     } catch { return null; }
   };
-  const c =
-    (await tentar(`https://cep.awesomeapi.com.br/json/${cep}`, (j) => ({ lat: j.lat, lng: j.lng }))) ||
-    (await tentar(`https://brasilapi.com.br/api/cep/v2/${cep}`, (j) => ({ lat: j.location?.coordinates?.latitude, lng: j.location?.coordinates?.longitude })));
+  // Só a AwesomeAPI: a BrasilAPI devolve o centro da cidade para vários CEPs, o que daria distância errada.
+  const c = await tentar(`https://cep.awesomeapi.com.br/json/${cep}`, (j) => ({ lat: j.lat, lng: j.lng }));
   if (c) cacheCoord.set(cep, c);
   return c;
 }
@@ -137,7 +136,7 @@ export async function opcoesDeFrete(cep, itens) {
   }
   const moto = await precoMotoboy(cep);
   if (moto) {
-    opcoes.unshift({ id: "motoboy", nome: "Motoboy (São Paulo capital)", prazo: "sai em até 2 dias úteis", preco: moto.preco });
+    opcoes.unshift({ id: "motoboy", nome: "Motoboy (São Paulo capital)", prazo: "sai em até 2 dias úteis", preco: moto.preco, ...(moto.km != null ? { km: Math.round(moto.km * 10) / 10 } : {}) });
   }
   if (!opcoes.length) throw new Error("Não encontramos frete para esse CEP. Fale com a gente pelo WhatsApp.");
   return opcoes.sort((a, b) => a.preco - b.preco);
