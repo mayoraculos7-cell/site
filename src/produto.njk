@@ -18,6 +18,7 @@ eleventyComputed:
     <h1 class="titulo" style="font-size:clamp(40px,5vw,64px)">{{ p.nome }}</h1>
     <p class="serif" style="font-size:30px" data-preco>{{ p.preco_min | brl }}</p>
     {% if p.descricao %}<p class="texto">{{ p.descricao }}</p>{% elif intencaoPrincipal %}<p class="texto">{{ intencaoPrincipal.texto }}</p>{% endif %}
+    {% if p.contem %}<div class="kit-contem"><p class="olho" style="margin-bottom:8px">O kit contém</p><ul>{% for item in p.contem %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endif %}
     {% if not p.ativo %}
       <p class="esgotado">Em breve.</p>
     {% else %}
