@@ -1212,6 +1212,74 @@
     "descricao": "Pulseira com medalha vazada de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente achatada e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia. Tem extensor para ajustar no pulso."
   },
   {
+    "nome": "Patuá da Sorte",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "prosperidade",
+      "abre-caminhos"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Patuá pequeno, fechado",
+        "preco": 5,
+        "peso_g": 10
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "patua-da-sorte",
+    "mais_pedido": false,
+    "preco_min": 5,
+    "descricao": "Patuá com um trevo de quatro folhas, o símbolo da sorte, uma semente vermelha e a Oração para o meu Anjo. Para levar com você e chamar boas oportunidades, com o seu anjo da guarda por perto. Pequenininho: cabe na carteira, na bolsa ou no bolso.",
+    "uso": "Patuá"
+  },
+  {
+    "nome": "Patuá de Iemanjá",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao",
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Patuá pequeno, fechado",
+        "preco": 5,
+        "peso_g": 10
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "patua-de-iemanja",
+    "mais_pedido": false,
+    "preco_min": 5,
+    "descricao": "Patuá com a imagem de Iemanjá, a rainha do mar, uma semente vermelha e a Oração para o meu Anjo. Para quem quer o acolhimento e a proteção dela por perto, com calma e equilíbrio no dia a dia. Pequenininho: cabe na carteira, na bolsa ou no bolso.",
+    "uso": "Patuá"
+  },
+  {
+    "nome": "Patuá Quebra Olho Grande",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Patuá pequeno, fechado",
+        "preco": 5,
+        "peso_g": 10
+      }
+    ],
+    "estoque": null,
+    "ativo": true,
+    "slug": "patua-quebra-olho-grande",
+    "mais_pedido": false,
+    "preco_min": 5,
+    "descricao": "Patuá contra a inveja e o olho grande, com oração de proteção e uma semente vermelha. Para levar junto ao corpo e cortar a energia de quem deseja o que é seu. Pequenininho: cabe na carteira, na bolsa ou no bolso.",
+    "uso": "Patuá"
+  },
+  {
     "nome": "Pulseira de Ágata Vermelha",
     "categoria": "Acessórios",
     "intencoes": [
