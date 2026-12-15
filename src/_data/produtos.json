@@ -61,6 +61,51 @@
     "uso": "Kit Corpo Fechado"
   },
   {
+    "nome": "Banho Virada de Chave",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "limpeza"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "Ervas secas · 1 banho",
+        "preco": 22.0,
+        "peso_g": 40
+      }
+    ],
+    "slug": "banho-virada-de-chave",
+    "ativo": true,
+    "estoque": null,
+    "novo": true,
+    "mais_pedido": false,
+    "preco_min": 22.0,
+    "descricao": "O banho do Kit Virada de Chave, agora também sozinho. Descarrego, transmutação e recomeço: para tomar no dia 31, à tarde, e limpar o que ficou de 2026 antes de você vestir branco."
+  },
+  {
+    "nome": "Banho Corpo Fechado",
+    "categoria": "Banhos de ervas",
+    "intencoes": [
+      "protecao",
+      "paz-e-equilibrio"
+    ],
+    "variantes": [
+      {
+        "nome": "Ervas secas",
+        "tamanho": "Ervas secas · 1 banho",
+        "preco": 22.0,
+        "peso_g": 40
+      }
+    ],
+    "slug": "banho-corpo-fechado",
+    "ativo": true,
+    "estoque": null,
+    "novo": true,
+    "mais_pedido": false,
+    "preco_min": 22.0,
+    "descricao": "O banho do Kit Corpo Fechado, agora também sozinho. Paz, equilíbrio e proteção: para tomar no dia 1º de janeiro e começar 2027 com a mente leve e o corpo fechado contra o que vem de fora."
+  },
+  {
     "nome": "Banho de Despertar do Amor",
     "categoria": "Banhos de ervas",
     "intencoes": [
