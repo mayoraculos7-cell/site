@@ -23,7 +23,9 @@ Site da loja (mayoraculos7.com.br), feito com [Eleventy](https://www.11ty.dev/) 
 | `MELHOR_ENVIO_TOKEN` | Token do Melhor Envio (permissão de cálculo de frete) |
 | `MELHOR_ENVIO_SANDBOX` | `sim` só durante os testes |
 | `CEP_ORIGEM` | CEP de onde os pedidos saem (só números) |
-| `MOTOBOY_PRECO` | Preço do motoboy em SP capital (ex.: `15`). Sem valor, a opção não aparece |
+| `MOTOBOY_PRECO` | Preço máximo do motoboy em SP capital (acima da última faixa ou se não achar o CEP). Sem valor, a opção não aparece |
+| `MOTOBOY_FAIXAS` | Faixas por distância da loja, `km:preço` (ex.: `3:10,6:15,10:22,15:30`) |
+| `ORIGEM_COORD` | Latitude e longitude da loja (ex.: `-23.6717419,-46.6371039`) |
 | `CAIXA_CM` | Medidas da caixa padrão: altura,largura,comprimento (padrão `10,15,20`) |
 | `EMBALAGEM_PESO_G` | Peso da embalagem em gramas (padrão `150`) |
 | `CONTATO_EMAIL` | E-mail usado na identificação com o Melhor Envio |
