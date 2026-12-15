@@ -551,7 +551,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "incenso-em-cone-patchouli",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 22,
     "descricao": "Cones de patchouli da linha Golden India, da Sree Vani. Aroma terroso, intenso e marcante. São cones de refluxo: num incensário cascata, a fumaça desce como uma névoa. Também funcionam em incensário comum. Caixa com 10 cones."
@@ -571,7 +570,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "incenso-em-cone-lavanda",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 22,
     "descricao": "Cones de lavanda da linha Golden India, da Sree Vani. Aroma floral e suave, bom pra deixar o ambiente mais calmo antes de dormir ou meditar. Caixa com 10 cones."
@@ -591,7 +589,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "incenso-em-cone-nag-champa",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 22,
     "descricao": "Cones de Nag Champa da linha Golden India, da Sree Vani. Aroma doce e amadeirado, o clássico dos templos indianos. São cones de refluxo: num incensário cascata, a fumaça desce como uma névoa. Também funcionam em incensário comum. Caixa com 10 cones."
@@ -613,7 +610,6 @@
     "estoque": 2,
     "ativo": true,
     "slug": "incenso-em-palito-orange",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 7.9,
     "descricao": "Incenso artesanal de laranja da linha Magical Manifest, da Sree Vani, feito à mão. Aroma cítrico e alegre, criado para a intenção Oportunidade: acenda quando quiser chamar novas chances e colocar a vida em movimento."
@@ -1183,7 +1179,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "pulseira-de-hematita",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 25,
     "descricao": "Pulseira de hematita, uma pedra natural rica em ferro. É o brilho metálico dela que faz parecer metal. Tradicionalmente usada para proteção e aterramento: manter os pés no chão e não carregar o peso da energia dos outros."
@@ -1226,7 +1221,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "pulseira-de-agata-vermelha",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 35.9,
     "descricao": "Pulseira de ágata vermelha, pedra natural da família da calcedônia, com contas translúcidas e brilhantes. Usada como amuleto desde a Antiguidade, a ágata vermelha é tradicionalmente ligada à energia, à coragem e à proteção, e ajuda a dar estabilidade nos dias agitados. Por ser pedra natural, cada conta tem pequenas variações de cor."
@@ -1248,7 +1242,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "japamala",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 108.0,
     "descricao": "Colar de contas usado para contar repetições de mantras, orações ou afirmações durante a meditação: uma conta por repetição, até voltar à borla. Este tem contas laranja intercaladas com contas maiores pintadas à mão, conta-guia e borla de algodão. Também pode ser usado no pescoço.",
@@ -1272,7 +1265,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "pulseira-de-olho-de-tigre",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 35.9,
     "descricao": "Pulseira de olho de tigre, pedra natural em tons de dourado e marrom, com um brilho que se move com a luz. Tradicionalmente usada como amuleto contra o mau-olhado e para trazer foco e confiança."
@@ -1295,7 +1287,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "pulseira-ze-pilintra",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 15.9,
     "descricao": "Pulseira de nós em vermelho e branco, as cores de Seu Zé Pilintra. Guia da Umbanda ligado à alegria, à proteção e à sabedoria das ruas, ele é chamado quando a gente quer caminhos abertos e leveza pra seguir. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
@@ -1318,7 +1309,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "pulseira-de-iansa",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 15.9,
     "descricao": "Pulseira de nós vermelha, a cor de Iansã, orixá dos ventos e das tempestades. Guerreira, ela representa a coragem, a proteção contra o mau-olhado e as transformações que abrem novos caminhos. Ajustável, com fecho de correr. Vem num cartão que explica o significado."
@@ -1338,7 +1328,6 @@
     "estoque": null,
     "ativo": true,
     "slug": "porta-vela-7-dias",
-    "novo": true,
     "mais_pedido": false,
     "preco_min": 19.9,
     "descricao": "Porta-vela de vidro no tamanho certo para a vela de 7 dias, com cerca de 18 cm de altura e 9 cm de diâmetro. O cilindro protege a chama do vento e segura a parafina, pra vela queimar com segurança e por igual até o fim.",

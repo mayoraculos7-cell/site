@@ -103,7 +103,7 @@ h1, h2, h3, p { margin: 0; }
 .escuro .produto-card { background: var(--branco); border-radius: 14px; padding-bottom: 12px; }
 .escuro .produto-card > :not(.foto) { padding: 0 12px; }
 .escuro .produto-card .foto { border-radius: 14px 14px 0 0; }
-.selo-novo { display:inline-block; background:var(--ouro,#D4A03C); color:#170A2E; border-radius:99px; padding:1px 8px; margin-right:4px; font-size:10px; font-weight:700; letter-spacing:0.06em; }
+.selo-novo { display:inline-block; background:var(--ouro,#D4A03C); color:#170A2E; border-radius:99px; padding:1px 8px; margin-right:4px; font-size:10px; font-weight:700; letter-spacing:0.02em; text-transform:none; }
 .esgotado { font-size: 12px; font-weight: 700; color: #8a1c3a; }
 
 /* Frase */
