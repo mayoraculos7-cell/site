@@ -19,6 +19,7 @@ eleventyComputed:
     <p class="serif" style="font-size:30px" data-preco>{{ p.preco_min | brl }}</p>
     {% if p.descricao %}<p class="texto">{{ p.descricao }}</p>{% elif intencaoPrincipal %}<p class="texto">{{ intencaoPrincipal.texto }}</p>{% endif %}
     {% if p.contem %}<div class="kit-contem"><p class="olho" style="margin-bottom:8px">O kit contém</p><ul>{% for item in p.contem %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if p.saibaMais %}<div class="kit-contem"><p class="olho" style="margin-bottom:8px">{{ p.saibaMais.titulo }}</p><p style="margin:0;font-size:15px;line-height:1.6">{{ p.saibaMais.texto }}</p></div>{% endif %}
     {% if not p.ativo %}
       <p class="esgotado">Em breve.</p>
     {% else %}
