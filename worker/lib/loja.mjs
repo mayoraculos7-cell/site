@@ -37,25 +37,15 @@ const cepSPCapital = (cep) => {
 };
 
 // ---------- motoboy: preço por distância ----------
-// Coordenadas aproximadas do CEP. Se não achar, o motoboy sai pelo preço cheio.
-const cacheCoord = new Map();
-let ultimoErroGeo = "";
-async function coordenadasDoCep(cep) {
-  if (cacheCoord.has(cep)) return cacheCoord.get(cep);
-  const tentar = async (url, ler) => {
-    try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(4000), headers: { Accept: "application/json", "User-Agent": "Mayoraculos7/1.0 (+https://mayoraculos7.com.br)" } });
-      if (!r.ok) { ultimoErroGeo = `HTTP ${r.status} ${(await r.text()).slice(0, 120)}`; return null; }
-      const c = ler(await r.json());
-      const lat = Number(c?.lat), lng = Number(c?.lng);
-      return Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : null;
-    } catch (e) { ultimoErroGeo = String(e).slice(0, 120); return null; }
-  };
-  // Só a AwesomeAPI: a BrasilAPI devolve o centro da cidade para vários CEPs, o que daria distância errada.
-  const c = await tentar(`https://cep.awesomeapi.com.br/json/${cep}`, (j) => ({ lat: j.lat, lng: j.lng }));
-  if (c) cacheCoord.set(cep, c);
-  return c;
-}
+// As coordenadas do CEP da cliente vêm do navegador dela (AwesomeAPI). A AwesomeAPI
+// limita por IP e o IP do Cloudflare é compartilhado, por isso a consulta não é feita aqui.
+// Só aceitamos coordenadas dentro de São Paulo capital; sem elas, vale o preço cheio.
+const lerCoord = (c) => {
+  const lat = Number(c?.lat), lng = Number(c?.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (lat < -24.01 || lat > -23.35 || lng < -46.83 || lng > -46.36) return null;
+  return { lat, lng };
+};
 // Distância em km pelas ruas (estimada: linha reta x 1,3).
 function distanciaKm(a, b) {
   const rad = (g) => (g * Math.PI) / 180;
@@ -64,22 +54,24 @@ function distanciaKm(a, b) {
   return 6371 * 2 * Math.asin(Math.sqrt(h)) * 1.3;
 }
 // MOTOBOY_FAIXAS = "3:10,6:15,10:22,15:30" (até X km: R$ Y). Acima da última faixa: MOTOBOY_PRECO.
-export async function precoMotoboy(cep) {
+// ORIGEM_COORD = "lat,lng" da loja.
+export function precoMotoboy(cep, coord) {
   const maximo = Number(process.env.MOTOBOY_PRECO);
   if (!(maximo > 0) || !cepSPCapital(cep)) return null;
   const faixas = String(process.env.MOTOBOY_FAIXAS || "")
     .split(",").map((f) => f.split(":").map(Number))
     .filter(([km, v]) => km > 0 && v > 0).sort((a, b) => a[0] - b[0]);
-  if (!faixas.length) return { preco: maximo };
-  const [origem, destino] = await Promise.all([coordenadasDoCep(process.env.CEP_ORIGEM), coordenadasDoCep(cep)]);
-  if (!origem || !destino) return { preco: maximo };
+  const [olat, olng] = String(process.env.ORIGEM_COORD || "").split(",");
+  const origem = lerCoord({ lat: olat, lng: olng });
+  const destino = lerCoord(coord);
+  if (!faixas.length || !origem || !destino) return { preco: maximo };
   const km = distanciaKm(origem, destino);
   const faixa = faixas.find(([ate]) => km <= ate);
   return { preco: faixa ? faixa[1] : maximo, km };
 }
 
 // Calcula as opções de frete para os itens conferidos.
-export async function opcoesDeFrete(cep, itens) {
+export async function opcoesDeFrete(cep, itens, coord) {
   if (!/^\d{8}$/.test(cep)) throw new Error("CEP inválido.");
   const subtotal = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
   const pesoKg = (itens.reduce((s, i) => s + i.peso_g * i.qtd, 0) + Number(process.env.EMBALAGEM_PESO_G || 150)) / 1000;
@@ -135,9 +127,9 @@ export async function opcoesDeFrete(cep, itens) {
       preco: Number(s.custom_price || s.price),
     });
   }
-  const moto = await precoMotoboy(cep);
+  const moto = precoMotoboy(cep, coord);
   if (moto) {
-    opcoes.unshift({ id: "motoboy", nome: "Motoboy (São Paulo capital)", prazo: "sai em até 2 dias úteis", preco: moto.preco, ...(moto.km != null ? { km: Math.round(moto.km * 10) / 10 } : { geo: ultimoErroGeo }) });
+    opcoes.unshift({ id: "motoboy", nome: "Motoboy (São Paulo capital)", prazo: "sai em até 2 dias úteis", preco: moto.preco, ...(moto.km != null ? { km: Math.round(moto.km * 10) / 10 } : {}) });
   }
   if (!opcoes.length) throw new Error("Não encontramos frete para esse CEP. Fale com a gente pelo WhatsApp.");
   return opcoes.sort((a, b) => a.preco - b.preco);

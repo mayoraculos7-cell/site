@@ -6,7 +6,7 @@ const obrigatorios = ["nome", "email", "telefone", "cpf", "cep", "rua", "numero"
 export default async (req) => {
   if (req.method !== "POST") return resposta(405, { erro: "Método não permitido." });
   try {
-    const { itens, frete, cliente = {} } = await req.json();
+    const { itens, frete, cliente = {}, coord } = await req.json();
     for (const c of obrigatorios) {
       if (!String(cliente[c] || "").trim()) return resposta(400, { erro: "Preencha todos os dados de entrega." });
     }
@@ -17,7 +17,7 @@ export default async (req) => {
 
     // Preços e frete recalculados aqui, nunca aceitos do navegador.
     const conferidos = conferirItens(itens);
-    const opcoes = await opcoesDeFrete(cep, conferidos);
+    const opcoes = await opcoesDeFrete(cep, conferidos, coord);
     const escolhido = opcoes.find((o) => o.id === String(frete));
     if (!escolhido) return resposta(400, { erro: "O frete mudou. Escolha a opção de entrega de novo." });
 

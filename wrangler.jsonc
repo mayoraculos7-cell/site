@@ -20,7 +20,8 @@
     "LOJA_EMAIL": "mayoraculos7@gmail.com",
     "CEP_ORIGEM": "04413070",
     "MOTOBOY_PRECO": "40.00",
-    "MOTOBOY_FAIXAS": "3:10,6:15,10:22,15:30"
+    "MOTOBOY_FAIXAS": "3:10,6:15,10:22,15:30",
+    "ORIGEM_COORD": "-23.6717419,-46.6371039"
   },
   "keep_vars": true,
   "workers_dev": true,

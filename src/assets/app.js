@@ -187,6 +187,15 @@
 
     // CEP: preenche endereço e calcula frete
     const cep = $('[name="cep"]', form);
+    let coordDestino = null;
+    async function coordDoCep(c) {
+      try {
+        const r = await fetch('https://cep.awesomeapi.com.br/json/' + c, { signal: AbortSignal.timeout(4000) });
+        if (!r.ok) return null;
+        const d = await r.json();
+        return d.lat && d.lng ? { lat: d.lat, lng: d.lng } : null;
+      } catch (e) { return null; }
+    }
     async function calcularFrete() {
       const limpo = cep.value.replace(/\D/g, '');
       if (limpo.length !== 8) return;
@@ -199,7 +208,8 @@
       const caixa = $('[data-opcoes]', pagCarrinho);
       caixa.textContent = 'Calculando o frete…';
       try {
-        const r = await fetch('/api/frete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cep: limpo, itens: ler() }) });
+        coordDestino = await coordDoCep(limpo);
+        const r = await fetch('/api/frete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cep: limpo, itens: ler(), coord: coordDestino }) });
         const d = await r.json();
         if (!r.ok) throw new Error(d.erro || 'Não foi possível calcular o frete.');
         opcoesFrete = d.opcoes; caixa.innerHTML = '';
@@ -222,7 +232,7 @@
       const dados = Object.fromEntries(new FormData(form).entries());
       const botao = $('button[type="submit"]', form); botao.disabled = true; botao.textContent = 'Indo para o pagamento…';
       try {
-        const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens: ler(), frete: f.id, cliente: dados }) });
+        const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens: ler(), frete: f.id, cliente: dados, coord: coordDestino }) });
         const d = await r.json();
         if (!r.ok || !d.url) throw new Error(d.erro || 'Não foi possível abrir o pagamento.');
         location.href = d.url;
