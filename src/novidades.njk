@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Novidades
+permalink: /novidades/
+---
+{% from "macros.njk" import foto %}
+<section class="lilas" style="padding:28px 0 24px">
+  <div class="conteudo">
+    <p class="olho">Acabou de chegar</p>
+    <h1 class="titulo" style="font-size:clamp(52px,8vw,96px)">Novidades</h1>
+    <p class="texto" style="margin-top:8px">O que entrou na loja agora: os kits da virada, pulseiras de pedra natural e de proteção, japamala, incensos novos e o porta-vela.</p>
+  </div>
+</section>
+<div class="conteudo">
+  <div class="grade" style="padding:24px 0 40px">
+    {% for p in produtos | ativos %}{% if p.novo %}
+    <a class="produto-card" href="/produto/{{ p.slug }}/">
+      {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
+      <span class="cat">{{ p.categoria }}</span>
+      <span class="nome">{{ p.nome }}</span>
+      <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
+      {% if p.estoque === 0 %}<span class="esgotado">Esgotado</span>{% endif %}
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+</div>

@@ -27,7 +27,7 @@ permalink: /loja/
     {% for p in produtos | ativos %}
     <a class="produto-card" href="/produto/{{ p.slug }}/" data-categoria="{{ p.categoria }}" data-preco="{{ p.preco_min }}" data-pos="{{ 0 if p.mais_pedido else loop.index }}">
       {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
-      <span class="cat">{{ p.categoria }}</span>
+      <span class="cat">{% if p.novo %}<b class="selo-novo">Novo</b> {% endif %}{{ p.categoria }}</span>
       <span class="nome">{{ p.nome }}</span>
       <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
       {% if p.estoque === 0 %}<span class="esgotado">Esgotado</span>{% endif %}

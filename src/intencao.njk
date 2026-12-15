@@ -27,7 +27,7 @@ eleventyComputed:
     {% for p in produtos | ativos %}{% if p.intencoes.length %}
     <a class="produto-card" href="/produto/{{ p.slug }}/" data-intencoes="{{ p.intencoes | join(' ') }}"{% if not (i.slug in p.intencoes) %} hidden{% endif %}>
       {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
-      <span class="cat">{{ p.categoria }}</span>
+      <span class="cat">{% if p.novo %}<b class="selo-novo">Novo</b> {% endif %}{{ p.categoria }}</span>
       <span class="nome">{{ p.nome }}</span>
       <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
     </a>
