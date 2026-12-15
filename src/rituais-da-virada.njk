@@ -7,19 +7,19 @@ permalink: /rituais-da-virada/
   <img class="gira" src="/assets/selo-dourado.png" alt="" width="260" height="262" style="position:absolute;right:-90px;top:-70px;opacity:.25">
   <p class="olho" style="margin-bottom:14px;position:relative">Rituais da virada 2027</p>
   <h1 class="titulo" style="position:relative">Feche um ciclo. <em>Escolha</em> o próximo.</h1>
-  <p class="texto" style="position:relative">Três passos para não entrar no ano novo no piloto automático.</p>
+  <p class="texto" style="position:relative">Dois rituais prontos: um no dia 31 para fechar 2026, outro no dia 1º para abrir 2027.</p>
   {% if site.dataLimiteVirada and site.dataLimiteVirada != "[data]" %}<p style="margin-top:22px;display:inline-block;background:#D4A03C;color:#170A2E;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;position:relative">Peça até {{ site.dataLimiteVirada }} para receber antes da virada</p>{% endif %}
 </section>
 {% from "macros.njk" import foto %}
 <section class="conteudo" style="padding:32px 20px 8px">
   <p class="olho" style="text-align:center;margin-bottom:8px">Kits da virada</p>
-  <h2 class="titulo" style="text-align:center;font-size:clamp(32px,4vw,48px);margin-bottom:22px">Um para <em>fechar</em>, um para <em>abrir</em>.</h2>
+  <h2 class="titulo" style="text-align:center;font-size:clamp(32px,4vw,48px);margin-bottom:22px">Dia 31 você <em>fecha</em>. Dia 1º você <em>abre</em>.</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">
     {% for slug in ["kit-virada-de-chave", "kit-corpo-fechado"] %}{% set k = produtos | porSlug(slug) %}{% if k %}
     <article style="border:1.5px solid #d6c9ff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
       <a href="/produto/{{ k.slug }}/">{{ foto(fotos, k.slug, k.nome, "Foto: " + k.nome, "foto", "aspect-ratio:1/1;border-radius:0", "(min-width: 900px) 40vw, 100vw") }}</a>
       <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex-grow:1">
-        <p class="olho">{% if slug == "kit-virada-de-chave" %}Dia 30 ou 31, à tarde{% else %}Para começar 2027{% endif %}</p>
+        <p class="olho">{% if slug == "kit-virada-de-chave" %}31 de dezembro · Feche 2026{% else %}1º de janeiro · Abra 2027{% endif %}</p>
         <h3 class="titulo" style="font-size:30px">{{ k.nome }}</h3>
         <p class="texto" style="font-size:14px">{{ k.descricao }}</p>
         <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.6">{% for item in k.contem %}<li>{{ item }}</li>{% endfor %}</ul>
@@ -31,25 +31,11 @@ permalink: /rituais-da-virada/
     </article>
     {% endif %}{% endfor %}
   </div>
-  <p class="texto" style="text-align:center;margin-top:26px">Prefere montar o seu? Os passos abaixo mostram o que usar em cada momento.</p>
-</section>
-{% set passos = [
-  { num: "1", titulo: "Feche 2026", quando: "Nos dias antes da virada", texto: "Limpe o que ficou do ano: um banho de limpeza e a defumação pela casa.", itens: ["banho-de-descarrego", "banho-de-limpeza-mental", "defumacao-de-limpeza-e-protecao"] },
-  { num: "2", titulo: "Abra 2027", quando: "No dia 31", texto: "Banho Abre Caminhos e a vela acesa para o ano que começa.", itens: ["banho-abre-caminhos", "vela-abre-caminhos"] },
-  { num: "3", titulo: "Chame o que você quer", quando: "Escolha a intenção do seu ano", texto: "Prosperidade, amor ou paz: complete com o que conversa com o seu 2027.", itens: ["banho-de-prosperidade-e-abundancia", "vela-chama-dinheiro", "perfume-chama-dinheiro", "perfume-de-encantamento", "banho-de-pombagira", "banho-de-iemanja", "vela-paz-e-equilibrio"] }
-] %}
-<section class="estreito" style="padding:28px 20px 40px;display:flex;flex-direction:column;gap:16px">
-  {% for s in passos %}
-  <div style="border:1.5px solid #d6c9ff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;align-items:baseline;gap:12px">
-      <span class="serif" style="font-size:56px;line-height:.8;color:#D4A03C">{{ s.num }}</span>
-      <div><h2 class="titulo" style="font-size:28px">{{ s.titulo }}</h2><p class="olho" style="margin-top:4px">{{ s.quando }}</p></div>
-    </div>
-    <p class="texto" style="font-size:14px">{{ s.texto }}</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px">
-      {% for slug in s.itens %}{% set pr = produtos | porSlug(slug) %}{% if pr %}<a href="/produto/{{ pr.slug }}/" style="background:#eae0ff;text-decoration:none;font-size:13px;font-weight:500;padding:10px 14px;border-radius:999px">{{ pr.nome }} →</a>{% endif %}{% endfor %}
-    </div>
+  <div style="margin:26px auto 0;max-width:640px;background:#eae0ff;border-left:4px solid #D4A03C;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+    <p class="olho">O ideal é fazer os dois</p>
+    <p class="texto" style="font-size:14px">Primeiro a limpeza, depois a proteção: o <strong>Virada de Chave</strong> no dia 31 tira o peso de 2026, e o <strong>Corpo Fechado</strong> no dia 1º fecha o corpo para o ano que começa. Se preferir, você também pode escolher só um.</p>
   </div>
-  {% endfor %}
+</section>
+<section class="conteudo" style="padding:8px 20px 32px">
 </section>
 <section class="frase lilas-forte"><p class="titulo">Hoje você <em>escolhe</em> o que fica.</p></section>
