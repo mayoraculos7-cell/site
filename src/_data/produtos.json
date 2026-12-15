@@ -7,17 +7,17 @@
     ],
     "variantes": [
       {
-        "nome": "Kit",
+        "nome": "Único",
         "tamanho": "",
-        "preco": null,
+        "preco": 50.0,
         "peso_g": 360
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "kit-virada-de-chave",
     "mais_pedido": false,
-    "preco_min": null,
+    "preco_min": 50.0,
     "descricao": "Um ritual de encerramento para fazer no dia 30 ou 31, à tarde: limpa o que ficou de 2026 antes de você vestir branco. Indicado para quem quer entrar no ano novo leve, sem carregar o peso do que passou.",
     "contem": [
       "Banho Virada de Chave: descarrego, transmutação e recomeço",
@@ -35,17 +35,17 @@
     ],
     "variantes": [
       {
-        "nome": "Kit",
+        "nome": "Único",
         "tamanho": "",
-        "preco": null,
+        "preco": 50.0,
         "peso_g": 340
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "kit-corpo-fechado",
     "mais_pedido": false,
-    "preco_min": null,
+    "preco_min": 50.0,
     "descricao": "Para começar 2027 protegida. Paz, equilíbrio e proteção, para quem quer iniciar o ano com a mente leve, o emocional estável e o corpo fechado contra o que vem de fora.",
     "contem": [
       "Banho Corpo Fechado: paz, equilíbrio e proteção",
