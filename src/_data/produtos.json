@@ -1205,7 +1205,7 @@
       }
     ],
     "estoque": null,
-    "ativo": false,
+    "ativo": true,
     "slug": "pulseira-de-sao-jorge",
     "mais_pedido": false,
     "preco_min": 35.9,
