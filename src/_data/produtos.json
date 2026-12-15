@@ -89,6 +89,36 @@
     ]
   },
   {
+    "nome": "Kit 3 Banhos da Virada",
+    "categoria": "Kits da virada",
+    "intencoes": [
+      "limpeza",
+      "protecao",
+      "prosperidade"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "3 banhos de ervas secas",
+        "preco": 50.0,
+        "peso_g": 120
+      }
+    ],
+    "slug": "kit-3-banhos-da-virada",
+    "ativo": true,
+    "estoque": null,
+    "novo": true,
+    "mais_pedido": false,
+    "preco_min": 50.0,
+    "uso": "Kit 3 Banhos",
+    "descricao": "Os três banhos da virada juntos, para quem quer fazer o ritual completo só com os banhos: limpa no dia 31, fecha o corpo no dia 1º e chama fartura para 2027. Separados, os três saem por R$ 66,00. No kit, R$ 50,00.",
+    "contem": [
+      "Banho Virada de Chave: descarrego, transmutação e recomeço",
+      "Banho Corpo Fechado: paz, equilíbrio e proteção",
+      "Banho de Fartura: prosperidade, abundância e sucesso"
+    ]
+  },
+  {
     "nome": "Banho Virada de Chave",
     "categoria": "Banhos de ervas",
     "intencoes": [
