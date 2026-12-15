@@ -32,6 +32,7 @@ permalink: /carrinho/
         <div class="linha serif" style="font-size:24px"><span>Total</span><span data-total-geral></span></div>
       </div>
       <p class="erro" data-erro role="alert"></p>
+      {% if site.recesso %}<p class="aviso-recesso-carrinho" data-ate="{{ site.recesso.ate }}">{{ site.recesso.texto }}</p>{% endif %}
       <button class="btn btn-ouro" type="submit">Ir para o pagamento</button>
       <p style="font-size:12px;color:#413459;text-align:center">Você paga com Pix ou cartão no ambiente seguro do Mercado Pago. Seus dados são usados só para a entrega, como explica a nossa <a href="/privacidade/">política de privacidade</a>.</p>
     </form>

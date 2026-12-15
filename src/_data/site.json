@@ -159,5 +159,9 @@
     "Hoje você escolhe o que fica.",
     "O que você repete todo dia vira quem você é.",
     "Cuidar da sua energia não é luxo. É manutenção."
-  ]
+  ],
+  "recesso": {
+    "ate": "2027-01-04",
+    "texto": "Recesso de fim de ano: enviamos pedidos até 19/12. Pedidos feitos de 20/12 a 3/1 serão enviados a partir de 4/1."
+  }
 }

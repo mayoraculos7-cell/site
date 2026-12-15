@@ -28,7 +28,9 @@
   <a href="/">Início</a><a href="/loja/">Loja</a><a href="/intencao/protecao/">Por intenção</a><a href="/rituais-da-virada/">Rituais da virada</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>
 </nav>
 
+{% if site.recesso %}<div class="aviso-recesso" data-ate="{{ site.recesso.ate }}">{{ site.recesso.texto }}</div>{% endif %}
 <main>{{ content | safe }}</main>
+<script>(function(){document.querySelectorAll('[data-ate]').forEach(function(a){if(new Date()>=new Date(a.dataset.ate+'T00:00:00-03:00'))a.remove();});})();</script>
 
 <div class="faixa-confianca"><span>✦ Pix e cartão</span><span>✦ Envio para todo o Brasil</span><span>✦ Postagem em até 2 dias úteis</span><span>✦ Motoboy em SP capital</span></div>
 <svg class="onda" viewBox="0 0 390 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#170A2E" d="M0 12 Q9.75 0 19.5 12 T39 12 T58.5 12 T78 12 T97.5 12 T117 12 T136.5 12 T156 12 T175.5 12 T195 12 T214.5 12 T234 12 T253.5 12 T273 12 T292.5 12 T312 12 T331.5 12 T351 12 T370.5 12 T390 12 V24 H0 Z"/></svg>

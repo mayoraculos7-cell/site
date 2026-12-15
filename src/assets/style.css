@@ -188,3 +188,7 @@ h1, h2, h3, p { margin: 0; }
 /* Kits */
 .kit-contem{background:#eae0ff;border-radius:14px;padding:14px 16px}
 .kit-contem ul{margin:0;padding-left:18px;font-size:15px;line-height:1.7}
+
+/* Aviso de recesso */
+.aviso-recesso{background:#D4A03C;color:#170A2E;font-size:13px;font-weight:700;text-align:center;padding:10px 16px;line-height:1.4}
+.aviso-recesso-carrinho{background:#eae0ff;border-left:4px solid #D4A03C;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;margin:0}
