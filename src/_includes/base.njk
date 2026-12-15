@@ -21,8 +21,18 @@
   <nav class="menu-desktop" aria-label="Menu principal">
     <a href="/loja/">Loja</a><a href="/novidades/">Novidades</a><a href="/intencao/protecao/">Por intenção</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>
   </nav>
+  <div class="acoes-topo">
+  <button class="icone-btn" data-abrir-busca aria-label="Pesquisar" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <a href="/carrinho/" class="icone-btn carrinho" aria-label="Carrinho"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="contador" data-contador hidden>0</span></a>
+  </div>
 </header>
+
+<div class="busca" data-busca hidden>
+  <div class="busca-caixa">
+    <form role="search" data-form-busca><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" data-campo-busca placeholder="O que você procura? Ex.: banho, proteção, vela" aria-label="Pesquisar produtos" autocomplete="off"><button type="button" data-fechar-busca aria-label="Fechar pesquisa">✕</button></form>
+    <div data-resultados class="busca-resultados" aria-live="polite"></div>
+  </div>
+</div>
 
 <nav class="menu-celular" data-menu hidden aria-label="Menu">
   <a href="/">Início</a><a href="/loja/">Loja</a><a href="/novidades/">Novidades</a><a href="/intencao/protecao/">Por intenção</a><a href="/rituais-da-virada/">Rituais da virada</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>

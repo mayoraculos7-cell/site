@@ -197,3 +197,24 @@ h1, h2, h3, p { margin: 0; }
 .sugestao-amor{display:flex;gap:14px;align-items:flex-start;background:#170A2E;border-radius:16px;padding:14px;margin-top:8px}
 .sugestao-amor .olho{margin:0}
 .sugestao-amor[hidden]{display:none}
+
+/* Pesquisa */
+.acoes-topo { display: flex; align-items: center; }
+@media (max-width: 420px) { .marca span { font-size: 18px; } .marca img { width: 22px; height: auto; } }
+.busca[hidden] { display: none; }
+.busca { position: fixed; inset: 0; z-index: 40; background: rgba(23,10,46,.55); display: flex; justify-content: center; align-items: flex-start; padding: 12px; }
+.busca-caixa { background: var(--branco); width: 100%; max-width: 640px; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 40px rgba(23,10,46,.35); max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+.busca form { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-bottom: 1.5px solid #eae0ff; color: var(--noite); }
+.busca input { flex: 1; border: 0; outline: none; font: 400 16px 'DM Sans', sans-serif; padding: 10px 0; background: transparent; color: var(--noite); min-width: 0; }
+.busca form button { background: none; border: 0; font-size: 18px; width: 40px; height: 40px; color: var(--noite); cursor: pointer; }
+.busca-resultados { overflow-y: auto; padding: 6px 8px 10px; }
+.busca-resultados a { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; text-decoration: none; color: var(--noite); }
+.busca-resultados a:hover, .busca-resultados a:focus { background: #f3eeff; outline: none; }
+.busca-resultados .mini { flex: 0 0 52px; height: 52px; border-radius: 10px; background: #eae0ff; overflow: hidden; }
+.busca-resultados .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.busca-resultados .info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.busca-resultados .info small { font-size: 11px; color: var(--roxo-cinza); text-transform: uppercase; letter-spacing: .06em; }
+.busca-resultados .info span { font-size: 15px; font-weight: 500; }
+.busca-resultados .preco { font-family: inherit; font-size: 15px; white-space: nowrap; }
+.busca-resultados p { padding: 14px 10px; font-size: 14px; color: #413459; line-height: 1.5; }
+.busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }

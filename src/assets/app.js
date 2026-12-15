@@ -33,6 +33,61 @@
     botaoMenu.setAttribute('aria-expanded', String(!m.hidden));
   });
 
+  // ---------- pesquisa ----------
+  const busca = $('[data-busca]');
+  if (busca) {
+    const campo = $('[data-campo-busca]', busca);
+    const caixaRes = $('[data-resultados]', busca);
+    const abrirB = $('[data-abrir-busca]');
+    const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const indice = produtos.filter((p) => p.ativo).map((p) => ({
+      p,
+      nome: norm(p.nome),
+      resto: norm([p.categoria, p.descricao, (p.intencoes || []).join(' ').replace(/-/g, ' '), (p.variantes || []).map((v) => v.nome + ' ' + v.tamanho).join(' '), (p.contem || []).join(' ')].join(' ')),
+    }));
+    const abrir = () => { busca.hidden = false; abrirB.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; campo.focus(); procurar(); };
+    const fechar = () => { busca.hidden = true; abrirB.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    function procurar() {
+      const q = norm(campo.value).trim();
+      caixaRes.innerHTML = '';
+      if (!q) { const p = document.createElement('p'); p.textContent = 'Digite o nome de um produto ou o que você quer chamar: proteção, amor, prosperidade, limpeza…'; caixaRes.appendChild(p); return; }
+      const termos = q.split(/\s+/).filter(Boolean);
+      const achados = indice.map((it) => {
+        let pts = 0;
+        for (const t of termos) {
+          if (it.nome.includes(t)) pts += it.nome.startsWith(t) ? 4 : 3;
+          else if (it.resto.includes(t)) pts += 1;
+          else return null;
+        }
+        return { it, pts };
+      }).filter(Boolean).sort((a, b) => b.pts - a.pts).slice(0, 20);
+      if (!achados.length) {
+        const p = document.createElement('p');
+        p.textContent = 'Não encontramos nada com "' + campo.value.trim() + '". Tente outra palavra ou fale com a gente pelo WhatsApp.';
+        caixaRes.appendChild(p); return;
+      }
+      achados.forEach(({ it: { p } }) => {
+        const a = document.createElement('a'); a.href = '/produto/' + p.slug + '/';
+        const m = document.createElement('div'); m.className = 'mini';
+        const src = (window.FOTOS || {})[p.slug];
+        if (src) { const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; m.appendChild(im); }
+        const info = document.createElement('div'); info.className = 'info';
+        const cat = document.createElement('small'); cat.textContent = p.categoria;
+        const nome = document.createElement('span'); nome.textContent = p.nome;
+        info.append(cat, nome);
+        const pr = document.createElement('span'); pr.className = 'serif preco';
+        pr.textContent = p.estoque === 0 ? 'Esgotado' : (p.variantes.length > 1 ? 'a partir de ' : '') + brl(p.preco_min);
+        a.append(m, info, pr); caixaRes.appendChild(a);
+      });
+    }
+    abrirB.addEventListener('click', abrir);
+    $('[data-fechar-busca]', busca).addEventListener('click', fechar);
+    busca.addEventListener('click', (e) => { if (e.target === busca) fechar(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !busca.hidden) fechar(); });
+    campo.addEventListener('input', procurar);
+    $('[data-form-busca]', busca).addEventListener('submit', (e) => { e.preventDefault(); const primeiro = $('a', caixaRes); if (primeiro) location.href = primeiro.href; });
+  }
+
   // ---------- botões "adicionar" rápidos ----------
   $$('[data-adicionar]').forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault();
