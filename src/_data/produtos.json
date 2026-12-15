@@ -1136,7 +1136,7 @@
     "variantes": [
       {
         "nome": "Único",
-        "tamanho": "",
+        "tamanho": "Ajustável",
         "preco": 15.9,
         "peso_g": 30
       }
@@ -1145,7 +1145,8 @@
     "ativo": true,
     "slug": "pulseira-de-7-nos",
     "mais_pedido": false,
-    "preco_min": 15.9
+    "preco_min": 15.9,
+    "descricao": "Pulseira vermelha de 7 nós, um dos amuletos de proteção mais conhecidos. Os sete nós são amarrados como pedidos de proteção contra o mau-olhado, a inveja e as energias pesadas do dia a dia. Ajustável, com fecho de correr."
   },
   {
     "nome": "Pulseira de Hematita",
@@ -1177,7 +1178,7 @@
     "variantes": [
       {
         "nome": "Único",
-        "tamanho": "",
+        "tamanho": "Aço inoxidável",
         "preco": 35.9,
         "peso_g": 40
       }
@@ -1186,7 +1187,29 @@
     "ativo": true,
     "slug": "colar-de-sao-jorge",
     "mais_pedido": false,
-    "preco_min": 35.9
+    "preco_min": 35.9,
+    "descricao": "Colar com medalha de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia, até no banho."
+  },
+  {
+    "nome": "Pulseira de São Jorge",
+    "categoria": "Acessórios",
+    "intencoes": [
+      "protecao"
+    ],
+    "variantes": [
+      {
+        "nome": "Único",
+        "tamanho": "Aço inoxidável",
+        "preco": 35.9,
+        "peso_g": 30
+      }
+    ],
+    "estoque": null,
+    "ativo": false,
+    "slug": "pulseira-de-sao-jorge",
+    "mais_pedido": false,
+    "preco_min": 35.9,
+    "descricao": "Pulseira com medalha vazada de São Jorge, o santo guerreiro, protetor contra os inimigos e os perigos do caminho. Corrente achatada e medalha de aço inoxidável: não escurece com facilidade e dá pra usar todo dia. Tem extensor para ajustar no pulso."
   },
   {
     "nome": "Pulseira de Ágata Vermelha",
