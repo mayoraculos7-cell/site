@@ -20,3 +20,13 @@
 </div>
 {% endif %}
 {% endmacro %}
+
+{% macro cardProduto(p, fotos, extra="") %}
+<a class="produto-card" href="/produto/{{ p.slug }}/" data-slug="{{ p.slug }}" {{ extra | safe }}>
+  {{ foto(fotos, p.slug, p.nome, "Foto do produto") }}
+  <span class="cat">{% if p.novo %}<b class="selo-novo">Novo</b> {% endif %}{{ p.categoria }}</span>
+  <span class="nome">{{ p.nome }}</span>
+  <span class="serif preco">{% if p.variantes.length > 1 %}<small>a partir de</small>{% endif %}{{ p.preco_min | brl }}</span>
+  {% if p.estoque === 0 %}<span class="esgotado">Esgotado</span>{% endif %}
+</a>
+{% endmacro %}

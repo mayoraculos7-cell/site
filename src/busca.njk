@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: Pesquisa
+permalink: /busca/
+---
+{% from "macros.njk" import cardProduto %}
+<div data-pagina-busca>
+<section class="lilas" style="padding:28px 0 22px">
+  <div class="conteudo">
+    <h1 class="titulo" style="font-size:clamp(44px,7vw,80px);text-transform:none">Pesquisa</h1>
+    <form role="search" action="/busca/" method="get" class="campo-busca-pagina">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" name="q" placeholder="Ex.: spray, banho, vela, proteção" aria-label="Pesquisar produtos" autocomplete="off" enterkeyhint="search">
+    </form>
+    <p class="texto" style="margin-top:12px;font-size:14px" data-titulo-busca aria-live="polite"></p>
+  </div>
+</section>
+<div class="conteudo">
+  <div class="grade" data-grade-busca style="padding:20px 0 24px">
+    {% for p in produtos | ativos %}{{ cardProduto(p, fotos, "hidden") }}{% endfor %}
+  </div>
+  <div data-vazio-busca hidden style="padding:0 0 40px">
+    <p class="texto" style="font-size:15px">Tente outra palavra, ou veja por categoria:</p>
+    <div class="chips" style="margin-top:12px">{% for c in site.categorias %}<a class="chip" href="/categoria/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</div>
+  </div>
+</div>
+</div>

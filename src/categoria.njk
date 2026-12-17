@@ -1,0 +1,28 @@
+---
+layout: base.njk
+pagination:
+  data: site.categorias
+  size: 1
+  alias: c
+permalink: "/categoria/{{ c | slugify }}/"
+eleventyComputed:
+  title: "{{ c }}"
+---
+{% from "macros.njk" import cardProduto %}
+{% set lista = [] %}{% for p in produtos | ativos %}{% if p.categoria == c %}{% set lista = (lista.push(p), lista) %}{% endif %}{% endfor %}
+<section class="lilas" style="padding:20px 0 24px">
+  <div class="conteudo">
+    <div class="chips" style="margin-bottom:20px">
+      <a class="chip" href="/loja/">Todos</a>
+      {% for o in site.categorias %}<a class="chip {% if o == c %}ativo{% endif %}" href="/categoria/{{ o | slugify }}/"{% if o == c %} aria-current="page"{% endif %}>{{ o }}</a>{% endfor %}
+    </div>
+    <h1 class="titulo" style="font-size:clamp(40px,7vw,80px)">{{ c }}</h1>
+    <p class="texto" style="margin-top:6px;font-size:14px">{{ lista.length }} {{ "produto" if lista.length == 1 else "produtos" }}</p>
+  </div>
+</section>
+<div class="conteudo">
+  {% if c == "Banhos de ervas" %}<p style="margin-top:16px;background:#170A2E;color:#eae0ff;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5"><strong style="color:#D4A03C">Seco ou pronto?</strong> O seco vem com as ervas para você preparar em casa. O pronto já vem líquido, é só usar.</p>{% endif %}
+  <div class="grade" style="padding:20px 0 40px">
+    {% for p in lista | sort(true, false, "mais_pedido") %}{{ cardProduto(p, fotos) }}{% endfor %}
+  </div>
+</div>

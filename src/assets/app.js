@@ -34,33 +34,46 @@
   });
 
   // ---------- pesquisa ----------
+  const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const indice = produtos.filter((p) => p.ativo).map((p) => ({
+    p,
+    nome: norm(p.nome),
+    resto: norm([p.categoria, p.descricao, (p.intencoes || []).join(' ').replace(/-/g, ' '), (p.variantes || []).map((v) => v.nome + ' ' + v.tamanho).join(' '), (p.contem || []).join(' ')].join(' ')),
+  }));
+  // Devolve os produtos que batem com todas as palavras, os mais relevantes primeiro.
+  function buscar(texto) {
+    const termos = norm(texto).trim().split(/\s+/).filter(Boolean)
+      .map((t) => (t.length > 4 && t.endsWith('s') ? t.slice(0, -1) : t)); // "sabonetes" acha "sabonete"
+    if (!termos.length) return [];
+    return indice.map((it) => {
+      let pts = 0;
+      for (const t of termos) {
+        if (it.nome.includes(t)) pts += it.nome.startsWith(t) ? 4 : 3;
+        else if (it.resto.includes(t)) pts += 1;
+        else return null;
+      }
+      return { it, pts };
+    }).filter(Boolean).sort((a, b) => b.pts - a.pts);
+  }
+
   const busca = $('[data-busca]');
   if (busca) {
     const campo = $('[data-campo-busca]', busca);
     const caixaRes = $('[data-resultados]', busca);
     const abrirB = $('[data-abrir-busca]');
-    const norm = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const indice = produtos.filter((p) => p.ativo).map((p) => ({
-      p,
-      nome: norm(p.nome),
-      resto: norm([p.categoria, p.descricao, (p.intencoes || []).join(' ').replace(/-/g, ' '), (p.variantes || []).map((v) => v.nome + ' ' + v.tamanho).join(' '), (p.contem || []).join(' ')].join(' ')),
-    }));
     const abrir = () => { busca.hidden = false; abrirB.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; campo.focus(); procurar(); };
     const fechar = () => { busca.hidden = true; abrirB.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
     function procurar() {
-      const q = norm(campo.value).trim();
+      const q = campo.value.trim();
       caixaRes.innerHTML = '';
       if (!q) { const p = document.createElement('p'); p.textContent = 'Digite o nome de um produto ou o que você quer chamar: proteção, amor, prosperidade, limpeza…'; caixaRes.appendChild(p); return; }
-      const termos = q.split(/\s+/).filter(Boolean);
-      const achados = indice.map((it) => {
-        let pts = 0;
-        for (const t of termos) {
-          if (it.nome.includes(t)) pts += it.nome.startsWith(t) ? 4 : 3;
-          else if (it.resto.includes(t)) pts += 1;
-          else return null;
-        }
-        return { it, pts };
-      }).filter(Boolean).sort((a, b) => b.pts - a.pts).slice(0, 20);
+      const todos = buscar(q);
+      const achados = todos.slice(0, 8);
+      if (todos.length) {
+        const ver = document.createElement('a'); ver.className = 'ver-todos'; ver.href = '/busca/?q=' + encodeURIComponent(q);
+        ver.textContent = 'Ver todos os resultados para "' + q + '" (' + todos.length + ') →';
+        caixaRes.appendChild(ver);
+      }
       if (!achados.length) {
         const p = document.createElement('p');
         p.textContent = 'Não encontramos nada com "' + campo.value.trim() + '". Tente outra palavra ou fale com a gente pelo WhatsApp.';
@@ -85,7 +98,34 @@
     busca.addEventListener('click', (e) => { if (e.target === busca) fechar(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !busca.hidden) fechar(); });
     campo.addEventListener('input', procurar);
-    $('[data-form-busca]', busca).addEventListener('submit', (e) => { e.preventDefault(); const primeiro = $('a', caixaRes); if (primeiro) location.href = primeiro.href; });
+    $('[data-form-busca]', busca).addEventListener('submit', (e) => { e.preventDefault(); const q = campo.value.trim(); if (q) location.href = '/busca/?q=' + encodeURIComponent(q); });
+  }
+
+  // chip da categoria atual visível na faixa de chips
+  const chipAtivo = $('.chips .chip.ativo');
+  if (chipAtivo) { const faixa = chipAtivo.parentElement; faixa.scrollLeft = chipAtivo.offsetLeft - faixa.offsetLeft - 16; }
+
+  // ---------- página de resultados da pesquisa ----------
+  const pagBusca = $('[data-pagina-busca]');
+  if (pagBusca) {
+    const campoP = $('input[name="q"]', pagBusca);
+    const grade = $('[data-grade-busca]', pagBusca);
+    const cards = Object.fromEntries($$('[data-slug]', grade).map((c) => [c.dataset.slug, c]));
+    const titulo = $('[data-titulo-busca]', pagBusca);
+    const vazio = $('[data-vazio-busca]', pagBusca);
+    function mostrar() {
+      const q = campoP.value.trim();
+      const res = buscar(q);
+      Object.values(cards).forEach((c) => { c.hidden = true; });
+      res.forEach(({ it: { p } }) => { const c = cards[p.slug]; if (c) { c.hidden = false; grade.appendChild(c); } });
+      titulo.textContent = !q ? 'Digite o que você procura' : res.length ? res.length + (res.length === 1 ? ' resultado' : ' resultados') + ' para "' + q + '"' : 'Nenhum resultado para "' + q + '"';
+      vazio.hidden = !q || res.length > 0;
+      document.title = (q ? q + ' · ' : '') + 'Pesquisa · Mayoráculos 7';
+    }
+    campoP.value = new URLSearchParams(location.search).get('q') || '';
+    mostrar();
+    campoP.addEventListener('input', () => { mostrar(); history.replaceState(null, '', '/busca/' + (campoP.value.trim() ? '?q=' + encodeURIComponent(campoP.value.trim()) : '')); });
+    $('form', pagBusca).addEventListener('submit', (e) => { e.preventDefault(); campoP.blur(); });
   }
 
   // ---------- botões "adicionar" rápidos ----------

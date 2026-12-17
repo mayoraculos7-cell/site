@@ -19,7 +19,7 @@
   <button class="icone-btn" data-abrir-menu aria-label="Abrir menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a href="/" class="marca"><img src="/assets/icone-dourado.png" alt="" width="26" height="28"><span class="serif">MAYORÁCULOS 7</span></a>
   <nav class="menu-desktop" aria-label="Menu principal">
-    <a href="/loja/">Loja</a><a href="/novidades/">Novidades</a><a href="/intencao/protecao/">Por intenção</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>
+    <div class="menu-drop"><a href="/loja/" aria-haspopup="true">Loja <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="drop">{% for c in site.categorias %}<a href="/categoria/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</div></div><a href="/novidades/">Novidades</a><a href="/intencao/protecao/">Por intenção</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>
   </nav>
   <div class="acoes-topo">
   <button class="icone-btn" data-abrir-busca aria-label="Pesquisar" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
@@ -29,13 +29,13 @@
 
 <div class="busca" data-busca hidden>
   <div class="busca-caixa">
-    <form role="search" data-form-busca><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" data-campo-busca placeholder="O que você procura? Ex.: banho, proteção, vela" aria-label="Pesquisar produtos" autocomplete="off"><button type="button" data-fechar-busca aria-label="Fechar pesquisa">✕</button></form>
+    <form role="search" data-form-busca action="/busca/" method="get"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" name="q" enterkeyhint="search" data-campo-busca placeholder="O que você procura? Ex.: banho, proteção, vela" aria-label="Pesquisar produtos" autocomplete="off"><button type="button" data-fechar-busca aria-label="Fechar pesquisa">✕</button></form>
     <div data-resultados class="busca-resultados" aria-live="polite"></div>
   </div>
 </div>
 
 <nav class="menu-celular" data-menu hidden aria-label="Menu">
-  <a href="/">Início</a><a href="/loja/">Loja</a><a href="/novidades/">Novidades</a><a href="/intencao/protecao/">Por intenção</a><a href="/rituais-da-virada/">Rituais da virada</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>
+  <a href="/">Início</a><a href="/loja/">Loja</a><div class="sub-cats">{% for c in site.categorias %}<a href="/categoria/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</div><a href="/novidades/">Novidades</a><a href="/intencao/protecao/">Por intenção</a><a href="/rituais-da-virada/">Rituais da virada</a><a href="/como-usar/">Como usar</a><a href="/consultas/">Consultas</a><a href="/nossa-raiz/">Nossa raiz</a>
 </nav>
 
 {% if site.recesso %}<div class="aviso-recesso" data-ate="{{ site.recesso.ate }}">{{ site.recesso.texto }}</div>{% endif %}
