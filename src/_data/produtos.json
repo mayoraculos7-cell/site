@@ -1269,22 +1269,27 @@
     "preco_min": 25
   },
   {
-    "nome": "Roll-on",
+    "nome": "Roll-on Poderoso da 7",
     "categoria": "Roll-ons",
-    "intencoes": [],
+    "intencoes": [
+      "amor-e-magnetismo"
+    ],
     "variantes": [
       {
         "nome": "Único",
-        "tamanho": "",
+        "tamanho": "Óleo em roll-on",
         "preco": null,
         "peso_g": 40
       }
     ],
-    "estoque": 0,
+    "estoque": null,
     "ativo": false,
-    "slug": "roll-on",
+    "slug": "roll-on-poderoso-da-7",
     "mais_pedido": false,
-    "preco_min": null
+    "preco_min": null,
+    "novo": true,
+    "uso": "Roll-on",
+    "descricao": "O roll-on poderoso da 7: um óleo com cravo, quartzo rosa e outros elementos escolhidos para atração, magnetismo, sedução e autoconfiança. Pequeno, cabe na bolsa, para você usar sempre que quiser se sentir magnética e segura de si."
   },
   {
     "nome": "Pulseira de 7 Nós",
