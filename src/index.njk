@@ -40,22 +40,26 @@ layout: base.njk
   </div>
 </section>
 
-{% set amor = produtos | porSlug("banho-despertar-do-amor") %}
-<section class="secao conteudo" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center">
-  {{ foto(fotos, "banho-despertar-do-amor", "Banho de Despertar do Amor", "Foto: Banho de Despertar do Amor", "foto", "height:340px;border-radius:170px 170px 16px 16px;background:#d6c9ff", "(min-width: 900px) 50vw, 100vw") }}
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <p class="olho">Novidade</p>
-    <h2 class="titulo" style="font-size:clamp(40px,5vw,64px)">Banho de <em>Despertar do Amor</em></h2>
-    <p class="texto">Abre os caminhos do amor: para atrair alguém novo, reacender o que já existe ou deixar o coração pronto para o que vem.</p>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
-      <span class="serif" style="font-size:28px">{{ amor.preco_min | brl }}</span>
-      <a class="btn btn-escuro" href="/produto/banho-despertar-do-amor/">Conhecer o banho</a>
+{% set roll = produtos | porSlug("roll-on-poderoso") %}{% if roll and roll.ativo %}
+<section class="secao conteudo">
+  <div class="cartao-escuro sobre-escuro destaque-inverso" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:stretch">
+    {{ foto(fotos, roll.slug, roll.nome, "Foto: " + roll.nome, "foto", "min-height:300px;border-radius:0;background:#ECECF0", "(min-width: 900px) 50vw, 100vw") }}
+    <div style="padding:28px 24px 30px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <p class="olho">Novidade · Exclusivo da 7</p>
+      <h2 class="titulo" style="font-size:clamp(38px,4.6vw,60px)">Roll-on <em>Poderoso da 7</em></h2>
+      <p class="texto">Cravo, quartzo rosa e muita intenção: atração, magnetismo, sedução e autoconfiança num vidrinho que cabe na bolsa.</p>
+      <p style="font-size:13px;color:#d6c9ff">Passe nos pontos quentes: pulsos, atrás da orelha e pescoço.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px">
+        <span class="serif" style="font-size:30px;color:#fff">{{ roll.preco_min | brl }}</span>
+        <a class="btn btn-ouro" href="/produto/{{ roll.slug }}/">Quero o meu</a>
+      </div>
     </div>
   </div>
 </section>
+{% endif %}
 
 {% set fartura = produtos | porSlug("banho-de-fartura") %}{% if fartura and fartura.ativo %}
-<section class="secao conteudo destaque-inverso" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;padding-top:0">
+<section class="secao conteudo" style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;padding-top:0">
   {{ foto(fotos, "banho-de-fartura", "Banho de Fartura", "Foto: Banho de Fartura", "foto", "height:340px;border-radius:170px 170px 16px 16px;background:#f3e2b8", "(min-width: 900px) 50vw, 100vw") }}
   <div style="display:flex;flex-direction:column;gap:14px">
     <p class="olho">Novidade</p>
