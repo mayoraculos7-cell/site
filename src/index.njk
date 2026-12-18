@@ -43,7 +43,7 @@ layout: base.njk
 {% set roll = produtos | porSlug("roll-on-poderoso") %}{% if roll and roll.ativo %}
 <section class="secao conteudo">
   <div class="cartao-escuro sobre-escuro destaque-inverso" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:stretch">
-    {{ foto(fotos, roll.slug, roll.nome, "Foto: " + roll.nome, "foto", "min-height:300px;border-radius:0;background:#ECECF0", "(min-width: 900px) 50vw, 100vw") }}
+    {{ foto(fotos, roll.slug, roll.nome, "Foto: " + roll.nome, "foto", "min-height:300px;border-radius:0;background:#3a0f2c", "(min-width: 900px) 50vw, 100vw") }}
     <div style="padding:28px 24px 30px;display:flex;flex-direction:column;gap:14px;justify-content:center">
       <p class="olho">Novidade · Exclusivo da 7</p>
       <h2 class="titulo" style="font-size:clamp(38px,4.6vw,60px)">Roll-on <em>Poderoso da 7</em></h2>
